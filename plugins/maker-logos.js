@@ -138,6 +138,10 @@ const handler = async (m, { conn, args, text: txt, usedPrefix, command }) => {
 			DL_HEADERS
 		)
 		const data = await res.json()
+		if (res.status === 429 || data.codigo === 'LIMITE_CATEGORIA') {
+			try { await conn.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }) } catch {}
+			return
+		}
 		if (!data.status) throw new Error(data.code === 'efecto-no-valido' ? `${t2[0]} *${effect}* ${t2[1]}` : (data.code === 'solo-emojis' ? tEmoji : (data.error || t3)))
 		const buffer = Buffer.from(data.imagen, 'base64')
 		if (!buffer.length) throw new Error(t3)
