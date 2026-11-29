@@ -3,7 +3,7 @@ import { spawn } from 'child_process'
 import { promises as fsp } from 'fs'
 import os from 'os'
 import path from 'path'
-import { sticker as crearSticker, sticker6 } from '../src/libraries/sticker.js'
+import { sticker as crearSticker, sticker6, sticker6Chico } from '../src/libraries/sticker.js'
 
 const MAX_SEG = 10
 const MIME_AUDIO = 'audio/ogg; codecs=opus'
@@ -233,8 +233,13 @@ const handler = async (m, { conn, usedPrefix, command }) => {
       console.log('[STICKERAUDIO] webp', webp?.length || 0)
       if (!esWebp(webp) || webp.length > MAX_STICKER) {
         try {
-          const local = await sticker6(videoFinal)
+          let local = await sticker6(videoFinal)
           console.log('[STICKERAUDIO] webp local', local?.length || 0)
+          if (!esWebp(local) || local.length > MAX_STICKER) {
+            const chico = await sticker6Chico(videoFinal)
+            console.log('[STICKERAUDIO] webp chico', chico?.length || 0)
+            if (esWebp(chico) && (!esWebp(local) || chico.length < local.length)) local = chico
+          }
           if (esWebp(local)) webp = local
         } catch (e) {
           console.log('[STICKERAUDIO] sticker6 error', e?.message || e)
@@ -264,8 +269,14 @@ const handler = async (m, { conn, usedPrefix, command }) => {
     }
 
     if (esSticker(tipoDe(q))) {
-      const webp = await bajar(q)
+      let webp = await bajar(q)
       if (!esWebp(webp)) return responder('no_sticker', '❌ El mensaje que citaste no es un sticker válido.')
+      if (webp.length > MAX_STICKER) {
+        try {
+          const chico = await sticker6Chico(webp)
+          if (esWebp(chico) && chico.length < webp.length) webp = chico
+        } catch {}
+      }
       if (webp.length > MAX_STICKER) return responder('grande', '❌ Ese sticker es demasiado grande.')
       const animado = q?.isAnimated === true || webp.includes('ANMF')
 
