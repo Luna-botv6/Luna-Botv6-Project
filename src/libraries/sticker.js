@@ -90,7 +90,11 @@ async function sticker4(img, url) {
   ], 'jpeg', 'webp')
 }
 
-function sticker6(img, url) {
+function sticker6ConCalidad(img, url, opciones = {}) {
+  const calidad = opciones.quality || 25
+  const fps = opciones.fps || 8
+  const lado = opciones.scale || 512
+  const duracion = opciones.duracion || 10
   return new Promise(async (resolve, reject) => {
     if (url) {
       const res = await fetch(url)
@@ -124,12 +128,20 @@ function sticker6(img, url) {
         })
       })
       .addOutputOptions([
-        `-vcodec`, `libwebp`, `-quality`, `25`, `-compression_level`, `6`, `-t`, `10`, `-vf`,
-        `scale=512:512:force_original_aspect_ratio=increase,crop=512:512,fps=8,format=rgba,split [a][b]; [a] palettegen=reserve_transparent=on:transparency_color=ffffff [p]; [b][p] paletteuse`
+        `-vcodec`, `libwebp`, `-quality`, `${calidad}`, `-compression_level`, `6`, `-t`, `${duracion}`, `-vf`,
+        `scale=${lado}:${lado}:force_original_aspect_ratio=increase,crop=${lado}:${lado},fps=${fps},format=rgba,split [a][b]; [a] palettegen=reserve_transparent=on:transparency_color=ffffff [p]; [b][p] paletteuse`
       ])
       .toFormat('webp')
       .save(out)
   })
+}
+
+function sticker6(img, url) {
+  return sticker6ConCalidad(img, url, { quality: 25, fps: 8, scale: 512, duracion: 10 })
+}
+
+function sticker6Chico(img, url) {
+  return sticker6ConCalidad(img, url, { quality: 10, fps: 5, scale: 440, duracion: 6 })
 }
 
 async function stickerServer(img, url, packname, author, categories = [''], extra = {}) {
@@ -203,6 +215,12 @@ async function sticker(img, url, ...args) {
       stiker = await func(img, url, ...args)
       if (!Buffer.isBuffer(stiker) || !stiker.length) continue
       if (stiker.includes('html')) continue
+      if (func !== stickerServer && stiker.length > 950 * 1024) {
+        try {
+          const chico = await sticker6Chico(img, url)
+          if (Buffer.isBuffer(chico) && chico.length && chico.length < stiker.length) stiker = chico
+        } catch {}
+      }
       if (stiker.includes('WEBP')) {
         if (func === stickerServer) return stiker
         try {
@@ -233,6 +251,8 @@ export {
   sticker2,
   sticker4,
   sticker6,
+  sticker6Chico,
+  sticker6ConCalidad,
   stickerServer,
   addExif,
   support

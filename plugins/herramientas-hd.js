@@ -1,6 +1,5 @@
 import fs from 'fs'
 import fetch from 'node-fetch'
-import { getGroupDataForPlugin } from '../lib/funcion/pluginHelper.js'
 import { obtenerMenuIuman, verificarMenuIuman } from '../src/assets/images/menu/languages/es/menu-img.js'
 import { cargarOGenerarAPIKey } from '../src/libraries/api/apiKeyManager.js'
 import { cabecerasDescarga } from '../src/libraries/api/clientIdentity.js'
@@ -24,20 +23,9 @@ const fr = async (url, body, headers = {}) => {
 	} catch (e) { clearTimeout(t); throw e }
 }
 
-const handler = async (m, { conn, usedPrefix, command }) => {
+const handler = async (m, { conn, usedPrefix, command, args }) => {
 	const idioma = global.db.data.users[m.sender]?.language || global.defaultLenguaje
 	const tradutor = JSON.parse(fs.readFileSync(`./src/lunaidiomas/${idioma}.json`))?.plugins?.herramientas_hd
-
-	const isPrems = global.db?.data?.users?.[m.sender]?.premiumTime > 0
-	const isAdmin = m.isGroup
-		? (await getGroupDataForPlugin(conn, m.chat, m.sender)).isAdmin
-		: false
-	const ownerNums = (global.owner || []).map(o => String(Array.isArray(o) ? o[0] : o).replace(/\D/g, ''))
-	const isOwner = ownerNums.includes(m.sender.replace(/\D/g, ''))
-
-	if (!isOwner && !isAdmin && !isPrems) {
-		return m.reply('🌙 *' + global.BotName + '*\n\n⚠️ Este comando es solo para admins y usuarios premium 💎')
-	}
 
 	try {
 		const q = m.quoted ? m.quoted : m
@@ -46,20 +34,22 @@ const handler = async (m, { conn, usedPrefix, command }) => {
 		if (!mime) return m.reply(`${tradutor?.texto1 || 'Enviá o respondé una imagen'} *${usedPrefix + command}*`)
 		if (!/image\/(jpe?g|png|webp)/.test(mime)) return m.reply(`${tradutor?.texto2?.[0] || 'Solo imágenes'} (${mime})`)
 
-		await m.reply(tradutor?.texto3 || '🔍 Mejorando imagen con IA, esperá un momento...')
+		await m.reply(tradutor?.texto3 || '🔍 Mejorando la imagen, esperá un momento...')
 
 		const imgBuffer = await q.download?.()
 		if (!imgBuffer) return m.reply(tradutor?.texto4 || '❌ No se pudo descargar la imagen')
 
-		const res = await fr(SERVER_URL + '/api/hd', { image: imgBuffer.toString('base64') }, DL_HEADERS)
+		const escala = Math.min(3, Math.max(1, parseInt(args?.[0], 10) || 2))
+		const res = await fr(SERVER_URL + '/api/hd', { image: imgBuffer.toString('base64'), escala }, DL_HEADERS)
 		const data = await res.json()
 		if (!data.status || !data.image) return m.reply(tradutor?.texto4 || '❌ Error al procesar la imagen')
 
 		const buffer = Buffer.from(data.image, 'base64')
+		const detalle = data.ancho && data.alto ? ` (${data.ancho}×${data.alto})` : ''
 
 		await conn.sendMessage(m.chat, {
 			image: buffer,
-			caption: '✨ *Imagen mejorada con IA* — ' + global.BotName
+			caption: '✨ *Imagen mejorada*' + detalle + ' — ' + global.BotName
 		}, { quoted: m })
 	} catch (e) {
 		return m.reply(typeof e === 'string' ? e : (tradutor?.texto4 || '❌ Error al procesar la imagen'))
