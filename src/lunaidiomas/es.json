@@ -2261,13 +2261,40 @@
       "error": "❌ Error: {error}"
     },
     "maker_logos": {
-      "texto1": "Falta el efecto",
+      "texto1": "Elige un efecto de la lista",
       "texto2": [
-        "Efecto no válido",
-        "no existe"
+        "El efecto",
+        "no existe. Usa .logos para ver la lista."
       ],
-      "texto3": "Error del generador",
-      "texto5": "Logo generado con"
+      "texto3": "No se pudo generar el logo. Intenta de nuevo.",
+      "texto5": "Logo generado",
+      "menu_titulo": "CREADOR DE LOGOS",
+      "menu_subtitulo": "{total} efectos · {animados} animados",
+      "menu_pagina": "Página {pagina} de {paginas}",
+      "menu_animados": "ANIMADOS (con movimiento)",
+      "menu_clasicos": "CLÁSICOS (imagen fija)",
+      "menu_como": "Cómo usarlo",
+      "menu_doble_ejemplo": "Hola | Mundo",
+      "menu_pista": "Tocá un botón o escribí el número del efecto.",
+      "menu_footer": "Tocá «Elegir efecto» o escribí {cmd} 5 Luna",
+      "menu_footer_ejemplo": "Podés usar | para dos textos",
+      "menu_boton_atras": "Atrás",
+      "menu_boton_elegir": "Elegir efecto",
+      "menu_boton_siguiente": "Siguiente",
+      "menu_boton_volver": "🎨 Ver más efectos",
+      "menu_ir_a": "Ir a",
+      "menu_rango": "Efectos",
+      "menu_ver_animados": "✨ Ver animados",
+      "menu_ver_animados_desc": "Efectos 1 a 10",
+      "menu_ver_clasicos": "🖼️ Ver clásicos",
+      "menu_ver_clasicos_desc": "Efectos 11 a 199",
+      "menu_fila_animado": "✨ Animado · con movimiento",
+      "menu_fila_clasico": "🖼️ Clásico · imagen fija",
+      "menu_texto_ejemplo": "Luna",
+      "menu_pedir_texto": "Escribe el texto para el efecto",
+      "menu_sin_catalogo": "❌ No se pudo cargar la lista de efectos.",
+      "menu_dos_textos": "acepta 2 textos: {cmd} Luna | Sol",
+      "aviso_una_linea": "ℹ️ Este efecto usa una línea fija: el texto largo sale chico o se recorta. Probá un animado (1–10) o uno con ⏎."
     },
     "numeroia": {
       "soloOwner": "⚠️ Solo el *owner* puede usar este comando.",
