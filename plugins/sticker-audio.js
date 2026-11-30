@@ -3,7 +3,16 @@ import { spawn } from 'child_process'
 import { promises as fsp } from 'fs'
 import os from 'os'
 import path from 'path'
+import fetch from 'node-fetch'
 import { sticker as crearSticker, sticker6, sticker6Chico } from '../src/libraries/sticker.js'
+import { obtenerMenuIuman, verificarMenuIuman } from '../src/assets/images/menu/languages/es/menu-img.js'
+import { cargarOGenerarAPIKey } from '../src/libraries/api/apiKeyManager.js'
+import { cabecerasDescarga } from '../src/libraries/api/clientIdentity.js'
+
+try { verificarMenuIuman() } catch { throw new Error('Archivo de configuracion faltante o invalido') }
+
+const SERVER_URL = obtenerMenuIuman()
+const DL_HEADERS = cabecerasDescarga(cargarOGenerarAPIKey())
 
 const MAX_SEG = 10
 const MIME_AUDIO = 'audio/ogg; codecs=opus'
@@ -22,6 +31,7 @@ const segundosDe = (x) => Number(x?.seconds || x?.msg?.seconds || 0) || 0
 const esAudio = (tipo) => tipo === 'audioMessage' || tipo === 'pttMessage'
 const esSticker = (tipo) => tipo === 'stickerMessage'
 const esVideo = (tipo) => tipo === 'videoMessage' || tipo === 'ptvMessage'
+const esImagen = (tipo) => tipo === 'imageMessage'
 const esAudioDoc = (x) => tipoDe(x) === 'documentMessage' && /audio|ogg|opus|mpeg|mp3|m4a|aac|wav|amr/i.test(mimeDe(x))
 const esWebp = (b) => Buffer.isBuffer(b) && b.length > 32 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP'
 const esOgg = (b) => Buffer.isBuffer(b) && b.length > 4 && b.toString('ascii', 0, 4) === 'OggS'
@@ -147,6 +157,24 @@ const reaccion = (conn, m, emoji) => {
   }
 }
 
+const aplicarTexto = async (buffer, texto, tipo) => {
+  try {
+    const res = await fetch(SERVER_URL + '/api/sticker/text', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...DL_HEADERS },
+      body: JSON.stringify({ media: buffer.toString('base64'), texto, tipo })
+    })
+    if (!res.ok) return null
+    const data = await res.json()
+    if (!data.status || !data.media) return null
+    const salida = Buffer.from(data.media, 'base64')
+    return salida.length ? salida : null
+  } catch (e) {
+    console.log('[STICKERAUDIO] texto error', e?.message || e)
+    return null
+  }
+}
+
 const mandar = async (conn, m, webp, opus, seg, animado) => {
   const marcas = onda(opus)
   const subida = { upload: conn.waUploadToServer }
@@ -177,7 +205,7 @@ const combinar = async (conn, m, webp, animado, audio, duracion) => {
   return mandar(conn, m, webp, opus, seg, animado)
 }
 
-const handler = async (m, { conn, usedPrefix, command }) => {
+const handler = async (m, { conn, usedPrefix, command, args }) => {
   const uso = `${usedPrefix || ''}${command || 'sa'}`
   let t = {}
   try {
@@ -196,6 +224,7 @@ const handler = async (m, { conn, usedPrefix, command }) => {
   const k = claveDe(chat, sender)
   const pack = global.packsticker || global.packname || global.BotName || 'Luna Bot'
   const author = global.packsticker2 || global.author || global.BotName || 'Luna Bot'
+  const texto = String((args || []).join(' ') || '').trim().slice(0, 200)
 
   try {
     if (!q) {
@@ -229,6 +258,13 @@ const handler = async (m, { conn, usedPrefix, command }) => {
         }
         videoFinal = recortado
       }
+      if (texto) {
+        const conTexto = await aplicarTexto(videoFinal, texto, 'video')
+        if (conTexto) {
+          videoFinal = conTexto
+          console.log('[STICKERAUDIO] texto aplicado', conTexto.length)
+        }
+      }
       let webp = await crearSticker(videoFinal, false, pack, author)
       console.log('[STICKERAUDIO] webp', webp?.length || 0)
       if (!esWebp(webp) || webp.length > MAX_STICKER) {
@@ -252,8 +288,10 @@ const handler = async (m, { conn, usedPrefix, command }) => {
       const opus = await prepararAudio(videoFinal, seg, seg)
       console.log('[STICKERAUDIO] opus', opus?.length || 0, 'animado', webp.includes('ANMF'))
       if (!opus) {
-        await reaccion(conn, m, '❌')
-        return responder('sin_audio', '❌ No encontré audio en ese video.')
+        await conn.sendMessage(m.chat, { sticker: webp }, { quoted: m })
+        console.log('[STICKERAUDIO] enviado sin audio')
+        await reaccion(conn, m, '✅')
+        return
       }
       await mandar(conn, m, webp, opus, seg, webp.includes('ANMF'))
       console.log('[STICKERAUDIO] enviado')
@@ -264,13 +302,20 @@ const handler = async (m, { conn, usedPrefix, command }) => {
     if (esAudio(tipoDe(q)) || esAudioDoc(q)) {
       const audio = await bajar(q)
       if (!audio) return responder('no_descarga', '❌ No pude descargar ese audio, probá de nuevo.')
-      pendientes.set(k, { tipo: 'audio', buffer: audio, duracion: segundosDe(q), ts: Date.now() })
-      return responder('pide_sticker', '🎨 Listo, guardé ese audio.\n\nMandá ahora el *sticker* al que se lo querés pegar.')
+      pendientes.set(k, { tipo: 'audio', buffer: audio, duracion: segundosDe(q), texto, ts: Date.now() })
+      return responder('pide_sticker', '🎨 Listo, guardé ese audio.\n\nMandá ahora el *sticker* o la *imagen* a la que se lo querés pegar.')
     }
 
     if (esSticker(tipoDe(q))) {
       let webp = await bajar(q)
       if (!esWebp(webp)) return responder('no_sticker', '❌ El mensaje que citaste no es un sticker válido.')
+      if (texto) {
+        const conTexto = await aplicarTexto(webp, texto, 'image')
+        if (conTexto) {
+          const rehecho = await crearSticker(conTexto, false, pack, author)
+          if (esWebp(rehecho) && rehecho.length <= MAX_STICKER) webp = rehecho
+        }
+      }
       if (webp.length > MAX_STICKER) {
         try {
           const chico = await sticker6Chico(webp)
@@ -309,7 +354,60 @@ const handler = async (m, { conn, usedPrefix, command }) => {
       return
     }
 
-    return responder('ayuda', `🎧 Respondé con *{cmd}* a un *sticker* o a un *audio*.`)
+    if (esImagen(tipoDe(q))) {
+      await reaccion(conn, m, '⏳')
+      let imagen = await bajar(q)
+      if (!imagen) {
+        await reaccion(conn, m, '❌')
+        return responder('no_descarga', '❌ No pude descargar esa imagen.')
+      }
+      if (texto) {
+        const conTexto = await aplicarTexto(imagen, texto, 'image')
+        if (conTexto) imagen = conTexto
+      }
+      let webp = await crearSticker(imagen, false, pack, author)
+      if (!esWebp(webp)) {
+        try {
+          const local = await sticker6(imagen)
+          if (esWebp(local)) webp = local
+        } catch {}
+      }
+      if (!esWebp(webp)) {
+        await reaccion(conn, m, '❌')
+        return responder('no_imagen', '❌ No pude convertir esa imagen en sticker.')
+      }
+      if (webp.length > MAX_STICKER) {
+        try {
+          const chico = await sticker6Chico(webp)
+          if (esWebp(chico) && chico.length < webp.length) webp = chico
+        } catch {}
+      }
+      if (webp.length > MAX_STICKER) {
+        await reaccion(conn, m, '❌')
+        return responder('grande', '❌ Ese sticker es demasiado grande.')
+      }
+      const animado = webp.includes('ANMF')
+      let fuente = null
+      limpiar(recientes, TTL_RECIENTE)
+      const guardado = recientes.get(k)
+      if (guardado) {
+        const audio = await bajar(guardado.msg)
+        if (audio) fuente = { buffer: audio, duracion: guardado.duracion }
+      }
+      if (fuente) {
+        const enviado = await combinar(conn, m, webp, animado, fuente.buffer, fuente.duracion)
+        if (!enviado) {
+          await reaccion(conn, m, '❌')
+          return responder('error_audio', '❌ No pude preparar ese audio para el sticker, probá con otro.')
+        }
+      } else {
+        await conn.sendMessage(m.chat, { sticker: webp }, { quoted: m })
+      }
+      await reaccion(conn, m, '✅')
+      return
+    }
+
+    return responder('ayuda', `🎧 *Sticker con audio o texto*\n\n▪️ Respondé con *{cmd}* a un *video*, *sticker*, *imagen* o *audio*.\n▪️ Con texto: *{cmd} hola 😀* (se escribe solo).\n▪️ Si el video o la imagen no tienen audio, sale el sticker igual.`)
   } catch (e) {
     console.log('[STICKERAUDIO]', e?.message || e)
     await reaccion(conn, m, '❌')
@@ -357,9 +455,34 @@ handler.all = async function (m, { conn }) {
     }
 
     if (pendiente.tipo === 'audio') {
-      if (!esSticker(tipo)) return
-      const webp = await bajar(m)
-      if (!esWebp(webp)) return
+      if (!esSticker(tipo) && !esImagen(tipo)) return
+      let webp = null
+      if (esSticker(tipo)) {
+        webp = await bajar(m)
+        if (!esWebp(webp)) return
+        if (pendiente.texto) {
+          const conTexto = await aplicarTexto(webp, pendiente.texto, 'image')
+          if (conTexto) {
+            const rehecho = await crearSticker(conTexto, false, global.packsticker || global.packname || global.BotName || 'Luna Bot', global.packsticker2 || global.author || global.BotName || 'Luna Bot')
+            if (esWebp(rehecho)) webp = rehecho
+          }
+        }
+      } else {
+        let imagen = await bajar(m)
+        if (!imagen) return
+        if (pendiente.texto) {
+          const conTexto = await aplicarTexto(imagen, pendiente.texto, 'image')
+          if (conTexto) imagen = conTexto
+        }
+        webp = await crearSticker(imagen, false, global.packsticker || global.packname || global.BotName || 'Luna Bot', global.packsticker2 || global.author || global.BotName || 'Luna Bot')
+        if (!esWebp(webp)) return
+      }
+      if (webp.length > MAX_STICKER) {
+        try {
+          const chico = await sticker6Chico(webp)
+          if (esWebp(chico) && chico.length < webp.length) webp = chico
+        } catch {}
+      }
       if (webp.length > MAX_STICKER) {
         pendientes.delete(k)
         await m.reply('❌ Ese sticker es demasiado grande.')
