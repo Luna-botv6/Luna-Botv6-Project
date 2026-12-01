@@ -238,10 +238,8 @@ const handler = async (m, { conn, usedPrefix, command, args }) => {
     }
 
     if (esVideo(tipoDe(q))) {
-      console.log('[STICKERAUDIO] video pedido', { tipo: tipoDe(q), dur: segundosDe(q), download: typeof q?.download === 'function', directPath: !!(q?.msg?.directPath || q?.msg?.url) })
       await reaccion(conn, m, '⏳')
       const video = await bajar(q)
-      console.log('[STICKERAUDIO] video bytes', video?.length || 0)
       if (!video) {
         await reaccion(conn, m, '❌')
         return responder('no_descarga', '❌ No pude descargar ese video.')
@@ -251,7 +249,6 @@ const handler = async (m, { conn, usedPrefix, command, args }) => {
       let videoFinal = video
       if (recortar) {
         const recortado = await recortarVideo(video, seg)
-        console.log('[STICKERAUDIO] recorte', { seg, recortar, bytes: recortado?.length || 0 })
         if (!recortado) {
           await reaccion(conn, m, '❌')
           return responder('no_recorta', '❌ Ese video dura más de 10 segundos y no pude recortarlo. Probá con uno más corto.')
@@ -262,18 +259,14 @@ const handler = async (m, { conn, usedPrefix, command, args }) => {
         const conTexto = await aplicarTexto(videoFinal, texto, 'video')
         if (conTexto) {
           videoFinal = conTexto
-          console.log('[STICKERAUDIO] texto aplicado', conTexto.length)
         }
       }
       let webp = await crearSticker(videoFinal, false, pack, author)
-      console.log('[STICKERAUDIO] webp', webp?.length || 0)
       if (!esWebp(webp) || webp.length > MAX_STICKER) {
         try {
           let local = await sticker6(videoFinal)
-          console.log('[STICKERAUDIO] webp local', local?.length || 0)
           if (!esWebp(local) || local.length > MAX_STICKER) {
             const chico = await sticker6Chico(videoFinal)
-            console.log('[STICKERAUDIO] webp chico', chico?.length || 0)
             if (esWebp(chico) && (!esWebp(local) || chico.length < local.length)) local = chico
           }
           if (esWebp(local)) webp = local
@@ -286,15 +279,12 @@ const handler = async (m, { conn, usedPrefix, command, args }) => {
         return responder('no_video', '❌ No pude convertir ese video en sticker.')
       }
       const opus = await prepararAudio(videoFinal, seg, seg)
-      console.log('[STICKERAUDIO] opus', opus?.length || 0, 'animado', webp.includes('ANMF'))
       if (!opus) {
         await conn.sendMessage(m.chat, { sticker: webp }, { quoted: m })
-        console.log('[STICKERAUDIO] enviado sin audio')
         await reaccion(conn, m, '✅')
         return
       }
       await mandar(conn, m, webp, opus, seg, webp.includes('ANMF'))
-      console.log('[STICKERAUDIO] enviado')
       await reaccion(conn, m, '✅')
       return
     }
