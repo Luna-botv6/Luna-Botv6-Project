@@ -1975,6 +1975,26 @@
       "texto3": "❌ Ocorreu um erro ao salvar a imagem. Tente novamente.",
       "texto4": "🗑️ Imagem de despedida removida. A foto de perfil do usuário será usada."
     },
+    "gc_vidwelc": {
+      "sin_permiso": "⚠️ Apenas um administrador do grupo pode alterar o vídeo de boas-vindas.",
+      "ok": "✅ Vídeo de boas-vindas salvo. Ele tem prioridade sobre a imagem; se durar 10 s ou menos é enviado como GIF.",
+      "pide": "🎥 Envie ou cite um vídeo MP4 para usar na boas-vindas.",
+      "error": "❌ Não foi possível salvar o vídeo. Tente novamente.",
+      "borrado": "🗑️ Vídeo de boas-vindas removido. A imagem ou a foto de perfil será usada.",
+      "grande": "❌ O vídeo é muito pesado (máximo 16 MB). Tente um mais curto.",
+      "duracion": "❌ O vídeo dura mais de 5 minutos. Tente um de 5 minutos ou menos.",
+      "aviso_imagen": "⚠️ Este grupo tem um vídeo de boas-vindas e ele tem prioridade sobre a imagem. Para usar a imagem, remova o vídeo com .delwelcvid"
+    },
+    "gc_vidbye": {
+      "sin_permiso": "⚠️ Apenas um administrador do grupo pode alterar o vídeo de despedida.",
+      "ok": "✅ Vídeo de despedida salvo. Ele tem prioridade sobre a imagem; se durar 10 s ou menos é enviado como GIF.",
+      "pide": "🎥 Envie ou cite um vídeo MP4 para usar na despedida.",
+      "error": "❌ Não foi possível salvar o vídeo. Tente novamente.",
+      "borrado": "🗑️ Vídeo de despedida removido. A imagem ou a foto de perfil será usada.",
+      "grande": "❌ O vídeo é muito pesado (máximo 16 MB). Tente um mais curto.",
+      "duracion": "❌ O vídeo dura mais de 5 minutos. Tente um de 5 minutos ou menos.",
+      "aviso_imagen": "⚠️ Este grupo tem um vídeo de despedida e ele tem prioridade sobre a imagem. Para usar a imagem, remova o vídeo com .delbyevid"
+    },
     "menu_media": {
       "no_owner": "👑 *Apenas o owner pode alterar a mídia do menu.*",
       "solo_rowner": "👑 *Somente o owner real do bot pode alterar a mídia do menu.*",
