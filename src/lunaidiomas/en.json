@@ -1974,6 +1974,26 @@
       "texto3": "❌ An error occurred while saving the image. Try again.",
       "texto4": "🗑️ Goodbye image removed. The user profile picture will be used."
     },
+    "gc_vidwelc": {
+      "sin_permiso": "⚠️ Only a group admin can change the welcome video.",
+      "ok": "✅ Welcome video saved. It has priority over the image; if it lasts 10 s or less it is sent as a GIF.",
+      "pide": "🎥 Send or quote an MP4 video to use for the welcome.",
+      "error": "❌ The video could not be saved. Try again.",
+      "borrado": "🗑️ Welcome video removed. The image or the profile picture will be used.",
+      "grande": "❌ The video is too heavy (16 MB max). Try a shorter one.",
+      "duracion": "❌ The video is longer than 5 minutes. Try one of 5 minutes or less.",
+      "aviso_imagen": "⚠️ This group has a welcome video and it has priority over the image. To use the image, delete the video with .delwelcvid"
+    },
+    "gc_vidbye": {
+      "sin_permiso": "⚠️ Only a group admin can change the goodbye video.",
+      "ok": "✅ Goodbye video saved. It has priority over the image; if it lasts 10 s or less it is sent as a GIF.",
+      "pide": "🎥 Send or quote an MP4 video to use for the goodbye.",
+      "error": "❌ The video could not be saved. Try again.",
+      "borrado": "🗑️ Goodbye video removed. The image or the profile picture will be used.",
+      "grande": "❌ The video is too heavy (16 MB max). Try a shorter one.",
+      "duracion": "❌ The video is longer than 5 minutes. Try one of 5 minutes or less.",
+      "aviso_imagen": "⚠️ This group has a goodbye video and it has priority over the image. To use the image, delete the video with .delbyevid"
+    },
     "menu_media": {
       "no_owner": "👑 *Only the owner can change the menu media.*",
       "solo_rowner": "👑 *Only the real bot owner can change the menu media.*",

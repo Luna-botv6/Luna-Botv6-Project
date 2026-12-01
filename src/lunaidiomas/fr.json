@@ -3847,6 +3847,26 @@
       "torneo_semana": "🏟️ *Tournoi de la semaine {semana} :*",
       "ganadores_semana": "🏅 *Gagnants de la semaine {semana} :*"
     },
+    "gc_vidwelc": {
+      "sin_permiso": "⚠️ Seul un administrateur du groupe peut changer la vidéo de bienvenue.",
+      "ok": "✅ Vidéo de bienvenue enregistrée. Elle est prioritaire sur l'image ; si elle dure 10 s ou moins, elle est envoyée comme GIF.",
+      "pide": "🎥 Envoie ou cite une vidéo MP4 pour l'utiliser à la bienvenue.",
+      "error": "❌ Impossible d'enregistrer la vidéo. Réessaie.",
+      "borrado": "🗑️ Vidéo de bienvenue supprimée. L'image ou la photo de profil sera utilisée.",
+      "grande": "❌ La vidéo est trop lourde (16 Mo maximum). Essaie-en une plus courte.",
+      "duracion": "❌ La vidéo dure plus de 5 minutes. Essaie-en une de 5 minutes ou moins.",
+      "aviso_imagen": "⚠️ Ce groupe a une vidéo de bienvenue et elle est prioritaire sur l'image. Pour utiliser l'image, supprime la vidéo avec .delwelcvid"
+    },
+    "gc_vidbye": {
+      "sin_permiso": "⚠️ Seul un administrateur du groupe peut changer la vidéo d'adieu.",
+      "ok": "✅ Vidéo d'adieu enregistrée. Elle est prioritaire sur l'image ; si elle dure 10 s ou moins, elle est envoyée comme GIF.",
+      "pide": "🎥 Envoie ou cite une vidéo MP4 pour l'utiliser à l'adieu.",
+      "error": "❌ Impossible d'enregistrer la vidéo. Réessaie.",
+      "borrado": "🗑️ Vidéo d'adieu supprimée. L'image ou la photo de profil sera utilisée.",
+      "grande": "❌ La vidéo est trop lourde (16 Mo maximum). Essaie-en une plus courte.",
+      "duracion": "❌ La vidéo dure plus de 5 minutes. Essaie-en une de 5 minutes ou moins.",
+      "aviso_imagen": "⚠️ Ce groupe a une vidéo d'adieu et elle est prioritaire sur l'image. Pour utiliser l'image, supprime la vidéo avec .delbyevid"
+    },
     "menu_media": {
       "no_owner": "👑 *Seul le propriétaire peut changer le média du menu.*",
       "solo_rowner": "👑 *Seul le vrai propriétaire du bot peut changer le média du menu.*",

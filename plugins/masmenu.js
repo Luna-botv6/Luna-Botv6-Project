@@ -1,11 +1,12 @@
 import { extractCommands, buildSections } from '../lib/funcion/menuGenerator.js';
 
-const handler = async (m, { conn, usedPrefix }) => {
+const handler = async (m, { conn, usedPrefix, text }) => {
   const idioma = global.db?.data?.users?.[m.sender]?.language || global.defaultLenguaje || 'es';
   const _translate = await global.loadTranslation(idioma);
   const t = _translate?.menu || {};
 
-  const secciones = buildSections(extractCommands(global.plugins || {}), usedPrefix, t);
+  const conDesc = !/^\s*(corto|sin|simple|compacto)\b/i.test(String(text || ''));
+  const secciones = buildSections(extractCommands(global.plugins || {}), usedPrefix, t, { conDesc });
 
   const str = `╭━━━━━━━━━━━━━━━━━━━╮
 ┃  🌙 *${global.BotName || 'Luna-Botv6'} FULL MENU* 🌙

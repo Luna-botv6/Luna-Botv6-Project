@@ -34,7 +34,12 @@ const handler = async (m, { conn, isOwner }) => {
   try {
     if (!fs.existsSync(WELCOME_DIR)) fs.mkdirSync(WELCOME_DIR, { recursive: true });
     fs.writeFileSync(imgPath, imageBuffer);
-    return m.reply(t.texto1);
+    let respuesta = t.texto1;
+    if (fs.existsSync(`${WELCOME_DIR}/${chatClean}_bye.mp4`)) {
+      const aviso = _translate.plugins?.gc_vidbye?.aviso_imagen;
+      if (aviso) respuesta += `\n\n${aviso}`;
+    }
+    return m.reply(respuesta);
   } catch {
     return m.reply(t.texto3);
   }
