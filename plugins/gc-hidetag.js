@@ -151,6 +151,7 @@ const handler = async (m, { conn, text, isOwner }) => {
   }
 };
 
+handler.help = ['hidetag', 'notificar', 'n'];
 handler.command = /^(hidetag|notificar|notify|n)$/i;
 handler.tags = ['group'];
 handler.group = true;
