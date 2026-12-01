@@ -6,6 +6,7 @@ import { exec } from 'child_process';
 import { promisify } from 'util';
 import chalk from 'chalk';
 import os from 'os';
+import { perfilPorRAM } from './lib/funcion/perfil-recursos.js';
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -46,14 +47,15 @@ async function getRealMemory() {
 
 async function checkIfNeedsRelaunch() {
   const totalMemoryMB = await getRealMemory();
-  const memoryLimitMB = Math.floor(totalMemoryMB * 0.85);
+  const perfil = perfilPorRAM(totalMemoryMB, process.env.PERFIL_RECURSOS);
+  const memoryLimitMB = perfil.heapMB;
   const currentLimit = parseInt(process.env.MEMORY_LIMIT_MB || '0');
   
   if (currentLimit === 0 || Math.abs(currentLimit - memoryLimitMB) > 50) {
-    return { needsRelaunch: true, totalMemoryMB, memoryLimitMB };
+    return { needsRelaunch: true, totalMemoryMB, memoryLimitMB, perfil };
   }
   
-  return { needsRelaunch: false, totalMemoryMB, memoryLimitMB };
+  return { needsRelaunch: false, totalMemoryMB, memoryLimitMB, perfil };
 }
 
 const check = await checkIfNeedsRelaunch();
@@ -62,6 +64,7 @@ if (check.needsRelaunch) {
   console.log(chalk.yellow('\n⚠️  Detectado inicio sin configuración de memoria óptima'));
   console.log(chalk.cyan(`📊 RAM Servidor: ${(check.totalMemoryMB / 1024).toFixed(2)}GB (${check.totalMemoryMB}MB)`));
   console.log(chalk.green(`🎯 Relanzando con límite: ${(check.memoryLimitMB / 1024).toFixed(2)}GB (${check.memoryLimitMB}MB)\n`));
+  console.log(chalk.magenta(`⚙️  Perfil de recursos: ${check.perfil.nombre} · reinicio por RSS al ${check.perfil.reinicioRSSPct}% · groupCache ${check.perfil.groupCacheMax}\n`));
 
   const args = [
     `--max-old-space-size=${check.memoryLimitMB}`,
@@ -100,6 +103,7 @@ if (check.needsRelaunch) {
         ...process.env,
         MEMORY_LIMIT_MB: check.memoryLimitMB.toString(),
         TOTAL_MEMORY_MB: check.totalMemoryMB.toString(),
+        PERFIL_RECURSOS: check.perfil.nombre,
         RELAUNCHED: 'true',
         FORCE_COLOR: '1'
       }
@@ -152,7 +156,7 @@ if (check.needsRelaunch) {
         const usedMemoryMB = Math.floor((parseInt(statm[1]) * 4096) / (1024 * 1024));
         const memoryPercent = (usedMemoryMB / check.totalMemoryMB) * 100;
         
-        if (memoryPercent >= 92 && !isRestarting) {
+        if (memoryPercent >= check.perfil.reinicioRSSPct && !isRestarting) {
           isRestarting = true;
           console.log(chalk.hex('#FFD700').bold('\n🔄 ¡Sistema reiniciando para estabilizar la memoria RAM! 💫\n'));
           if (monitorInterval) {
