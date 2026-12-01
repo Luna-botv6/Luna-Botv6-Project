@@ -12,7 +12,7 @@ try { verificarMenuIuman() } catch { throw new Error('Archivo de configuracion f
 const SERVER_URL = obtenerMenuIuman()
 const API_KEY = cargarOGenerarAPIKey()
 const DL_HEADERS = cabecerasDescarga(API_KEY)
-const TIMEOUT = 120000
+const TIMEOUT = 180000
 
 const BOT = () => global.BotName || 'LUNA'
 const ocultar = (m) => String(m || '').replace(/https?:\/\/\S+/g, '[enlace oculto]').replace(/key=\w+/gi, 'key=[oculta]')

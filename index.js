@@ -1,6 +1,6 @@
 import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
-import { dirname } from 'path';
+import { dirname, join } from 'path';
 import fs from 'fs';
 import { exec } from 'child_process';
 import { promisify } from 'util';
@@ -12,6 +12,16 @@ import { perfilPorRAM } from './lib/funcion/perfil-recursos.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const execAsync = promisify(exec);
+
+const TMP_DISCO = join(__dirname, 'src', 'tmp');
+try {
+  fs.mkdirSync(TMP_DISCO, { recursive: true });
+  process.env.TMPDIR = TMP_DISCO;
+  process.env.TMP = TMP_DISCO;
+  process.env.TEMP = TMP_DISCO;
+} catch (e) {
+  console.error(chalk.yellow('⚠️ No se pudo preparar el temporal en disco: ' + e.message));
+}
 
 async function getRealMemory() {
   try {
