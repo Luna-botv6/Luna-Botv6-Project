@@ -8,6 +8,7 @@ import { isSubOwnerJid } from '../lib/funcion/system-owners.js';
 import { tienePoder } from '../lib/funcion/subowner-perms.js';
 import { validarHorasInactivos } from './admin-inactivos.js';
 import { sembrarGrupo, borrarGrupo } from '../lib/funcion/inactivosDB.js';
+import { decorarMensaje } from '../lib/funcion/navidad.js';
 import { parsearPrefijos, normalizarPrefijo, prefijosPropios } from '../lib/funcion/filtro-numeros.js';
 import fs from 'fs';
 
@@ -153,6 +154,12 @@ const handler = async (m, { conn, usedPrefix, command, args, isSubOwner }) => {
           title: 'Modo Privado, Grupos y Owner',
           desc: 'Controla acceso privado, gestión de grupos y que solo owner/subowners usen el bot\n_Solo owner_',
           keys: ['antiprivado', 'modopublico', 'modogrupos', 'modoowner']
+        },
+        {
+          emoji: '🎄',
+          title: 'Modo Navidad',
+          desc: 'Decora menú, bienvenidas y anuncios con temática navideña\n_Solo owner · automático en diciembre hasta el 6/1_',
+          keys: ['navidad']
         }
       ];
 
@@ -298,7 +305,7 @@ const handler = async (m, { conn, usedPrefix, command, args, isSubOwner }) => {
     t.resultado[6] +
     (featureDesc ? `\n\n📌 ${featureDesc}` : '');
 
-  conn.sendMessage(m.chat, { text: msg }, { quoted: m });
+  conn.sendMessage(m.chat, { text: decorarMensaje(msg) }, { quoted: m });
 };
 
 handler.command = /^((en|dis)able|(tru|fals)e|(turn)?[01])$/i;

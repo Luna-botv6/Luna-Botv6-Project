@@ -2,6 +2,7 @@ import fs from 'fs';
 import { getGroupDataForPlugin, resolveIsAdmin } from '../lib/funcion/pluginHelper.js';
 import { getLidMapping } from '../lib/stats.js';
 import { registerDynamicMessage } from '../lib/funcion/dynamicMessageTracker.js';
+import { decorarAnuncio } from '../lib/funcion/navidad.js';
 
 const cooldowns = new Map();
 const _langCache = new Map();
@@ -124,6 +125,9 @@ const handler = async (m, { conn, text, isOwner }) => {
         }
       }
     }
+
+    const anuncioConMedia = isMedia && (quoted.mtype === 'audioMessage' || quoted.mtype === 'stickerMessage');
+    if (!anuncioConMedia) finalText = decorarAnuncio(finalText);
 
     const msgOptions = { mentionAll: true };
     if (extraMentions.length) msgOptions.mentions = [...new Set(extraMentions)];
