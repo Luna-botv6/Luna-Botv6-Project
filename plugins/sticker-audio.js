@@ -179,21 +179,24 @@ const mandar = async (conn, m, webp, opus, seg, animado) => {
   const marcas = onda(opus)
   const subida = { upload: conn.waUploadToServer }
   const stickerMedia = await prepareWAMessageMedia({ sticker: webp, mimetype: 'image/webp', isAnimated: animado === true }, subida)
-  const audioMedia = await prepareWAMessageMedia({ audio: opus, mimetype: MIME_AUDIO, ptt: true, seconds: seg, waveform: marcas }, subida)
+  const audioMedia = await prepareWAMessageMedia({ audio: opus, mimetype: MIME_AUDIO, ptt: false, seconds: seg, waveform: marcas }, subida)
   if (!stickerMedia?.stickerMessage || !audioMedia?.audioMessage) throw new Error('No se pudo preparar el sticker o el audio')
   const contenido = {
     ...stickerMedia.stickerMessage,
     isAnimated: animado === true,
+    stickerSentTs: Date.now(),
     audioMessage: {
       ...audioMedia.audioMessage,
       mimetype: MIME_AUDIO,
       seconds: seg,
-      ptt: true,
+      ptt: false,
       waveform: marcas
     }
   }
-  const armado = generateWAMessageFromContent(m.chat, { stickerMessage: contenido }, { quoted: m, userJid: conn.user?.jid || conn.user?.id })
-  if (!armado?.message?.stickerMessage?.audioMessage) throw new Error('Este Baileys no soporta audio dentro del sticker')
+  const armado = generateWAMessageFromContent(m.chat, {
+    audioStickerMessage: { message: { stickerMessage: contenido } }
+  }, { quoted: m, userJid: conn.user?.jid || conn.user?.id })
+  if (!armado?.message?.audioStickerMessage?.message?.stickerMessage?.audioMessage) throw new Error('Este Baileys no soporta audio dentro del sticker')
   await conn.relayMessage(m.chat, armado.message, { messageId: armado.key.id })
   return armado
 }
