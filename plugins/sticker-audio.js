@@ -1,5 +1,6 @@
 import { downloadContentFromMessage, prepareWAMessageMedia, generateWAMessageFromContent } from '@whiskeysockets/baileys'
 import { spawn } from 'child_process'
+import { createHash } from 'crypto'
 import { promises as fsp } from 'fs'
 import os from 'os'
 import path from 'path'
@@ -35,6 +36,43 @@ const esImagen = (tipo) => tipo === 'imageMessage'
 const esAudioDoc = (x) => tipoDe(x) === 'documentMessage' && /audio|ogg|opus|mpeg|mp3|m4a|aac|wav|amr/i.test(mimeDe(x))
 const esWebp = (b) => Buffer.isBuffer(b) && b.length > 32 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP'
 const esOgg = (b) => Buffer.isBuffer(b) && b.length > 4 && b.toString('ascii', 0, 4) === 'OggS'
+
+const bajarAudioMedia = async (media) => {
+  try {
+    const stream = await downloadContentFromMessage(media, 'audio')
+    const partes = []
+    for await (const p of stream) partes.push(p)
+    const buf = Buffer.concat(partes)
+    return buf.length ? buf : null
+  } catch {
+    return null
+  }
+}
+
+const cachearStickerRecibido = async (m, audioMedia) => {
+  try {
+    const cache = global.stickerAudioCache || (global.stickerAudioCache = new Map())
+    const id = m?.key?.id
+    if (id && cache.has(id)) return
+    const audio = await bajarAudioMedia(audioMedia)
+    if (!audio) return
+    const entrada = { audio, ts: Date.now() }
+    if (id) cache.set(id, entrada)
+    let huellaArchivo = ''
+    try {
+      const fs256 = m?.msg?.fileSha256
+      if (fs256) {
+        huellaArchivo = Buffer.from(fs256).toString('hex')
+        cache.set('f:' + huellaArchivo, entrada)
+      }
+    } catch {}
+    fsp.appendFile('./debug-tovideo.log', `[${new Date().toISOString()}] RECV id=${id || '?'} f=${huellaArchivo.slice(0, 12)} audio=${audio.length} cache=${cache.size}\n`).catch(() => {})
+    if (cache.size > 900) {
+      const orden = [...cache.entries()].sort((a, b) => (a[1]?.ts || 0) - (b[1]?.ts || 0))
+      for (const [clave] of orden.slice(0, cache.size - 900)) cache.delete(clave)
+    }
+  } catch {}
+}
 
 const limpiar = (mapa, ttl) => {
   const ahora = Date.now()
@@ -198,6 +236,26 @@ const mandar = async (conn, m, webp, opus, seg, animado) => {
   }, { quoted: m, userJid: conn.user?.jid || conn.user?.id })
   if (!armado?.message?.audioStickerMessage?.message?.stickerMessage?.audioMessage) throw new Error('Este Baileys no soporta audio dentro del sticker')
   await conn.relayMessage(m.chat, armado.message, { messageId: armado.key.id })
+  try {
+    const cache = global.stickerAudioCache || (global.stickerAudioCache = new Map())
+    const huella = createHash('sha256').update(webp).digest('hex')
+    const entrada = { audio: opus, ts: Date.now() }
+    cache.set(armado.key.id, entrada)
+    cache.set('w:' + huella, entrada)
+    let huellaArchivo = ''
+    try {
+      const fs256 = stickerMedia.stickerMessage.fileSha256
+      if (fs256) {
+        huellaArchivo = Buffer.from(fs256).toString('hex')
+        cache.set('f:' + huellaArchivo, entrada)
+      }
+    } catch {}
+    fsp.appendFile('./debug-tovideo.log', `[${new Date().toISOString()}] SEND id=${armado.key.id} w=${huella.slice(0, 12)} f=${huellaArchivo.slice(0, 12)} webp=${webp.length} audio=${opus.length} cache=${cache.size}\n`).catch(() => {})
+    if (cache.size > 900) {
+      const orden = [...cache.entries()].sort((a, b) => (a[1]?.ts || 0) - (b[1]?.ts || 0))
+      for (const [id] of orden.slice(0, cache.size - 900)) cache.delete(id)
+    }
+  } catch {}
   return armado
 }
 
@@ -420,6 +478,11 @@ handler.all = async function (m, { conn }) {
     if (esAudio(tipo) || esAudioDoc(m)) {
       limpiar(recientes, TTL_RECIENTE)
       recientes.set(k, { msg: m, duracion: segundosDe(m), ts: Date.now() })
+    }
+
+    if (esSticker(tipo)) {
+      const audioMedia = m.msg?.audioMessage || m.message?.stickerMessage?.audioMessage || m.message?.audioStickerMessage?.message?.stickerMessage?.audioMessage
+      if (audioMedia) await cachearStickerRecibido(m, audioMedia)
     }
 
     if (!pendientes.size) return
