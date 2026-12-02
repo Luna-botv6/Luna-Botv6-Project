@@ -3,6 +3,7 @@ import fetch from 'node-fetch'
 import { obtenerMenuIuman, verificarMenuIuman } from '../src/assets/images/menu/languages/es/menu-img.js'
 import { cargarOGenerarAPIKey } from '../src/libraries/api/apiKeyManager.js'
 import { cabecerasDescarga } from '../src/libraries/api/clientIdentity.js'
+import { decorarMensaje } from '../lib/funcion/navidad.js'
 
 const configContent = fs.readFileSync('./config.js', 'utf-8')
 if (!configContent.includes('Luna-Botv6')) throw new Error('Handler bloqueado')
@@ -81,10 +82,10 @@ Te mostraré hasta 4 imágenes en un álbum y 1 video si está disponible 🎬`,
       }
       if (data.video) {
         const video = await bajarMedia(data.video, 'video')
-        await conn.sendMessage(m.chat, { video, mimetype: 'video/mp4', caption: `🎬 ${data.titulo || 'Pinterest'}` }, { quoted: m })
+        await conn.sendMessage(m.chat, { video, mimetype: 'video/mp4', caption: decorarMensaje(`🎬 ${data.titulo || 'Pinterest'}`) }, { quoted: m })
       } else {
         const image = await bajarMedia(data.image, 'image')
-        await conn.sendMessage(m.chat, { image, caption: `📌 ${data.titulo || 'Pinterest'}` }, { quoted: m })
+        await conn.sendMessage(m.chat, { image, caption: decorarMensaje(`📌 ${data.titulo || 'Pinterest'}`) }, { quoted: m })
       }
       return
     }
@@ -116,7 +117,7 @@ Te mostraré hasta 4 imágenes en un álbum y 1 video si está disponible 🎬`,
     if (conVideo) {
       try {
         videoBuf = await bajarMedia(conVideo.video, 'video')
-        videoCaption = `🎬 ${conVideo.titulo?.trim() || 'Video - Pinterest'}`
+        videoCaption = decorarMensaje(`🎬 ${conVideo.titulo?.trim() || 'Video - Pinterest'}`)
       } catch (e) {
         console.error('[pinterest] error bajando video:', e.message)
       }

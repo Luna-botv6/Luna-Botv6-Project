@@ -4,6 +4,7 @@ import { interactiveUtils } from '../src/libraries/base/interactive.js'
 import { obtenerMenuIuman, verificarMenuIuman } from '../src/assets/images/menu/languages/es/menu-img.js'
 import { cargarOGenerarAPIKey } from '../src/libraries/api/apiKeyManager.js'
 import { cabecerasDescarga } from '../src/libraries/api/clientIdentity.js'
+import { decorarMensaje } from '../lib/funcion/navidad.js'
 
 const configContent = fs.readFileSync('./config.js', 'utf-8')
 if (!configContent.includes('Luna-Botv6')) throw new Error('Handler bloqueado')
@@ -70,7 +71,7 @@ async function descargar(conn, msg, tipo, url) {
       if (!mediaRes.ok) throw new Error('Error descargando el video')
       const mediaBuffer = Buffer.from(await mediaRes.arrayBuffer())
       if (mediaBuffer.length < 10000) throw new Error('Video inválido desde el servidor')
-      await conn.sendMessage(msg.chat, { video: mediaBuffer, mimetype: 'video/mp4', caption: `🎬 ${data.titulo || ''}` }, { quoted: msg })
+      await conn.sendMessage(msg.chat, { video: mediaBuffer, mimetype: 'video/mp4', caption: decorarMensaje(`🎬 ${data.titulo || ''}`) }, { quoted: msg })
     } else {
       const res = await ft(SERVER_URL + '/api/social/audio?url=' + encodeURIComponent(url) + '&plataforma=facebook', DL_HEADERS)
       if (!res.ok) throw new Error('Error del servidor')

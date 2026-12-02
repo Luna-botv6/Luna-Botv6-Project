@@ -4,6 +4,7 @@ import { getTagallMode, setTagallMode, resetTagallMode } from '../lib/funcion/ta
 import { getCustomTemplate } from '../lib/funcion/tagallTemplateStore.js';
 import { renderTagallTemplate } from '../lib/funcion/tagallPlaceholders.js';
 import { registerDynamicMessage } from '../lib/funcion/dynamicMessageTracker.js';
+import { decorarMensaje } from '../lib/funcion/navidad.js';
 
 const cooldowns = new Map();
 const _langCache = new Map();
@@ -120,6 +121,7 @@ const handler = async (m, { conn, args, isOwner, usedPrefix, command }) => {
     }
 
     let sentMsg;
+    texto = decorarMensaje(texto);
     if (customTemplate?.image) {
       sentMsg = await conn.sendMessage(chatId, {
         image: fs.readFileSync(customTemplate.image),

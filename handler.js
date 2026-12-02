@@ -18,6 +18,7 @@ import { isValidMessage, isDuplicate, extractMessageText, extractSenderAndChat, 
 import { checkUserPermissions } from './lib/funcion/userPermissions.js';
 import { matchPrefix, parseCommandWithPrefix, checkCommandAcceptance, parseCommandText } from './lib/funcion/commandParser.js';
 import { ensureBotSettings } from './lib/funcion/databaseManager.js';
+import { decorarAviso } from './lib/funcion/navidad.js';
 import { startCacheCleanupInterval } from './lib/funcion/cacheManager.js';
 import { limitCache } from './lib/funcion/cacheLimit.js';
 import { handleParticipantsUpdate } from './lib/funcion/groupMetadata.js';
@@ -1099,7 +1100,7 @@ async function antideleteOne(conn, key) {
     let senderTag = deleter || 'desconocido';
     try { senderTag = '@' + String(conn.decodeJid(deleter)).split('@')[0]; } catch { try { senderTag = '@' + String(deleter).split('@')[0]; } catch {} }
     const linea = '━━━━━━━━━━━━━━━━━━━━━━━━';
-    const aviso = `${linea}\n🗑️ El usuario eliminó un mensaje\n${linea}\n👤 Usuario: ${senderTag}\n📅 Fecha: ${fecha}\n⏰ Hora (ARG): ${hora}\n📁 Tipo de mensaje: ${tipo}\n💬 Contenido: ${texto}`;
+    const aviso = decorarAviso(`${linea}\n🗑️ El usuario eliminó un mensaje\n${linea}\n👤 Usuario: ${senderTag}\n📅 Fecha: ${fecha}\n⏰ Hora (ARG): ${hora}\n📁 Tipo de mensaje: ${tipo}\n💬 Contenido: ${texto}`);
     try { await conn.sendMessage(msg.chat, { text: aviso, mentions: [conn.decodeJid(deleter)] }); } catch {}
     if (media) { try { await conn.copyNForward(msg.chat, msg); } catch {} }
   } catch {}
