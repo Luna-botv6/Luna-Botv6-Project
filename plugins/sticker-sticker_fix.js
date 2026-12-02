@@ -1,67 +1,54 @@
 import fetch from 'node-fetch';
-import { stickerServer } from '../src/libraries/sticker.js';
-import uploadFile from '../src/libraries/uploadFile.js';
-import uploadImage from '../src/libraries/uploadImage.js';
-import { webp2png } from '../src/libraries/webp2mp4.js';
+import { sticker } from '../src/libraries/sticker.js';
+
+const esWebp = (b) => Buffer.isBuffer(b) && b.length > 32 && b.toString('ascii', 8, 12) === 'WEBP';
 
 async function handler(m, { conn, args, usedPrefix, command }) {
-  let stiker = false;
+  const entradaEsUrl = isUrl((args || [])[0]);
+  const partes = (args || []).join(' ').trim().split(' ').filter(Boolean);
+  const packname = (entradaEsUrl ? global.packname : partes.shift()) || global.packname;
+  const author = partes.join(' ') || global.author;
 
+  const q = m.quoted ? m.quoted : m;
+  const mime = (q.msg || q).mimetype || q.mediaType || '';
+
+  let entrada = null;
   try {
-    let [packname, ...author] = args.join(' ').split(' ');
-    author = (author || []).join(' ');
-
-    let q = m.quoted ? m.quoted : m;
-    let mime = (q.msg || q).mimetype || q.mediaType || '';
-
-    let img = await q.download?.();
-
     if (/webp|image|video/i.test(mime)) {
-      stiker = await stickerServer(img, false, packname || global.packname, author || global.author, [], {});
+      entrada = await q.download();
     } else if (args[0] && isUrl(args[0])) {
       const u = await fetch(args[0]);
       if (u.status !== 200) throw new Error('No se pudo descargar la URL');
-      stiker = await stickerServer(await u.buffer(), false, packname || global.packname, author || global.author, [], {});
-    } else {
-      throw `[❗𝐈𝐍𝐅𝐎❗] 𝚁𝙴𝚂𝙿𝙾𝙽𝙳𝙴 𝙰 𝚄𝙽 𝚅𝙸𝙳𝙴𝙾, 𝙸𝙼𝙰𝙶𝙴𝙽 𝙾 𝙸𝙽𝚂𝙴𝚁𝚃𝙴 𝙴𝙻 𝙴𝙽𝙻𝙰𝙲𝙴 𝙳𝙴 𝚄𝙽𝙰 𝙸𝙼𝙰𝙶𝙴𝙽 𝚃𝙴𝚁𝙼𝙸𝙽𝙰𝙲𝙸𝙾́𝙽 .𝚓𝚙𝚐 𝙴𝙻 𝙲𝚄𝙰𝙻 𝚂𝙴𝚁𝙰 𝙲𝙾𝙽𝚅𝙴𝚁𝚃𝙸𝙳𝙾 𝙴𝙽 𝚂𝚃𝙸𝙲𝙺𝙴𝚁, 𝙳𝙴𝙱𝙴 𝚁𝙴𝚂𝙿𝙾𝙽𝙳𝙴𝚁 𝙾 𝚄𝚂𝙰𝚁 𝙴𝙻 𝙲𝙾𝙼𝙰𝙽𝙳𝙾 ${usedPrefix + command}*`;
+      entrada = await u.buffer();
     }
-  } catch (error) {
-    console.error(error);
-    try {
-      let [packname, ...author] = args.join(' ').split(' ');
-      author = (author || []).join(' ');
+  } catch (e) {
+    return m.reply(`❌ No pude descargar el archivo. Intenta de nuevo.\n${e?.message || e}`);
+  }
 
-      let q = m.quoted ? m.quoted : m;
-      let mime = (q.msg || q).mimetype || q.mediaType || '';
+  if (!Buffer.isBuffer(entrada) || !entrada.length) {
+    return m.reply(`❌ Respondé a un sticker, imagen o video, o pasá una URL de imagen.\nEjemplo: ${usedPrefix + command} https://telegra.ph/file/0dc687c61410765e98de2.jpg`);
+  }
 
-      let img = await q.download?.();
-      let out;
+  let stiker = null;
+  try {
+    stiker = await sticker(entrada, false, packname, author, ['✨'], {});
+  } catch {}
 
-if (/webp/i.test(mime)) out = await webp2png(img);
-      else if (/image/i.test(mime)) out = await uploadImage(img);
-      else if (/video/i.test(mime)) out = await uploadFile(img);
+  if (!esWebp(stiker)) {
+    return m.reply('❌ Error al crear el sticker. Intenta de nuevo.');
+  }
 
-      if (typeof out !== 'string') out = await uploadImage(img);
-
-      if (typeof out === 'string') {
-        const u = await fetch(out);
-        if (u.status !== 200) throw new Error('No se pudo descargar el archivo');
-        out = await u.buffer();
-      }
-
-      stiker = await stickerServer(out, false, global.packname, global.author, [], {});
-    } catch (error) {
-      stiker = '[❗𝐈𝐍𝐅𝐎❗] 𝙾𝙲𝚄𝚁𝚁𝙸𝙾 𝚄𝙽 𝙴𝚁𝚁𝙾𝚁, 𝚅𝚄𝙴𝙻𝚅𝙰 𝙰 𝙸𝙽𝚃𝙴𝙽𝚃𝙰𝚁𝙻𝙾. 𝚁𝙴𝚂𝙿𝙾𝙽𝙳𝙴 𝙰 𝚄𝙽 𝚅𝙸𝙳𝙴𝙾, 𝙸𝙼𝙰𝙶𝙴𝙽 𝙾 𝙸𝙽𝚂𝙴𝚁𝚃𝙴 𝙴𝙻 𝙴𝙽𝙻𝙰𝙲𝙴 𝙳𝙴 𝚄𝙽𝙰 𝙸𝙼𝙰𝙶𝙴𝙽 𝚃𝙴𝚁𝙼𝙸𝙽𝙰𝙲𝙸𝙾́𝙽 .𝚓𝚙𝚐 𝙴𝙻 𝙲𝚄𝙰𝙻 𝚂𝙴𝚁𝙰 𝙲𝙾𝙽𝚅𝙴𝚁𝚃𝙸𝙳𝙾 𝙴𝙽 𝚂𝚃𝙸𝙲𝙺𝙴𝚁';
-    }
-  } finally {
-    m.reply(stiker);
+  try {
+    await conn.sendMessage(m.chat, { sticker: stiker }, { quoted: m });
+  } catch (e) {
+    return m.reply(`❌ Error al enviar el sticker. Intenta de nuevo.`);
   }
 }
 
-handler.help = ['sfull'];
+handler.help = ['s2'];
 handler.tags = ['sticker'];
 handler.command = /^(s2|sticker2)$/i;
 
 export default handler;
 
-const isUrl = (text) => text.match(new RegExp(/https?:\/\/(www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_+.~#?&/=]*)(jpe?g|gif|png)/, 'gi'));
+const isUrl = (text) => /https?:\/\/\S+/i.test(String(text || ''));
