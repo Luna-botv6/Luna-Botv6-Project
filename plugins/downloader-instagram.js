@@ -4,6 +4,7 @@ import { interactiveUtils } from '../src/libraries/base/interactive.js'
 import { obtenerMenuIuman, verificarMenuIuman } from '../src/assets/images/menu/languages/es/menu-img.js'
 import { cargarOGenerarAPIKey } from '../src/libraries/api/apiKeyManager.js'
 import { cabecerasDescarga } from '../src/libraries/api/clientIdentity.js'
+import { decorarMensaje } from '../lib/funcion/navidad.js'
 
 const configContent = fs.readFileSync('./config.js', 'utf-8')
 if (!configContent.includes('Luna-Botv6')) throw new Error('Handler bloqueado')
@@ -82,7 +83,7 @@ async function descargar(conn, msg, tipo, url) {
       const item = items[i]
       const itemUrl = item.url || item.video
       const isVideo = itemUrl?.includes('.mp4') || !!item.thumbnail
-      const caption = `📸 ${data.titulo || ''}${items.length > 1 ? ` (${i + 1}/${items.length})` : ''}`
+      const caption = decorarMensaje(`📸 ${data.titulo || ''}${items.length > 1 ? ` (${i + 1}/${items.length})` : ''}`)
 
       const mediaRes = await ft(itemUrl, DL_HEADERS)
       if (!mediaRes.ok) throw new Error(isVideo ? 'Error descargando el video' : 'Error descargando la imagen')
