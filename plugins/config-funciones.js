@@ -96,6 +96,12 @@ const handler = async (m, { conn, usedPrefix, command, args, isSubOwner }) => {
           keys: ['audios', 'audios_bot', 'agaudios']
         },
         {
+          emoji: '🎤',
+          title: 'Notas de voz a texto',
+          desc: 'Pasa a texto cada nota de voz del grupo y la publica con el nombre de quien la mandó, sin etiquetar a nadie\n_Requiere ser admin_',
+          keys: ['tts']
+        },
+        {
           emoji: '🔒',
           title: 'Modo Restringido',
           desc: 'Solo usuarios registrados pueden usar el bot\n_Solo owner_',

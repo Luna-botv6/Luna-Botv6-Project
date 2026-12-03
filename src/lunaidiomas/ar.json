@@ -463,6 +463,11 @@
       "texto2": "[❗️INFORMAÇÃO❗️] عذرًا، حدث خطأ أثناء تنزيل الفيديو الخاص بك، يرجى المحاولة مرة أخرى",
       "texto3": "[❗️INFORMAÇÃO❗️] عذرًا، حدث خطأ أثناء تحويل الفيديو الخاص بك إلى صوت/MP3، يرجى المحاولة مرة أخرى"
     },
+    "voice_tts": {
+      "titulo": "🎤 *رسالة صوتية*",
+      "autor": "👤 *{nombre}*",
+      "desconocido": "غير معروف"
+    },
     "convertidor_toptt": {
       "texto1": "[❗️INFORMAÇÃO❗️] ارد على الفيديو أو الصوت الذي تريد تحويله إلى صوت/ملاحظة صوتية",
       "texto2": "[❗️INFORMAÇÃO❗️] عذرًا، حدث خطأ أثناء حفظ الفيديو الخاص بك، يرجى المحاولة مرة أخرى",
@@ -4944,6 +4949,7 @@
       ],
       "descripcion": "🎉 *WELCOME* - {prefix}{command} welcome\n   فعّل أو عطّل رسالة الترحيب عند انضمام أحد إلى المجموعة.\n\n👋 *BYE* - {prefix}{command} bye\n   فعّل أو عطّل رسالة الوداع عند خروج أحد من المجموعة.\n\n🚫 *ANTILINK* - {prefix}{command} antilink\n   احذف الرسائل التي تحتوي على روابط من مجموعات واتساب أخرى.\n\n🚫 *ANTILINK2* - {prefix}{command} antilink2\n   نسخة أكثر صرامة من antilink، ترصد وتحذف تقريبًا أي نوع من الروابط.\n\n🔐 *RESTRICT* - {prefix}{command} restrict {value}\n   فعّل قيود المجموعة لإزالة الأعضاء (للمالك فقط).\n\n📖 *AUTOREAD* - {prefix}{command} autoread {value}\n   ضع علامة مقروء تلقائيًا على كل الرسائل التي يتلقاها البوت.\n\n🎵 *AUDIOS* - {prefix}{command} audios\n   فعّل أو عطّل الرد التلقائي بالمقاطع الصوتية.\n\n🏷️ *AUTOSTICKER* - {prefix}{command} autosticker\n   حوّل الصور أو الفيديوهات إلى ملصقات تلقائيًا.\n\n📞 *ANTICALL* - {prefix}{command} anticall {value}\n   احظر المكالمات الواردة تلقائيًا.\n\n☢️ *ANTITOXIC* - {prefix}{command} antitoxic\n   ارصد واحذف الرسائل التي تحتوي على كلمات مسيئة.\n\n👑 *MODOADMIN* - {prefix}{command} modoadmin\n   المشرفون فقط يمكنهم استخدام الأوامر.\n\n⏰ *AFK* - {prefix}{command} afk\n   تحكّم في استخدام وضع AFK.\n\n🗑️ *ANTIDELETE* - {prefix}{command} antidelete\n   امنع حذف الرسائل.\n\n📊 *AUDIOS_BOT* - {prefix}{command} audios_bot {value}\n   فعّل أو عطّل مقاطع البوت الصوتية.\n\n🎯 *ANTISPAM* - {prefix}{command} antispam {value}\n   احظر المستخدمين المزعجين.\n\n📝 *ANTIPRIVADO* - {prefix}{command} antiprivado {value}\n   امنع الرسائل الخاصة.\n\n🌐 *MODOPUBLICO* - {prefix}{command} modopublico {value}\n   انتقل إلى الوضع العام.\n\n👀 *VIEWIMAGE* - {prefix}{command} viewimage {value}\n   فعّل معاينة الصور.\n\n🢀 *MODOGRUPOS* - {prefix}{command} modogrupos {value}\n   اسمح بالاستخدام في المجموعات فقط.",
       "desc_features": {
+        "tts": "يحوّل كل رسالة صوتية في المجموعة إلى نص وينشرها باسم المرسل (بدون إشارة).",
         "welcome": "يرسل الترحيب عندما *ينضم* أحد إلى المجموعة.",
         "bye": "يرسل الوداع عندما *يخرج* أحد من المجموعة.",
         "detect": "يُبلغ عن تغييرات الاسم أو الوصف أو أيقونة المجموعة.",
