@@ -9,7 +9,8 @@ import fs from 'fs';
 import chalk from 'chalk';
 import ws from 'ws';
 import { EventEmitter } from 'events';
-import { isVoiceMessage, handleVoiceMessage } from './plugins/voice-handler.js';
+import { isVoiceMessage, handleVoiceMessage, esNotaDeVoz, transcribirNotaDeVoz } from './plugins/voice-handler.js';
+import { textoNotaDeVoz, notaDeVozActivada } from './lib/funcion/nota-voz.js';
 import { getConfig, getConfigChatIds } from './lib/funcConfig.js';
 import { readFile } from 'fs/promises';
 import { addExp, getUserStats, setUserStats, registrarChatUsuario } from './lib/stats.js';
@@ -23,7 +24,7 @@ import { startCacheCleanupInterval } from './lib/funcion/cacheManager.js';
 import { limitCache } from './lib/funcion/cacheLimit.js';
 import { handleParticipantsUpdate } from './lib/funcion/groupMetadata.js';
 import { invalidateGroupCount } from './src/libraries/print.js';
-import { getGroupDataForPlugin, resolveIsSuperAdmin, mezclarParticipantes } from './lib/funcion/pluginHelper.js';
+import { getGroupDataForPlugin, resolveIsSuperAdmin, mezclarParticipantes, buscarNombreEnParticipantes } from './lib/funcion/pluginHelper.js';
 import { normalizarMensaje } from './lib/identidad.js';
 import { registerLidToJid } from './lib/funcion/userManager.js';
 import { gcIfNeeded } from './lib/gcHelper.js';
@@ -413,6 +414,39 @@ export async function handler(chatUpdate) {
     if (m.isGroup && m.chat && m.sender) registrarChatUsuario(m.sender, m.chat);
 
     const globalPrefix = this.prefix || global.prefix;
+
+    const _notaDeVoz = esNotaDeVoz(m);
+    let _ttsNotas = false;
+    if (_notaDeVoz && String(chat || '').endsWith('@g.us')) {
+      try { _ttsNotas = notaDeVozActivada(getConfig(chat)); } catch {}
+    }
+
+    if (_notaDeVoz && _ttsNotas) {
+      const jid = chat || m.key.remoteJid;
+      let datos = null;
+      try { datos = await transcribirNotaDeVoz(this, m); } catch (e) { console.error(`[VOICE-TTS] No se pudo leer la nota: ${e.message}`); }
+      if (datos?.texto) {
+        try {
+          const gd = await getGroupDataForPlugin(this, jid, sender);
+          const nombre = buscarNombreEnParticipantes(gd?.participants || [], sender) || String(m.pushName || '').trim();
+          const _lang = global.db?.data?.chats?.[jid]?.language || global.defaultLenguaje || 'es';
+          let _tVoz = {};
+          try { _tVoz = JSON.parse(fs.readFileSync('./src/lunaidiomas/' + _lang + '.json', 'utf8'))?.plugins?.voice_tts || {}; } catch {}
+          const tarjeta = textoNotaDeVoz({ nombre, texto: datos.texto, textos: _tVoz });
+          if (tarjeta) await this.sendMessage(jid, { text: tarjeta }, { quoted: m });
+        } catch (e) {
+          console.error(`[VOICE-TTS] No se pudo publicar la nota: ${e.message}`);
+        }
+      } else {
+        console.log('[VOICE-TTS] La nota no devolvio texto (audio inaudible o /transcribe sin respuesta)');
+      }
+      if (isVoiceMessage(m, this)) {
+        await handleVoiceMessage(this, m, jid, processedVoiceMessages, datos).catch(e =>
+          console.error(`Error en mensaje de voz: ${e.message}`)
+        );
+      }
+      return;
+    }
 
     if (isVoiceMessage(m, this)) {
       const jid = m.key.remoteJid;
