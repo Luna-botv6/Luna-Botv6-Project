@@ -452,6 +452,7 @@
       ],
       "descripcion": "🎉 *WELCOME* - {prefix}{command} welcome\n   Enables or disables the welcome message when someone joins the group.\n\n👋 *BYE* - {prefix}{command} bye\n   Enables or disables the goodbye message when someone leaves the group.\n\n🚫 *ANTILINK* - {prefix}{command} antilink\n   Deletes messages containing WhatsApp group links.\n\n🚫 *ANTILINK2* - {prefix}{command} antilink2\n   Stronger anti-link system, detects almost any link.\n\n🔐 *RESTRICT* - {prefix}{command} restrict {value}\n   Enables group restrictions (owner only).\n\n📖 *AUTOREAD* - {prefix}{command} autoread {value}\n   Automatically marks all messages as read.\n\n🎵 *AUDIOS* - {prefix}{command} audios\n   Enables or disables automatic audio responses.\n\n🏷️ *AUTOSTICKER* - {prefix}{command} autosticker\n   Automatically converts images or videos into stickers.\n\n📞 *ANTICALL* - {prefix}{command} anticall {value}\n   Automatically blocks incoming calls.\n\n☢️ *ANTITOXIC* - {prefix}{command} antitoxic\n   Detects and removes toxic messages.\n\n👑 *ADMINMODE* - {prefix}{command} modoadmin\n   Only admins can use bot commands.\n\n⏰ *AFK* - {prefix}{command} afk\n   Controls AFK mode usage.\n\n🗑️ *ANTIDELETE* - {prefix}{command} antidelete\n   Prevents message deletion.\n\n📊 *AUDIOS_BOT* - {prefix}{command} audios_bot {value}\n   Enables or disables bot audios.\n\n🎯 *ANTISPAM* - {prefix}{command} antispam {value}\n   Blocks spam users.\n\n📝 *ANTIPRIVATE* - {prefix}{command} antiprivado {value}\n   Blocks private messages.\n\n🌐 *PUBLICMODE* - {prefix}{command} modopublico {value}\n   Switches to public mode.\n\n👀 *VIEWIMAGE* - {prefix}{command} viewimage {value}\n   Enables image preview.\n\n🢀 *GROUPMODE* - {prefix}{command} modogrupos {value}\n   Restricts usage to groups only.",
       "desc_features": {
+        "tts": "Turns every voice note in the group into text and posts it with the sender's name (no mention).",
         "welcome": "Sends a welcome message when someone *joins* the group.",
         "bye": "Sends a goodbye message when someone *leaves* the group.",
         "detect": "Notifies changes like name, description or group icon.",
@@ -3469,6 +3470,11 @@
       "texto1": "[❗️INFORMATION❗️] REPLY TO THE VIDEO OR AUDIO YOU WANT TO CONVERT TO AUDIO/MP3",
       "texto2": "[❗️INFORMATION❗️] SORRY, AN ERROR OCCURRED WHILE DOWNLOADING YOUR VIDEO, PLEASE TRY AGAIN",
       "texto3": "[❗️INFORMATION❗️] SORRY, AN ERROR OCCURRED WHILE CONVERTING YOUR VIDEO TO AUDIO/MP3, PLEASE TRY AGAIN"
+    },
+    "voice_tts": {
+      "titulo": "🎤 *VOICE NOTE*",
+      "autor": "👤 *{nombre}*",
+      "desconocido": "unknown"
     },
     "convertidor_toptt": {
       "texto1": "[❗️INFORMATION❗️] REPLY TO THE VIDEO OR AUDIO YOU WANT TO CONVERT TO AUDIO/VOICE NOTE",

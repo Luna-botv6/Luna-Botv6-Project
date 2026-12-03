@@ -464,6 +464,11 @@
       "texto2": "[❗️ИНФОРМАЦИЯ❗️] К СОЖАЛЕНИЮ, ПРОИЗОШЛА ОШИБКА ПРИ ЗАГРУЗКЕ ВИДЕО, ПОЖАЛУЙСТА, ПОПРОБУЙТЕ СНОВА",
       "texto3": "[❗️ИНФОРМАЦИЯ❗️] К СОЖАЛЕНИЮ, ПРОИЗОШЛА ОШИБКА ПРИ ПРЕОБРАЗОВАНИИ ВИДЕО В АУДИО/MP3, ПОЖАЛУЙСТА, ПОПРОБУЙТЕ СНОВА"
     },
+    "voice_tts": {
+      "titulo": "🎤 *ГОЛОСОВОЕ СООБЩЕНИЕ*",
+      "autor": "👤 *{nombre}*",
+      "desconocido": "неизвестно"
+    },
     "convertidor_toptt": {
       "texto1": "[❗️ИНФОРМАЦИЯ❗️] ОТВЕТЬТЕ НА ВИДЕО ИЛИ АУДИО, КОТОРОЕ ХОТИТЕ ПРЕОБРАЗОВАТЬ В АУДИО/ГОЛОСОВОЕ СООБЩЕНИЕ",
       "texto2": "[❗️ИНФОРМАЦИЯ❗️] К СОЖАЛЕНИЮ, ПРОИЗОШЛА ОШИБКА ПРИ СОХРАНЕНИИ ВИДЕО, ПОЖАЛУЙСТА, ПОПРОБУЙТЕ СНОВА",
@@ -4331,6 +4336,7 @@
       ],
       "descripcion": "🎉 *WELCOME* - {prefix}{command} welcome\n   Включает или отключает приветствие, когда кто-то входит в группу.\n\n👋 *BYE* - {prefix}{command} bye\n   Включает или отключает прощание, когда кто-то выходит из группы.\n\n🚫 *ANTILINK* - {prefix}{command} antilink\n   Удаляет сообщения со ссылками на другие группы WhatsApp.\n\n🚫 *ANTILINK2* - {prefix}{command} antilink2\n   Более строгая версия antilink: распознаёт и удаляет почти любые ссылки.\n\n🔐 *RESTRICT* - {prefix}{command} restrict {value}\n   Включает ограничения группы на удаление участников (только владелец).\n\n📖 *AUTOREAD* - {prefix}{command} autoread {value}\n   Автоматически помечает прочитанными все сообщения, которые получает бот.\n\n🎵 *AUDIOS* - {prefix}{command} audios\n   Включает или отключает автоответ аудио.\n\n🏷️ *AUTOSTICKER* - {prefix}{command} autosticker\n   Автоматически превращает изображения или видео в стикеры.\n\n📞 *ANTICALL* - {prefix}{command} anticall {value}\n   Автоматически блокирует входящие звонки.\n\n☢️ *ANTITOXIC* - {prefix}{command} antitoxic\n   Распознаёт и удаляет сообщения с токсичными словами.\n\n👑 *MODOADMIN* - {prefix}{command} modoadmin\n   Только администраторы могут использовать команды.\n\n⏰ *AFK* - {prefix}{command} afk\n   Управляет использованием режима AFK.\n\n🗑️ *ANTIDELETE* - {prefix}{command} antidelete\n   Не даёт удалять сообщения.\n\n📊 *AUDIOS_BOT* - {prefix}{command} audios_bot {value}\n   Включает или отключает аудио бота.\n\n🎯 *ANTISPAM* - {prefix}{command} antispam {value}\n   Блокирует спамеров.\n\n📝 *ANTIPRIVADO* - {prefix}{command} antiprivado {value}\n   Запрещает личные сообщения.\n\n🌐 *MODOPUBLICO* - {prefix}{command} modopublico {value}\n   Переключает в публичный режим.\n\n👀 *VIEWIMAGE* - {prefix}{command} viewimage {value}\n   Включает предпросмотр изображений.\n\n🢀 *MODOGRUPOS* - {prefix}{command} modogrupos {value}\n   Разрешает использование только в группах.",
       "desc_features": {
+        "tts": "Переводит каждую голосовую заметку группы в текст и публикует её с именем отправителя (без упоминания).",
         "welcome": "Отправляет приветствие, когда кто-то *входит* в группу.",
         "bye": "Отправляет прощание, когда кто-то *выходит* из группы.",
         "detect": "Уведомляет об изменениях названия, описания или иконки группы.",

@@ -1,9 +1,10 @@
-﻿import { downloadMediaMessage } from '@whiskeysockets/baileys'
+import { downloadMediaMessage } from '@whiskeysockets/baileys'
 import * as _baileys from '@whiskeysockets/baileys'
 
 const areJidsSameUser = _baileys.areJidsSameUser || ((a, b) => String(a || '').split('@')[0].split(':')[0] === String(b || '').split('@')[0].split(':')[0])
 
 import { getGroupDataForPlugin } from '../lib/funcion/pluginHelper.js'
+import { esNotaVozDeAudio } from '../lib/funcion/nota-voz.js'
 import { dispatchToPlugins } from './pluginDispatch.js'
 import { cargarOGenerarAPIKey } from '../src/libraries/api/apiKeyManager.js'
 import { obtenerMenuChat, verificarMenuChat } from '../src/assets/images/menu/languages/es/menu-img.js'
@@ -89,6 +90,29 @@ function getQuotedContext(msg) {
   return ctx
 }
 
+export function esNotaDeVoz(msg) {
+  return esNotaVozDeAudio(getAudioMessage(msg))
+}
+
+export async function leerNotaDeVoz(conn, msg) {
+  const directAudio = getAudioMessage(msg)
+  const audioMsg = directAudio || getQuotedAudio(msg)
+  if (!audioMsg) return null
+  const base = _getBaseMessage(msg)
+  const dlMsg = directAudio && base ? { key: msg.key, message: base } : msg
+  const buffer = await downloadMediaMessage(dlMsg, 'buffer', {})
+  if (!buffer || !buffer.length) return null
+  const mimeType = audioMsg.mimetype || 'audio/ogg'
+  return { audioMsg, buffer, base64: buffer.toString('base64'), mimeType }
+}
+
+export async function transcribirNotaDeVoz(conn, msg) {
+  const datos = await leerNotaDeVoz(conn, msg)
+  if (!datos) return null
+  const texto = await transcribir(datos.base64, datos.mimeType)
+  return { ...datos, texto }
+}
+
 export function isVoiceMessage(msg, conn) {
   const audio = getAudioMessage(msg)
   if (!audio) return false
@@ -126,7 +150,7 @@ async function transcribir(base64, mimeType) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-API-Key': API_KEY },
       body: JSON.stringify({ audioBase64: base64, mimeType }),
-      signal: AbortSignal.timeout(30000)
+      signal: AbortSignal.timeout(90000)
     })
     if (!res.ok) return null
     const data = await res.json()
@@ -198,32 +222,24 @@ function puedeUsarIA(conn, msg, chatId) {
   }
 }
 
-export async function handleVoiceMessage(conn, msg, chatId, recentMsgs) {
+export async function handleVoiceMessage(conn, msg, chatId, recentMsgs, previa = null) {
   try {
-    const directAudio = getAudioMessage(msg)
-    const audioMsg = directAudio || getQuotedAudio(msg)
+    const audioMsg = getAudioMessage(msg) || getQuotedAudio(msg)
     if (!audioMsg) return
     if (!puedeUsarIA(conn, msg, chatId)) return
 
-    let dlMsg
-    if (directAudio) {
-      const base = _getBaseMessage(msg)
-      dlMsg = base ? { key: msg.key, message: base } : msg
-    } else {
-      dlMsg = msg
-    }
-    const buffer = await downloadMediaMessage(dlMsg, 'buffer', {})
-    if (!buffer || !buffer.length) {
+    const datos = previa || await leerNotaDeVoz(conn, msg)
+    if (!datos) {
       await conn.sendMessage(chatId, { text: 'No pude descargar ese audio, podÃ©s mandarlo de nuevo' }, { quoted: msg })
       return
     }
 
-    const mimeType = audioMsg.mimetype || 'audio/ogg'
-    const base64 = buffer.toString('base64')
+    const mimeType = datos.mimeType || 'audio/ogg'
+    const base64 = datos.base64
     const voiceAudio = { base64, mimeType }
 
     await conn.sendPresenceUpdate?.('composing', chatId)
-    const texto = await transcribir(base64, mimeType)
+    const texto = datos.texto !== undefined ? datos.texto : await transcribir(base64, mimeType)
 
     const esInaudible = !texto || !texto.trim()
 
