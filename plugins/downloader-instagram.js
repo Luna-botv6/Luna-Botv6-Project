@@ -73,7 +73,13 @@ async function descargar(conn, msg, tipo, url) {
     }
 
     const res = await ft(SERVER_URL + '/api/instagram?url=' + encodeURIComponent(url), DL_HEADERS)
-    const data = await res.json()
+    const crudo = await res.text()
+    let data
+    try {
+      data = JSON.parse(crudo)
+    } catch {
+      throw new Error('Instagram no me está dejando bajar ese enlace ahora (el servidor respondió mal). Probá en unos minutos o con otro link.')
+    }
     if (!data.status || !data.video) throw new Error(data.error || 'Sin media')
 
     const items = data.items?.length ? data.items : [{ url: data.video, thumbnail: data.thumbnail }]
