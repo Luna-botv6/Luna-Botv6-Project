@@ -30,7 +30,7 @@
   <a href="https://whatsapp.com/channel/0029VbANyNuLo4hedEWlvJ3Y">
     <img src="https://img.shields.io/badge/💬%20WhatsApp-Canal%20Oficial-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=128C7E" alt="WhatsApp"/>
   </a>
-  <img src="https://img.shields.io/badge/🔥%20Estado-100%25%20OPERATIVO-00fff7?style=for-the-badge&logo=statuspage&logoColor=black&labelColor=0d0d0d" alt="Status"/>
+  <img src="https://img.shields.io/badge/🟢%20Estado-En%20línea-00fff7?style=for-the-badge&logo=statuspage&logoColor=black&labelColor=0d0d0d" alt="Status"/>
   <img src="https://img.shields.io/badge/🤖%20Plugins-375%2B-FF6B9D?style=for-the-badge&logo=electron&logoColor=white&labelColor=3d0a20" alt="Plugins"/>
 </p>
 
@@ -52,19 +52,20 @@
 
 </div>
 
-**Luna Bot V6** es un bot de WhatsApp avanzado, **100% open source (MIT)** y gratuito. Está construido sobre **Baileys** y cuenta con un **motor de IA y NLP desarrollado por su autor**, pensado para que los grupos tengan herramientas reales, diversión y una **IA que entiende el español rioplatense de forma natural**.
+**Luna Bot V6** es un bot de WhatsApp pensado para grupos activos, hecho en Argentina. Tiene **375+ plugins**, una IA que entiende el español rioplatense y un panel web para administrarlo todo desde el navegador. El bot es liviano a propósito: los tres motores que hacen el trabajo pesado corren en servidores aparte, y el bot solo les pide lo que necesita. Por eso no se satura.
 
 | | 💎 Detalle |
 |:---|:---|
 | 🤖 **Qué es** | Bot de WhatsApp con **375+ plugins** (700+ comandos y atajos) organizados por categoría |
-| 🧠 **IA propia** | Conversación natural **sin prefijos** (`@Luna` + lo que necesites) · agentes especializados: inteligencia, música/descargas y control |
-| 🌍 **Idiomas** | 🇪🇸 Español · 🇧🇷 Português · 🇺🇸 English — multi-idioma **por usuario** |
+| 🧠 **IA** | Conversación natural **sin prefijos** (`@Luna` + lo que necesites), en español rioplatense |
+| 🧩 **Cómo funciona** | Bot liviano + **3 motores externos**: IA, descargas y control (te lo explico abajo) |
+| 🌍 **Idiomas** | 🇪🇸 Español · 🇧🇷 Português · 🇺🇸 English (+ 🇫🇷 Francés, 🇷🇺 Ruso, 🇸🇦 Árabe) — multi-idioma **por usuario** |
 | 📥 **Contenido** | Descargas YT/TikTok/IG/Spotify · juegos · RPG y economía · moderación · herramientas |
-| 🛡️ **Estabilidad** | Anti-ban real: delays humanos, rate limits y detección de baneos con logs |
-| 🔒 **Privacidad** | No comparte datos de usuarios · todo corre desde la propia cuenta del bot |
+| 🛡️ **Estabilidad** | Delays humanos, límites de ritmo y caída suave: si un motor no responde, el bot sigue |
+| 🔒 **Privacidad** | La memoria de cada grupo va separada · te detallo qué sale del bot y para qué ([ver más](#-seguridad-y-privacidad)) |
 | ⚙️ **Stack** | Node.js v18+ (ESM) · Baileys · LowDB · FFmpeg |
 | 👨‍💻 **Autor** | Germán Miño (Argentina) · mantenido activamente |
-| 📦 **Repositorio** | [github.com/Luna-botv6/Luna-Botv6-Project](https://github.com/Luna-botv6/Luna-Botv6-Project) · Licencia **MIT** |
+| 📦 **Repositorio** | [github.com/Luna-botv6/Luna-Botv6-Project](https://github.com/Luna-botv6/Luna-Botv6-Project) · cliente con licencia **MIT** |
 
 <div align="center">
 
@@ -72,12 +73,12 @@
 
 </div>
 
-- **Motor de IA y NLP propio**: el sistema de lenguaje natural y personalidad es desarrollo original del proyecto, con mantenimiento constante.
-- **Una IA que se entiende a todo**: se le habla como a una persona (sin comandos raros) y entiende el español de la calle — clima, recetas, letras, divisas, matemática, traducción y hasta *ejecutar comandos del grupo* por lenguaje natural.
-- **De los más completos en WhatsApp**: juegos, descargas, RPG con minería y tienda, economía, moderación de grupos y bienvenidas/despedidas configurables.
-- **Multi-idioma por usuario** y **compatibilidad total con LID** (los números nuevos que usa WhatsApp).
-- **Pensado para durar**: delays humanos y rate limits para reducir al mínimo el riesgo de ban, con detección de baneos y logs.
-- **Código abierto y mantenido**: licencia MIT, todo el código en GitHub, con actualizaciones activas.
+- **La IA se siente humana**: le hablás como a una persona, sin comandos raros, y entiende el español de la calle — clima, recetas, letras, divisas, cuentas, traducción y hasta ejecutar comandos del grupo por lenguaje natural.
+- **Liviana de verdad**: el trabajo pesado corre afuera, así que el bot anda con poca RAM y no compite con tus otras apps.
+- **De las más completas en WhatsApp**: juegos, descargas, RPG con minería y tienda, economía, moderación y bienvenidas/despedidas configurables.
+- **Multi-idioma por usuario** y **compatibilidad con LID** (los números nuevos de WhatsApp).
+- **Pensada para durar**: delays y límites de ritmo para cuidar la cuenta; si un servicio se cae, el bot avisa y sigue, nunca se cuelga reintentando.
+- **La mantengo al día**: licencia MIT para el cliente, actualizaciones y fixes constantes.
 
 ---
 
@@ -90,13 +91,12 @@
 
 | 🔗 Sección | 🔗 Sección | 🔗 Sección |
 |:---:|:---:|:---:|
-| [📋 En Resumen](#-en-resumen) | [✨ ¿Qué es Luna Bot?](#-qué-es-luna-bot) | [🎬 Miralo en Acción](#-miralo-en-acción) |
-| [📺 Tutoriales en Video](#-tutoriales-en-video) | [🛰️ Torre de Control](#-torre-de-control--panel-web) | [⚖️ Luna vs Otros Bots](#️-luna-vs-otros-bots) |
-| [🔐 Seguridad y Privacidad](#-seguridad-y-privacidad) | [🆕 Últimas Actualizaciones](#-últimas-actualizaciones) | [🟢 Estado del Servicio](#-estado-del-servicio) |
-| [🤖 Luna IA](#-luna-ia--inteligencia-artificial) | [🌟 Características](#-características) | [🎮 Juegos](#-juegos-disponibles) |
-| [🛣️ Roadmap](#️-roadmap) | [🚀 Instalación Rápida](#-instalación-rápida) | [⚙️ Configuración](#️-configuración) |
-| [⚡ Actualizaciones del Bot](#-sistema-de-actualización-inteligente) | [🤝 Contribuir](#-contribuir) | [👨‍💻 Creador](#-creador) |
-| [❤️ Apoyar el Proyecto](#️-apoyar-el-proyecto) |  |  |
+| [📋 En Resumen](#-en-resumen) | [🧩 Cómo está armado](#-cómo-está-armado) | [🎬 Miralo en Acción](#-miralo-en-acción) |
+| [📺 Tutoriales en Video](#-tutoriales-en-video) | [🛰️ Torre de Control](#-torre-de-control--panel-web) | [🔐 Seguridad y Privacidad](#-seguridad-y-privacidad) |
+| [🆕 Últimas Actualizaciones](#-últimas-actualizaciones) | [🟢 Estado del Servicio](#-estado-del-servicio) | [🤖 Luna IA](#-luna-ia--inteligencia-artificial) |
+| [🌟 Características](#-características) | [🎮 Juegos](#-juegos-disponibles) | [🛣️ Roadmap](#️-roadmap) |
+| [🚀 Instalación Rápida](#-instalación-rápida) | [⚙️ Configuración](#️-configuración) | [⚡ Actualizaciones del Bot](#-sistema-de-actualización-inteligente) |
+| [🤝 Contribuir](#-contribuir) | [👨‍💻 Creador](#-creador) | [❤️ Apoyar el Proyecto](#️-apoyar-el-proyecto) |
 
 </details>
 
@@ -106,19 +106,33 @@
 
 <div align="center">
 
-## ✨ ¿Qué es Luna Bot?
+## 🧩 Cómo está armado
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=18&pause=1000&color=00FFF7&center=true&vCenter=true&width=650&lines=Bot+completo+para+WhatsApp+hecho+con+Baileys;IA+conversacional+•+700%2B+comandos+•+multi-idioma;Moderación+•+RPG+•+Economía+•+Multimedia" alt="Que es" />
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=18&pause=1000&color=00FFF7&center=true&vCenter=true&width=650&lines=El+bot+es+liviano;El+trabajo+pesado+corre+afuera;Tres+motores+en+servidores+aparte" alt="Como esta armado" />
 
 </div>
 
-**Luna Bot V6** es un bot de WhatsApp avanzado, de código abierto, construido sobre **@whiskeysockets/baileys**. Pensado para grupos activos que quieren herramientas reales, entretenimiento y una IA que entiende el español rioplatense de forma natural.
+Hay algo que quiero dejar claro desde el principio, porque cambia cómo se entiende todo lo demás: **el bot no hace el trabajo pesado**. El bot se conecta a WhatsApp, entiende el mensaje y ejecuta el comando; cuando hace falta algo caro —pensar una respuesta, bajar un video, abrir el panel— se lo pide a uno de estos tres motores:
+
+| Motor | Qué resuelve | Dónde corre |
+|:---|:---|:---|
+| 🧠 **Luna IA** | Conversación, notas de voz, imágenes de respuesta y búsqueda | Servidor aparte |
+| 🎵 **Luna Descargas** | YouTube, TikTok, Instagram, Facebook, MP3 y herramientas | Servidor aparte |
+| 🛰️ **Torre de Control** | Panel web, estado, grupos, comandos y reinicio remoto | Servidor aparte |
+
+El bot manda el pedido y espera la respuesta. Nada más. Por eso:
+
+- **Está pensado para no saturarse**: la RAM y el CPU del bot quedan casi libres, aun con muchos grupos y muchos mensajes por hora.
+- **Aguanta si algo falla**: si un motor no contesta, el bot avisa y sigue con el resto. Nunca se queda reintentando en loop.
+- **Se actualiza sin bajar el bot**: cada motor se mejora por su lado y el bot no se toca.
+
+La contra, y también la digo: **esos tres servicios los mantengo yo**. Si se caen o los apago, los bots pierden IA, descargas o panel hasta que vuelvan. El código del bot es abierto; los servicios no.
 
 ```js
 const LunaBot = {
   version:     "6.0.0",
-  estado:      "🔥 ACTIVO — 24/7",
-  tecnologia:  "Baileys + LowDB + Agentes de Luna",
+  estado:      "🟢 En línea",
+  tecnologia:  "Baileys + LowDB + 3 motores externos",
   plugins:     "375+ plugins · 700+ comandos y atajos",
   idiomas:     ["🇦🇷 Español", "🇧🇷 Português", "🇺🇸 English"],
   caracteristicas: [
@@ -135,6 +149,8 @@ const LunaBot = {
 ```
 
 <div align="center">
+
+### 🌟 Lo que vas a encontrar
 
 <table>
 <tr>
@@ -189,7 +205,7 @@ const LunaBot = {
 </table>
 
 > [!NOTE]
-> Estas son recreaciones ilustrativas de una conversación con Luna, armadas para mostrar el estilo de interacción. Pronto se subiran capturas reales.
+> Estas son recreaciones ilustrativas de una conversación con Luna, armadas para mostrar el estilo de interacción. Pronto se suben capturas reales.
 
 </div>
 
@@ -231,7 +247,7 @@ const LunaBot = {
 
 La **Torre de Control** es el panel web central de Luna: desde el navegador administrás el bot entero sin tocar el servidor. Ahí ves el **estado general** y las **descargas en vivo**, y gestionás **grupos y chats** (mensajes, funciones, participantes, encuestas, relé de canales y zona de riesgo), **usuarios** (ban, block y advertencias), **owners y LID**, **comandos custom**, **frases**, **música** (búsqueda central de YouTube + reproductor) y hasta **actualizás o reiniciás el bot en remoto**.
 
-La mascota de la torre te guía con **tips, tour y FAQ**, y todo el panel se conecta directo con los **agentes de Luna**: el agente de control coordina el estado y la supervisión del sistema.
+La mascota de la torre te guía con **tips, tour y FAQ**, y el panel trabaja contra el motor de control, que coordina el estado y la supervisión del sistema.
 
 <table>
 <tr>
@@ -260,25 +276,6 @@ La mascota de la torre te guía con **tips, tour y FAQ**, y todo el panel se con
 
 <div align="center">
 
-## ⚖️ Luna vs Otros Bots
-
-</div>
-
-| Característica | 🌙 Luna Bot V6 | Bot genérico |
-|:---|:---:|:---:|
-| IA conversacional sin prefijos | ✅ | ❌ |
-| Agentes de Luna especializados (IA · música · control) | ✅ | ❌ |
-| Multi-idioma por usuario (ES/EN/PT) | ✅ | ⚠️ Rara vez |
-| Caché en disco persistente | ✅ | ❌ |
-| Comandos detectados por lenguaje natural | ✅ | ❌ |
-| RPG con economía, minería y tienda | ✅ | ⚠️ Básico |
-| Compatibilidad LID + números normales | ✅ | ⚠️ Parcial |
-| Instalación sin terminal (BoxMine) | ✅ | ❌ |
-
----
-
-<div align="center">
-
 ## 🔐 Seguridad y Privacidad
 
 <img src="https://raw.githubusercontent.com/Luna-botv6/base-archivos/main/src/assets/images/lm/lm_face_happy.webp" width="150"/>
@@ -289,27 +286,64 @@ La mascota de la torre te guía con **tips, tour y FAQ**, y todo el panel se con
 
 </div>
 
-En Luna la seguridad no es un extra que se agregó después. Desde el primer día está pensada para que **nadie más que vos tenga acceso a lo que pasa en el chat**, y para trabajar lo más parecido posible a como WhatsApp espera que se comporte una cuenta real.
+En Luna la privacidad no es un extra que se agregó después: está pensada desde el primer día para que **nadie más que vos tenga acceso a lo que pasa en el chat**. Y como también quiero que confíes en lo que digo, te cuento exactamente qué hace el bot con los datos, sin vueltas.
 
-### 🛡️ Tus datos son tuyos, y de nadie más
+### 🛡️ Qué hace el bot con tus datos
 
-- Luna **no comparte números, conversaciones, fotos, audios ni datos de ningún usuario** con terceros.
-- Cuando una función necesita procesar algo (por ejemplo, entender una nota de voz o una imagen para la IA), ese contenido se usa **solo para responderte** y no se publica ni se comparte con nadie.
-- El bot **no tiene acceso a tus datos privados**: no lee chats que no le corresponden ni guarda historial que no le pidas.
-- Nada de tu número queda expuesto: **todo lo que hace Luna lo hace desde su propia cuenta**.
+- **No lee chats ajenos**: solo procesa los mensajes que le llegan en los grupos donde está y los comandos que le mandan.
+- **La memoria va separada**: cada charla se guarda por **bot + grupo + usuario**, así que lo que hablás en un grupo no se mezcla con otro ni con tu privado.
+- **No vendo ni publico nada**: no hay listas de números, ni conversaciones, ni fotos para compartir con nadie.
+- **Tu número no queda expuesto**: todo lo hace la cuenta del bot, nunca la tuya.
 
-### 🤝 Código original, pensado para cuidarte
+### 📤 Qué sale del bot (y para qué)
 
-Todo el sistema de Luna se programó con la seguridad como base. No hay procesos ocultos, automatismos raros ni nada que use tu cuenta para otra cosa: es un código transparente, pensado para que la experiencia sea sana y confiable para el grupo y para vos.
+Para que la IA, las descargas y el panel funcionen, **el bot manda datos a los servicios de Luna**, que corren en servidores aparte de tu bot. Es la única forma de que el trabajo pesado no lo cargue tu servidor.
 
-### ⚖️ Hecho para respetar las normas de WhatsApp
+En cada consulta a la IA viaja esto:
 
-- Luna funciona sobre una versión **mejorada y personalizada de Baileys**, con ajustes pensados para un comportamiento **estable y responsable** — sin spam, sin masificar mensajes y sin forzar límites.
-- Respeta los tiempos y los límites normales de uso, lo que **reduce al mínimo el riesgo de baneo**, sin saltear ninguna regla.
-- Es una librería **no oficial**, como todo bot de WhatsApp, pero está construida para moverse **dentro de lo que WhatsApp permite**: sin exponer tu número y sin generar actividad sospechosa.
+| Dato | Para qué |
+|:---|:---|
+| El texto del mensaje y las menciones | Es lo que hay que responder |
+| El identificador del remitente y su nombre | Para saber quién habla y contestarle a esa persona |
+| El identificador del grupo, su nombre y la lista de admins | Para saber si estás en un grupo y quién manda ahí |
+| **La lista de owners del bot y el número del creador** | Para que la IA sepa si le habla el dueño o un usuario común, y no le dé privilegios a cualquiera |
+| El nombre y el prefijo del bot, la versión (hash de git), la hora y la zona horaria | Para que la respuesta sea coherente (fecha, formato, versión) |
+| Si el mensaje **cita un audio o un video**, ese archivo en base64 | Para entenderlo o transcribirlo |
+| Si escribís **una nota de voz**, el audio en base64 | Para transcribirla |
+
+Las **imágenes no se mandan**: si citás una foto, solo viaja su texto. Y para armar la respuesta, el servicio de IA puede apoyarse en **proveedores de IA externos**: ahí también va el texto que hay que procesar.
+
+Las descargas mandan **el link o el texto que buscaste**, nada más. Y el bot se registra en la **Torre de Control** para mostrarte estado, grupos y panel.
+
+Ese contenido se usa **solo para responderte**: no se publica, no se comparte con otros usuarios y no se vende. Queda en los servicios privados de Luna.
+
+> [!NOTE]
+> El servicio de IA guarda una **memoria corta (24 h)** por usuario y grupo para no perder el hilo, y un **registro técnico de las últimas 2.000 consultas** —con el texto, el tipo, el usuario y el grupo— para ver qué falla. Nada de eso se publica.
+
+### 🔒 Por qué parte del código está ofuscada
+
+En `plugins/lunaia/` (los 19 plugins de la IA) y en `server.js` —el panel local del bot, no uno de los motores— vas a encontrar archivos ofuscados. **No es para esconder nada raro: es para proteger la lógica de los servicios.** Son las partes que sostienen la IA y el panel, y si estuvieran legibles cualquiera las copiaría, las editaría y las revendería como propias.
+
+También vas a ver nombres raros en la configuración: las direcciones de los tres servicios están guardadas codificadas y con nombres de función que no dicen qué son. **Eso también es a propósito**: para que un fork no apunte a los servidores ni los use de gratis. No es una puerta trasera, es una dirección disimulada.
+
+Del resto del bot no hay nada ofuscado: los 375+ plugins, el handler, las librerías y los idiomas se leen enteros. Y sobre ejecutar código, para que quede claro:
+
+- Los plugins que corren son los del repo. Las actualizaciones llegan por **`git pull` desde `main`**; el bot no baja y ejecuta código suelto de un link.
+- Cuando la IA responde con `type: "command"`, el bot arma el comando como si lo hubieras escrito vos y lo vuelve a meter en el handler: **mismos permisos y mismos chequeos** que tu mensaje. No hay un atajo para la IA.
+- El panel puede generar comandos propios (`custom-commands-codegen.js`): arma un plugin local con el texto escapado. No ejecuta lo que escribe un usuario del grupo.
+- La calculadora (`.calc`) sí evalúa la operación con `new Function`, pero **antes reemplaza π y e por su valor numérico y valida que solo queden dígitos, operadores, paréntesis y punto**. No hay letras ni identificadores en lo que se evalúa.
 
 > [!TIP]
-> Lo más recomendable es usar un número dedicado para el bot. Cuanto más limpio y tranquilo sea el uso, más estable y segura va a ser la experiencia para todos.
+> Si querés auditar el bot, el cliente es MIT y el código legible está completo. Lo único cerrado son los servicios y su lógica.
+
+### ⚖️ Sobre las reglas de WhatsApp
+
+- Luna usa **Baileys**, una librería no oficial (como casi todos los bots de WhatsApp). Eso implica un **riesgo real de baneo**, y no te lo voy a vender como si fuera imposible.
+- Lo que hago es bajarlo al mínimo: **delays humanos**, límites de ritmo, nada de spam masivo y nada de forzar la API.
+- Tu cuenta no se usa para otra cosa: el bot no manda mensajes que no pediste ni se conecta a nada raro.
+
+> [!TIP]
+> Lo más recomendable es usar un número dedicado para el bot. Cuanto más limpio y tranquilo sea el uso, más estable va a ser la experiencia para todos.
 
 ---
 
@@ -317,18 +351,44 @@ Todo el sistema de Luna se programó con la seguridad como base. No hay procesos
 
 ## 🆕 Últimas Actualizaciones
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=20&pause=1000&color=00FFF7&center=true&vCenter=true&width=700&lines=🆕+Actualizaciones+Recientes;🛡️+Nuevos+filtros+por+grupo;🖼️+Cambiá+la+foto+del+grupo+con+.setimg" alt="Updates" />
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=20&pause=1000&color=00FFF7&center=true&vCenter=true&width=700&lines=🆕+Actualizaciones+Recientes;🎙️+Notas+de+voz+a+texto;🎬+.tovideo+con+audio;🛡️+Antitag+en+estados" alt="Updates" />
 
 </div>
 
 <details open>
+<summary><b>🎙️ 03/12/2026 — Notas de voz a texto, `.tovideo` con audio y antitag de estados</b></summary>
+
+<br>
+
+<p>
+  <img src="https://img.shields.io/badge/🎙️%20tts-Notas%20de%20voz%20a%20texto-00fff7?style=for-the-badge&labelColor=0d0d0d"/>
+  <img src="https://img.shields.io/badge/🎬%20.tovideo-Sticker%20con%20audio-8B5CF6?style=for-the-badge&labelColor=3b1d8a"/>
+  <img src="https://img.shields.io/badge/🛡️%20Antitag-Estados%20del%20grupo-EC4899?style=for-the-badge&labelColor=9F1239"/>
+</p>
+
+**🎙️ `.enable tts` — las notas de voz se pasan a texto**
+
+- En el grupo que lo active, cada nota de voz se transcribe y el bot la publica con el nombre en negrita y el texto en cita. No menciona a nadie, así no genera spam.
+- Es independiente de `.enable ia`: funciona aunque la IA esté apagada en el grupo.
+
+**🎬 `.tovideo` — el sticker animado sale con su audio**
+
+- Respondé a un sticker animado con `.tovideo` y el bot devuelve el video **con el sonido** (antes salía mudo). El audio sale del sticker: si el sticker no tiene sonido, el video también sale mudo.
+
+**🛡️ Antitag en estados — la mención al grupo**
+
+- Si alguien menciona al grupo en su estado y el antitag está activo, el bot lo detecta y lo saca del grupo (si el bot es admin). Owners y admins quedan exentos.
+
+</details>
+
+<details>
 <summary><b>🛡️ 14/11/2026 — Filtros nuevos por grupo + foto del grupo con `.setimg` 🖼️</b></summary>
 
 <br>
 
 <p>
   <img src="https://img.shields.io/badge/🚷%20Anti%20Números-por%20prefijo-00fff7?style=for-the-badge&labelColor=0d0d0d"/>
-  <img src="https://img.shields.io/badge/🕌%20Anti%20Árabes-automático-8B5CF6?style=for-the-badge&labelColor=5B21B6"/>
+  <img src="https://img.shields.io/badge/🌍%20Filtro-por%20prefijo-8B5CF6?style=for-the-badge&labelColor=5B21B6"/>
   <img src="https://img.shields.io/badge/📵%20Anti%20Llamadas-de%20grupo-EC4899?style=for-the-badge&labelColor=9F1239"/>
 </p>
 
@@ -337,9 +397,9 @@ Todo el sistema de Luna se programó con la seguridad como base. No hay procesos
 - `.enable antinumero 549` (o varios a la vez: `.enable antinumero 521 54`) — el bot borra el mensaje y **expulsa** a cualquier número que empiece con esos prefijos, tanto si escribe como si entra al grupo.
 - Guardá los prefijos una vez y después prendé/apagá el filtro con `.enable antinumero` / `.disable antinumero`.
 
-**🕌 Anti Árabes — un toque y listo**
+**Filtro por prefijo de país (`.enable antiarabes`)**
 
-- `.enable antiarabes` — usa la lista estándar de prefijos árabes. Borra el mensaje y expulsa.
+- Es el mismo `antinumero` con la lista de prefijos árabes ya cargada: borra el mensaje y expulsa.
 
 **📵 Anti Llamadas de Grupo — adiós al que llama**
 
@@ -354,6 +414,12 @@ Todo el sistema de Luna se programó con la seguridad como base. No hay procesos
 > Los 3 filtros y sus toggles también están en el panel (sección Funciones del grupo) y requieren que el bot sea **admin**. Owners y admins nunca son expulsados.
 
 </details>
+
+<div align="center">
+
+### ✏️ Personalización rápida
+
+</div>
 
 <details>
 <summary><b>✏️ Cambiar el nombre del bot</b></summary>
@@ -401,16 +467,16 @@ Ejemplo: `.setnamebot Luna IA 🤖`
 
 ## 🟢 Estado del Servicio
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=20&pause=1000&color=00FFF7&center=true&vCenter=true&repeat=true&width=500&lines=🟢+LUNA+BOT+ONLINE;✅+100%25+OPERATIVO;⚡+RESPUESTA+RÁPIDA;📡+24%2F7+SIN+INTERRUPCIONES" alt="Status" />
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=20&pause=1000&color=00FFF7&center=true&vCenter=true&repeat=true&width=560&lines=🟢+LUNA+BOT+EN+LINEA;🧠+IA+Y+DESCARGAS+ACTIVAS;🔧+MANTENIMIENTO+CONSTANTE" alt="Status" />
 
 <br>
 
 ```yaml
-🟢 Estado:          Completamente Operativo
+🟢 Estado:          En línea
 📱 Número Oficial:  +54 9 348 351 1079
-⏰ Disponibilidad:  24/7 Sin Interrupciones
 🌐 Región:          Argentina
-💬 Respuestas:      Instantáneas
+🔧 Mantenimiento:   constante (fixes y mejoras)
+🧩 Motores:         IA · Descargas · Control
 ```
 
 <br>
@@ -422,7 +488,7 @@ Ejemplo: `.setnamebot Luna IA 🤖`
 <br><br>
 
 > [!IMPORTANT]
-> El bot está funcionando con normalidad. Para soporte técnico, contactá el número oficial.
+> El bot está funcionando con normalidad. Si una función no responde, puede ser el motor de IA o el de descargas: si el servicio no contesta, el bot te avisa con un mensaje corto; si llegaste al límite de uso, solo te deja un ⏳. Para soporte, escribí al número oficial.
 
 </div>
 
@@ -440,15 +506,17 @@ Ejemplo: `.setnamebot Luna IA 🤖`
 
 <br>
 
-![IA Core](https://img.shields.io/badge/🧠-MOTOR_NLP_PROPIO-00fff7?style=for-the-badge&logo=openai&logoColor=black&labelColor=0d0d0d)
+![IA Core](https://img.shields.io/badge/🧠-IA_CONVERSACIONAL-00fff7?style=for-the-badge&logo=openai&logoColor=black&labelColor=0d0d0d)
 ![No Prefix](https://img.shields.io/badge/💬-SIN_PREFIJOS-8B5CF6?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=3b1d8a)
 ![Always On](https://img.shields.io/badge/⚡-SIEMPRE_ACTIVA-50DC78?style=for-the-badge&logo=statuspage&logoColor=white&labelColor=0a3320)
 ![LID Safe](https://img.shields.io/badge/🛡️-LID_COMPATIBLE-FF6B9D?style=for-the-badge&logo=shield&logoColor=white&labelColor=3d0a20)
 
 <br>
 
-> *Luna tiene una IA conversacional integrada directamente en el grupo.*
+> *Luna tiene una IA conversacional que te responde dentro del grupo.*
 > *No necesitás recordar comandos — solo mencionala y hablale natural.*
+>
+> El motor de IA corre en un servidor aparte: el bot solo lo consulta. Por eso puede pensar sin que el bot se ponga lento.
 
 </div>
 
@@ -468,7 +536,7 @@ const LunaIA = {
     "Comandos por lenguaje natural 🎯","Imágenes automáticas 🖼️",
   ],
 
-  ia:          "agentes de Luna especializados — siempre hay uno listo",
+  ia:          "servicio Luna IA — corre aparte, el bot solo lo consulta",
   busqueda:    "multi-fuente en paralelo — la mejor respuesta disponible",
   imagenes:    "búsqueda real + generación IA como último recurso",
   juegos:      ["Veo Veo 👁️", "Ahorcado 🎮"],
@@ -484,22 +552,21 @@ Mencioná a Luna en el grupo con su `@tag` seguido de lo que necesitás. Sin pre
 @Luna [lo que quieras]
 ```
 
+> [!NOTE]
+> Si le escribís desde el WhatsApp del propio bot no te va a contestar: ignora sus propios mensajes a propósito, para no entrar en bucle. Mandale el comando desde tu número (owner) o mencioná a `@Luna` en un grupo.
+
 ---
 
-### 🧩 Agentes de Luna
+### 🧩 Los motores (y por qué no te cuestan nada)
 
-Luna no es un solo bloque: por dentro trabaja con **varios agentes especializados**, cada uno entrenado para una tarea concreta. Cuando le pedís algo, el sistema elige al agente que mejor lo resuelve y responde. Si uno está ocupado, otro toma la posta sin que lo notes.
+Los tres motores —IA, descargas y control— corren en servidores que mantengo yo. Por eso **no te cuestan nada**: no pagás un hosting aparte ni tenés que instalar modelos en tu servidor.
 
-- **🎵 Agente de música y descargas** — resuelve YouTube, TikTok, Instagram, letras y audio.
-- **🧠 Agente de inteligencia** — conversa, responde, analiza imágenes y transcribe notas de voz.
-- **🛰️ Agente de control** — coordina todo desde la torre de control: orden, estado y supervisión.
-
-> Sin importar la hora ni la carga, Luna **siempre tiene un agente listo para responderte**.
+Eso sí: tienen **límites de uso**, para que nadie los sature y todos puedan usarlos. Si te pasás del límite, el bot no te escribe un sermón: te deja un ⏳ en el mensaje. Y si el servicio está caído, te contesta con un mensaje corto en vez de quedarse mudo.
 
 > [!IMPORTANT]
-> 💚 Los **agentes de Luna** —música y descargas, inteligencia y torre de control— son **100% gratis para todos los que usan Luna**.
+> 🌙 Para que el bot funcione completo, Luna está pensada para **BoxMine**: creás una cuenta gratis, vinculás tu correo y Discord, y listo. No necesitás terminal ni saber de servidores.
 >
-> 🌙 Para que el bot funcione **al 100% y con todo compatible**, Luna está diseñada para **BoxMine**: creás una cuenta **gratis**, vinculás tu **correo electrónico** y **Discord**, y listo — todo queda activo.
+> El correo y el Discord los pide **BoxMine** para habilitarte el servidor; el bot no los usa para nada.
 
 ---
 
@@ -765,6 +832,8 @@ Luna tiene **dos capas de caché persistente** que sobreviven a reinicios del se
 - Sistema de advertencias configurable
 - Filtros de palabras personalizables
 - Ban/Unban por usuario o por grupo
+- Anti-bot con captcha **«NO SOY BOT»**: si un bot reenvía los mensajes de Luna, le aparecen el botón y, si no lo toca, queda ignorado **solo en ese grupo**
+- Lista de ignorados por grupo (`.ignorarbot`) con botón para quitarlos desde el panel
 
 ### 💎 Economía Virtual
 - Sistema de minería de diamantes
@@ -773,7 +842,7 @@ Luna tiene **dos capas de caché persistente** que sobreviven a reinicios del se
 - Sistema bancario y apuestas
 
 ### 🤖 Funciones Inteligentes
-- Agentes de Luna para conversaciones, descargas y control
+- IA conversacional, descargas y control a través de los motores de Luna
 - Respuestas automáticas personalizables
 - Sistema AFK (Away From Keyboard)
 - Mensajes de bienvenida y despedida configurables
@@ -814,6 +883,9 @@ Luna tiene **dos capas de caché persistente** que sobreviven a reinicios del se
 Elegí tu plataforma y desplegá el acordeón — cada una tiene su guía completa sin que tengas que scrollear todo el README.
 
 </div>
+
+> [!NOTE]
+> No tenés que instalar modelos ni configurar keys de IA: el bot ya viene apuntando a los motores de Luna. Solo lo vinculás a WhatsApp y listo.
 
 <details>
 <summary><b>☁️ BoxMine (Recomendado — sin terminal)</b></summary>
@@ -1206,8 +1278,13 @@ global.wm       = 'Luna Bot V6 - Created by Germán Miño'
 | **Python** | v3.8+ | Para módulos específicos |
 | **FFmpeg** | Latest | Procesamiento multimedia |
 
-| **RAM** | 500MB mín. | 700MB+ recomendado |
-| **Almacenamiento** | 1.5GB | Espacio libre |
+| Recurso | Mínimo | Recomendado |
+|:---|:---|:---|
+| **RAM** | 500 MB | 700 MB+ |
+| **Almacenamiento** | 1.5 GB | 2 GB+ |
+
+> [!NOTE]
+> Los 500 MB alcanzan **porque el trabajo pesado no corre acá**: la IA, las descargas y el panel viven en servidores aparte. El bot solo conecta WhatsApp y ejecuta comandos, así que no necesita una máquina grande.
 
 ---
 
@@ -1268,6 +1345,9 @@ Luna-Botv6-Project/
 </div>
 
 Luna se actualiza desde su propio repositorio **sin que tengas que reinstalar nada**: detecta versiones nuevas, protege tu configuración y conserva backups automáticos por si necesitás volver atrás.
+
+> [!NOTE]
+> Las actualizaciones salen siempre de la rama `main` del repo. No hay canal beta ni una rama "estable" aparte: si algo se rompe, lo arreglo y vuelve con el siguiente pull.
 
 ### ☁️ En BoxMine es aún más simple
 
@@ -1331,10 +1411,10 @@ Luna no solo se actualiza: **se cura sola** cuando algo se rompe.
 
 - [x] Sistema multi-idioma (ES/EN/PT)
 - [x] Personalización de menú (imagen/GIF/video)
-- [x] Agentes de Luna especializados
+- [x] Tres motores: IA, descargas y control
 - [x] Panel web de administración (Torre de Control)
 - [ ] Nuevos juegos multijugador
-- [ ] Más idiomas soportados
+- [x] Idiomas extra: francés, ruso y árabe
 
 > [!NOTE]
 > Este roadmap se actualiza a medida que se van cerrando features — no representa fechas comprometidas.
@@ -1348,6 +1428,9 @@ Luna no solo se actualiza: **se cura sola** cuando algo se rompe.
 3. 📝 Commiteá tus cambios: `git commit -m 'Add NuevaFuncion'`
 4. 📤 Push a la rama: `git push origin feature/NuevaFuncion`
 5. 📄 Abrí un Pull Request
+
+> [!NOTE]
+> Los Pull Requests van sobre el **cliente del bot**, que es lo que está en este repo. Los tres motores (IA, descargas y control) son servicios privados: no están acá y no se abren a contribuciones. Si tu cambio toca `plugins/lunaia/` o el servidor, contámelo primero en un issue y lo reviso yo.
 
 ---
 
@@ -1405,7 +1488,9 @@ Luna usa librerías open source de la comunidad: [Baileys](https://github.com/Wh
 
 ## 📄 Licencia
 
-Licenciado bajo la [Licencia MIT](LICENSE).
+El **código del bot** está bajo la [Licencia MIT](LICENSE): lo podés leer, usar y modificar como quieras.
+
+Los **tres motores** (IA, descargas y control) son servicios que mantengo yo y **no se distribuyen** con el repo. Los archivos ofuscados que ves en `plugins/lunaia/` y en el servidor están así a propósito: podés usarlos como parte del bot, pero no están pensados para copiarlos ni revenderlos por separado.
 
 ---
 
