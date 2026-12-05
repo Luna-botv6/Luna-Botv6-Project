@@ -14,22 +14,19 @@ const handler = async (m, {conn, text}) => {
     delete conn.math[id];
     m.reply(tradutor.texto2);
   }
-  const val = text
-    .replace(/[^0-9\-\/+*×÷πEe()piPI/]/g, '')
+  const limpio = text
+    .replace(/[^0-9\-\/+*.×÷πEe()piPI]/g, '')
     .replace(/×/g, '*')
     .replace(/÷/g, '/')
-    .replace(/π|pi/gi, 'Math.PI')
-    .replace(/e/gi, 'Math.E')
     .replace(/\/+/g, '/')
     .replace(/\++/g, '+')
     .replace(/-+/g, '-');
-  const format = val
-    .replace(/Math\.PI/g, 'π')
-    .replace(/Math\.E/g, 'e')
-    .replace(/\//g, '÷')
-    .replace(/\*×/g, '×');
+  const val = limpio
+    .replace(/π|pi/gi, '(3.141592653589793)')
+    .replace(/e/gi, '(2.718281828459045)');
+  const format = limpio.replace(/pi/gi, 'π');
+  if (!/^[0-9+\-*/().\s]+$/.test(val)) return m.reply(tradutor.texto3);
   try {
-    console.log(val);
     const result = (new Function('return ' + val))();
     if (!result) return m.reply(tradutor.texto1);
     m.reply(`*${format}* = _${result}_`);
