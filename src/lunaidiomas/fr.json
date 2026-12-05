@@ -2119,7 +2119,7 @@
       "admin": "[❗] Seuls les administrateurs peuvent utiliser cette commande",
       "botadmin": "[❗] Le bot doit être administrateur du groupe pour utiliser cette commande",
       "falta": "[❗] Écris le texte que tu veux ajouter à la fin de la description",
-      "limite": "❌ Ça ne rentre pas : la description a déjà {usados} caractères et il ne reste que {libres} (maximum 500).",
+      "limite": "❌ Ça ne rentre pas : la description a déjà {usados} caractères et il ne reste que {libres} (maximum 2048).",
       "listo": "✅ *Ajouté à la fin de la description :*\n\n{texto}",
       "error": "[❗] Je n'ai pas pu changer la description, réessaie dans un moment"
     },
