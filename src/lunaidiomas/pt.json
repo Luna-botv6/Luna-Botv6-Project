@@ -4159,7 +4159,7 @@
       "admin": "[❗] Só os administradores podem usar este comando",
       "botadmin": "[❗] O bot precisa ser administrador do grupo para usar este comando",
       "falta": "[❗] Escreva o texto que você quer adicionar no final da descrição",
-      "limite": "❌ Não cabe: a descrição já tem {usados} caracteres e só restam {libres} livres (máximo 500).",
+      "limite": "❌ Não cabe: a descrição já tem {usados} caracteres e só restam {libres} livres (máximo 2048).",
       "listo": "✅ *Adicionado ao final da descrição:*\n\n{texto}",
       "error": "[❗] Não consegui mudar a descrição, tente de novo em instantes"
     },
