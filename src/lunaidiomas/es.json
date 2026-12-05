@@ -4324,6 +4324,14 @@
       "texto1": "✅ *La descripción del grupo ha sido modificada con éxito*",
       "texto2": "[❗] Escribe la nueva descripción del grupo"
     },
+    "gc_adddesc": {
+      "admin": "[❗] Solo los administradores pueden usar este comando",
+      "botadmin": "[❗] El bot debe ser administrador del grupo para usar este comando",
+      "falta": "[❗] Escribe el texto que querés agregar al final de la descripción",
+      "limite": "❌ No entra: la descripción ya tiene {usados} caracteres y solo quedan {libres} libres (máximo 500).",
+      "listo": "✅ *Agregado al final de la descripción:*\n\n{texto}",
+      "error": "[❗] No pude cambiar la descripción, probá de nuevo en un rato"
+    },
     "herramientas_readqrcode": {
       "texto1": "*[❗] Responde / escribe una imagen*",
       "texto2": "*El texto del código QR es:*"

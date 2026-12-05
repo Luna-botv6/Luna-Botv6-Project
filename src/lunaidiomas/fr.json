@@ -2115,6 +2115,14 @@
       "botadmin": "[❗] Le bot doit être administrateur du groupe pour utiliser cette commande",
       "texto2": "[❗] Écris la nouvelle description du groupe"
     },
+    "gc_adddesc": {
+      "admin": "[❗] Seuls les administrateurs peuvent utiliser cette commande",
+      "botadmin": "[❗] Le bot doit être administrateur du groupe pour utiliser cette commande",
+      "falta": "[❗] Écris le texte que tu veux ajouter à la fin de la description",
+      "limite": "❌ Ça ne rentre pas : la description a déjà {usados} caractères et il ne reste que {libres} (maximum 500).",
+      "listo": "✅ *Ajouté à la fin de la description :*\n\n{texto}",
+      "error": "[❗] Je n'ai pas pu changer la description, réessaie dans un moment"
+    },
     "gc_setname": {
       "texto1": "*[❗INFORMATION❗] LE NOM QUE VOUS VOULEZ METTRE DOIT ÊTRE LE MÊME QUE VOTRE NUMÉRO, IL NE PEUT PAS ÊTRE UTILISÉ*",
       "texto2": "*[❗INFORMATION❗] DÉSOLÉ POUR L'ERREUR, LE NOM NE PEUT PAS DÉPASSER 25 CARACTÈRES*"

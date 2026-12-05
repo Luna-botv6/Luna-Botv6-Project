@@ -4103,6 +4103,14 @@
       "texto1": "✅ *The group description has been successfully changed*",
       "texto2": "[❗] Write the new group description"
     },
+    "gc_adddesc": {
+      "admin": "[❗] Only admins can use this command",
+      "botadmin": "[❗] The bot must be a group admin to use this command",
+      "falta": "[❗] Write the text you want to add at the end of the description",
+      "limite": "❌ It does not fit: the description already has {usados} characters and only {libres} are left (max 500).",
+      "listo": "✅ *Added to the end of the description:*\n\n{texto}",
+      "error": "[❗] I could not change the description, try again in a moment"
+    },
     "herramientas_readqrcode": {
       "texto1": "*[❗] Reply / write an image*",
       "texto2": "*The QR code text is:*"

@@ -5,6 +5,7 @@ import { obtenerMenuIuman, verificarMenuIuman } from '../src/assets/images/menu/
 import { cargarOGenerarAPIKey } from '../src/libraries/api/apiKeyManager.js'
 import { cabecerasDescarga } from '../src/libraries/api/clientIdentity.js'
 import { decorarMensaje } from '../lib/funcion/navidad.js'
+import { avisoFacebook } from '../lib/funcion/social-search.js'
 
 const configContent = fs.readFileSync('./config.js', 'utf-8')
 if (!configContent.includes('Luna-Botv6')) throw new Error('Handler bloqueado')
@@ -95,7 +96,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
   if (command === 'facebook' || command === 'fb' || command === 'facebookdl' || command === 'fbdl') {
     if (!text) return conn.reply(m.chat, t.no_text.replace('{example}', example), m)
     if (!/(?:https?:\/\/)?(?:www\.|m\.)?(?:facebook\.com|fb\.watch)\/\S+/i.test(text))
-      return conn.reply(m.chat, t.invalid_url.replace('{example}', example), m)
+      return conn.reply(m.chat, avisoFacebook(idioma, usedPrefix), m)
 
    const msg_carousel =
   `📘 Facebook
