@@ -17,7 +17,6 @@ const DL_HEADERS = cabecerasDescarga(API_KEY)
 const TIMEOUT = 120000
 
 const BOT = () => global.BotName || 'LUNA'
-const sleep = ms => new Promise(r => setTimeout(r, ms))
 const ocultar = (m) => String(m || '').replace(/https?:\/\/\S+/g, '[enlace oculto]').replace(/key=\w+/gi, 'key=[oculta]')
 
 const safeEdit = async (conn, jid, text, key) => {
@@ -84,26 +83,23 @@ async function descargar(conn, msg, tipo, url) {
     if (!data.status || !data.video) throw new Error(data.error || 'Sin media')
 
     const items = data.items?.length ? data.items : [{ url: data.video, thumbnail: data.thumbnail }]
-    await safeEdit(conn, jid, card(tipo, 'listo', { titulo: data.titulo, total: items.length }), editKey)
+    const item = items[0]
+    const itemUrl = item?.url || item?.video || data.video
+    if (!itemUrl) throw new Error('Sin media')
+    const isVideo = itemUrl.includes('.mp4') || !!item?.thumbnail
+    const caption = decorarMensaje(`📸 ${data.titulo || ''}`)
 
-    for (let i = 0; i < items.length; i++) {
-      const item = items[i]
-      const itemUrl = item.url || item.video
-      const isVideo = itemUrl?.includes('.mp4') || !!item.thumbnail
-      const caption = decorarMensaje(`📸 ${data.titulo || ''}${items.length > 1 ? ` (${i + 1}/${items.length})` : ''}`)
+    const mediaRes = await ft(itemUrl, DL_HEADERS)
+    if (!mediaRes.ok) throw new Error(isVideo ? 'Error descargando el video' : 'Error descargando la imagen')
+    const mediaBuffer = Buffer.from(await mediaRes.arrayBuffer())
 
-      const mediaRes = await ft(itemUrl, DL_HEADERS)
-      if (!mediaRes.ok) throw new Error(isVideo ? 'Error descargando el video' : 'Error descargando la imagen')
-      const mediaBuffer = Buffer.from(await mediaRes.arrayBuffer())
-
-      if (isVideo) {
-        if (mediaBuffer.length < 10000) throw new Error('Video inválido desde el servidor')
-        await conn.sendMessage(msg.chat, { video: mediaBuffer, mimetype: 'video/mp4', caption }, { quoted: msg })
-      } else {
-        await conn.sendMessage(msg.chat, { image: mediaBuffer, caption }, { quoted: msg })
-      }
-      if (i < items.length - 1) await sleep(1500)
+    if (isVideo) {
+      if (mediaBuffer.length < 10000) throw new Error('Video inválido desde el servidor')
+      await conn.sendMessage(msg.chat, { video: mediaBuffer, mimetype: 'video/mp4', caption }, { quoted: msg })
+    } else {
+      await conn.sendMessage(msg.chat, { image: mediaBuffer, caption }, { quoted: msg })
     }
+    await safeEdit(conn, jid, card(tipo, 'listo', { titulo: data.titulo }), editKey)
   } catch (e) {
     await safeEdit(conn, jid, card(tipo, 'error', { error: ocultar(e.message) }), editKey)
   }
