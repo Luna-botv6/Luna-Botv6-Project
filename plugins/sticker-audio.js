@@ -125,16 +125,23 @@ const correr = (args) => new Promise((resolver, rechazar) => {
 const aOpus = async (buffer, seg) => {
   const id = `sa-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
   const entrada = path.join(os.tmpdir(), `${id}.bin`)
+  const intermedio = path.join(os.tmpdir(), `${id}.mp3`)
   const salida = path.join(os.tmpdir(), `${id}.ogg`)
   try {
     await fsp.writeFile(entrada, buffer)
-    await correr(['-i', entrada, '-vn', '-map', '0:a:0', '-t', String(seg), '-c:a', 'libopus', '-b:a', '32k', '-ar', '48000', '-ac', '1', '-application', 'voip', '-f', 'ogg', salida])
+    let fuente = entrada
+    try {
+      await correr(['-i', entrada, '-vn', '-map', '0:a:0', '-t', String(seg), '-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '44100', '-ac', '2', intermedio])
+      fuente = intermedio
+    } catch {}
+    await correr(['-i', fuente, '-vn', '-map', '0:a:0', '-c:a', 'libopus', '-b:a', '32k', '-ar', '48000', '-ac', '1', '-application', 'voip', '-f', 'ogg', salida])
     const listo = await fsp.readFile(salida)
     return listo?.length ? listo : null
   } catch {
     return null
   } finally {
     await fsp.unlink(entrada).catch(() => {})
+    await fsp.unlink(intermedio).catch(() => {})
     await fsp.unlink(salida).catch(() => {})
   }
 }
