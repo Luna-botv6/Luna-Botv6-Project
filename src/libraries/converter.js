@@ -84,6 +84,22 @@ function toAudio(buffer, ext) {
 }
 
 /**
+ * Convert Audio to a real MP3
+ * @param {Buffer} buffer Audio Buffer
+ * @param {String} ext File Extension
+ * @return {Promise<{data: Buffer, filename: String, delete: Function}>}
+ */
+function toMP3(buffer, ext) {
+  return ffmpeg(buffer, [
+    '-vn',
+    '-c:a', 'libmp3lame',
+    '-b:a', '192k',
+    '-ar', '44100',
+    '-ac', '2',
+  ], ext, 'mp3');
+}
+
+/**
  * Convert Audio to Playable WhatsApp Video
  * @param {Buffer} buffer Video Buffer
  * @param {String} ext File Extension
@@ -112,6 +128,7 @@ function toImage(buffer) {
 export {
   toAudio,
   toPTT,
+  toMP3,
   toVideo,
   toImage,
   ffmpeg,
