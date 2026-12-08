@@ -1,10 +1,14 @@
 import chalk from "chalk";
 import { resolveJidToPhone } from "../../lib/funcion/lid-resolver.js";
+import { estadoVersion } from "../../lib/funcion/version-bot.js";
+import { perfilActual } from "../../lib/funcion/perfil-recursos.js";
 
 const CMD_RE = /^[.!#/\\](\w+)/;
 const MEDIA_MAP = new Map([
   ["viewonce",   "👻 view once" ],
   ["extendedtext","💬 texto"    ],
+  ["conversation","💬 texto"    ],
+  ["text",      "💬 texto"    ],
   ["image",    "🖼️  imagen"  ],
   ["sticker",  "🧩 sticker"  ],
   ["video",    "🎬 video"    ],
@@ -68,6 +72,67 @@ const STARS  = "  ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ �
 const TOP    = "╭" + "━".repeat(W) + "╮";
 const DIV    = "├" + "━".repeat(W) + "┤";
 const BOTTOM = "╰" + "━".repeat(W) + "╯";
+
+const PERFIL = (() => {
+  try { return perfilActual(); } catch { return null; }
+})();
+const TOTAL_MB = parseInt(process.env.TOTAL_MEMORY_MB || "0", 10) || PERFIL?.totalMB || 0;
+const LIMITE_RSS_PCT = PERFIL?.reinicioRSSPct || 0;
+
+const fmtUptime = (segundos) => {
+  const s = Math.max(0, Math.floor(segundos || 0));
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  if (d) return `${d}d ${h}h`;
+  if (h) return `${h}h ${m}m`;
+  if (m) return `${m}m ${s % 60}s`;
+  return `${s}s`;
+};
+
+const fmtTamano = (bytes) => {
+  if (!bytes || bytes < 0) return "";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / 1048576).toFixed(1)} MB`;
+};
+
+const tamanoMedia = (msg) => {
+  if (!msg || typeof msg !== "object") return 0;
+  const claves = ["image", "video", "audio", "document", "sticker", "imageMessage", "videoMessage", "audioMessage", "documentMessage", "stickerMessage"];
+  for (const clave of claves) {
+    const media = msg[clave];
+    if (!media) continue;
+    if (Buffer.isBuffer(media) || media instanceof Uint8Array) return media.length;
+    if (typeof media === "number") return media;
+    if (typeof media === "string") return media.startsWith("http") ? 0 : media.length;
+    if (typeof media.fileLength === "number") return media.fileLength;
+    if (typeof media.length === "number") return media.length;
+  }
+  return 0;
+};
+
+const textoVersion = (cSys, cHrs, cGris) => {
+  const v = estadoVersion();
+  const id = v.commit ? (v.etiqueta ? v.etiqueta + " · " + v.commit : v.commit) : (v.etiqueta || "s/d");
+  if (v.situacion === "al dia") return cSys(id) + cGris("  ·  al día");
+  if (v.situacion === "nueva") return cHrs(id) + cGris("  ·  ") + cHrs("⬆ nueva " + (v.remoto || ""));
+  if (v.situacion === "sin_git") return cGris(id) + cHrs("  ·  ⚠ sin git");
+  if (v.situacion === "sin_red") return cGris(id) + cHrs("  ·  ⚠ GitHub no responde");
+  return cGris(id + "  ·  verificando…");
+};
+
+const textoRecursos = (cSys, cHrs, cGris) => {
+  const uptime = fmtUptime(process.uptime());
+  let rssMB = 0;
+  try { rssMB = Math.round(process.memoryUsage().rss / 1048576); } catch {}
+  const totalMB = TOTAL_MB || 512;
+  const pct = totalMB ? Math.round((rssMB / totalMB) * 100) : null;
+  const tope = LIMITE_RSS_PCT || 90;
+  const cRam = pct === null ? cSys : pct >= tope - 8 ? chalk.red : pct >= tope - 20 ? cHrs : cSys;
+  const ram = rssMB + "/" + totalMB + " MB" + (pct === null ? "" : ` (${pct}%)`);
+  return cSys(uptime) + cGris("  ·  ") + cRam(ram);
+};
 
 const isEdited = (m) => {
   const mtype = m.mtype || "";
@@ -225,6 +290,7 @@ export default async function printMessage(m, conn = { user: {} }) {
     const cCmd    = chalk.bold.hex("#FF00FF");
     const cArrow  = chalk.bold.hex("#c490f5");
     const cMsg    = chalk.bold.hex("#f8f8f2");
+    const cGris   = chalk.hex("#5a5278");
 
     const chatBadge = conn.isSubBot ? (isGroup ? "▶ SUB-BOT" : "▶ SUB PRIVADO") : (isGroup ? "▶ BOT" : "▶ PRIVADO");
     const row = (label, value) =>
@@ -278,8 +344,10 @@ export default async function printMessage(m, conn = { user: {} }) {
         cBadge(chatBadge),
       cBorder(DIV),
       row("BOT", cBot(botNum)),
+      row("VERSIÓN", textoVersion(cSys, cHrs, cGris)),
       row("USUARIO", usuarioGold ? cGold(usuario) : cUsr(usuario)),
       row("HORA", cHrs(time)),
+      row("SISTEMA", textoRecursos(cSys, cHrs, cGris)),
     ];
 
     if (isGroup) {
@@ -290,11 +358,14 @@ export default async function printMessage(m, conn = { user: {} }) {
       lines.push(row("CHAT", cUsr("💬 " + whom) + "  " + cTag("‹ privado ›")));
     }
 
+    const mediaBytes = tamanoMedia(m.msg || m.message);
+    const mediaExtra = mediaBytes ? cGris("  ·  " + fmtTamano(mediaBytes)) : "";
+
     if (command) {
       const prefijo = /^[.!#/\\]/.exec(_lc?.text || "")?.[0] || ".";
-      lines.push(row("COMANDO", cCmd(prefijo + command) + chalk.hex("#5a5278")("  ·  ") + cEvt(media || msgType)));
+      lines.push(row("COMANDO", cCmd(prefijo + command) + chalk.hex("#5a5278")("  ·  ") + cEvt(media || msgType) + mediaExtra));
     } else {
-      lines.push(row("EVENTO", cEvt(media || msgType)));
+      lines.push(row("EVENTO", cEvt(media || msgType) + mediaExtra));
     }
 
     lines.push(cBorder(DIV));
