@@ -63,7 +63,7 @@ const _seen       = new Set();
 const _recentKeys = new Map();
 const _groupNames = new Map();
 const _groupCountCache = { ts: 0, count: 0 };
-const GROUP_COUNT_TTL = 3000;
+const GROUP_COUNT_TTL = 15000;
 const MAX_SEEN    = 300;
 const KEY_TTL     = 60000;
 
@@ -112,14 +112,14 @@ const tamanoMedia = (msg) => {
   return 0;
 };
 
-const textoVersion = (cSys, cHrs, cGris) => {
+const textoVersion = (cVer, cSys, cHrs) => {
   const v = estadoVersion();
   const id = v.commit ? (v.etiqueta ? v.etiqueta + " · " + v.commit : v.commit) : (v.etiqueta || "s/d");
-  if (v.situacion === "al dia") return cSys(id) + cGris("  ·  al día");
-  if (v.situacion === "nueva") return cHrs(id) + cGris("  ·  ") + cHrs("⬆ nueva " + (v.remoto || ""));
-  if (v.situacion === "sin_git") return cGris(id) + cHrs("  ·  ⚠ sin git");
-  if (v.situacion === "sin_red") return cGris(id) + cHrs("  ·  ⚠ GitHub no responde");
-  return cGris(id + "  ·  verificando…");
+  if (v.situacion === "al_dia") return cVer(id) + cSys("  ·  al día");
+  if (v.situacion === "nueva") return cVer(id) + cHrs("  ·  ⬆ nueva " + (v.remoto || ""));
+  if (v.situacion === "sin_git") return cVer(id) + cHrs("  ·  ⚠ sin git");
+  if (v.situacion === "sin_red") return cVer(id) + cHrs("  ·  ⚠ GitHub no responde");
+  return cVer(id + "  ·  verificando…");
 };
 
 const textoRecursos = (cSys, cHrs, cGris) => {
@@ -196,7 +196,7 @@ const getGroupCount = async (conn) => {
     let count = 0;
     if (conn?.chats && typeof conn.chats === "object") {
       try {
-        count = Object.keys(conn.chats).filter(k => typeof k === 'string' && k.endsWith('@g.us')).length;
+        for (const k in conn.chats) if (k.endsWith('@g.us')) count++;
       } catch {
         count = 0;
       }
@@ -291,6 +291,7 @@ export default async function printMessage(m, conn = { user: {} }) {
     const cArrow  = chalk.bold.hex("#c490f5");
     const cMsg    = chalk.bold.hex("#f8f8f2");
     const cGris   = chalk.hex("#5a5278");
+    const cVer    = chalk.bold.magentaBright;
 
     const chatBadge = conn.isSubBot ? (isGroup ? "▶ SUB-BOT" : "▶ SUB PRIVADO") : (isGroup ? "▶ BOT" : "▶ PRIVADO");
     const row = (label, value) =>
@@ -344,7 +345,7 @@ export default async function printMessage(m, conn = { user: {} }) {
         cBadge(chatBadge),
       cBorder(DIV),
       row("BOT", cBot(botNum)),
-      row("VERSIÓN", textoVersion(cSys, cHrs, cGris)),
+      row("VERSIÓN", textoVersion(cVer, cSys, cHrs)),
       row("USUARIO", usuarioGold ? cGold(usuario) : cUsr(usuario)),
       row("HORA", cHrs(time)),
       row("SISTEMA", textoRecursos(cSys, cHrs, cGris)),
