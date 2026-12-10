@@ -2077,19 +2077,18 @@
     "gc_config_time": {
       "no_admin": "❌ Only admins can use this command.",
       "no_bot_admin": "❌ I need to be admin to change group settings.",
-      "uso": "📋 Usage:\n*{prefix}{command} open <hours>* — Open group\n*{prefix2}{command2} close <hours>* — Close group\n\nExample: *{prefix}{command} close 1* closes the group for 1 hour.",
-      "cerrado": "Group closed",
-      "abierto": "Group opened",
+      "uso": "🧭 *GROUP TIMER*\n\nI close or open the group for a while and, when the time is up, I set it back automatically and let you know here.\n\n*🔒 Close for a while:*\n• {prefix}{command} close 30m\n• {prefix}{command} close 2h\n\n*🔓 Open for a while:*\n• {prefix}{command} open 1h\n\n*⏹ Cancel the countdown:*\n• {prefix}{command} cancel\n\n*⏱ Times:* s seconds · m minutes · h hours · d days\nYou can combine them, like 1h30m.\nIf you send only a number, I take it as minutes.",
+      "cerrado": "🔒 *Group closed*",
+      "abierto": "🔓 *Group opened*",
       "durante": "for",
-      "reabrir": "✅ Time is up. The group has been reopened!",
-      "recruzar": "✅ Time is up. The group has been closed again!",
-      "texto1": [
-        "*• Example:*",
-        "📌 *_Example of usage:_*",
-        "*_🌿 So the group stays closed for one hour._*"
-      ],
-      "texto2": "*The group has been closed, now only the admins can send messages!*",
-      "texto3": "*The group has been opened, now all members can send messages!*"
+      "aviso_abrir": "⏳ When the time is up I will *open* it again automatically and tell you here.",
+      "aviso_cerrar": "⏳ When the time is up I will *close* it again automatically and tell you here.",
+      "reabrir": "✅ Time is up: the group is *open* again.",
+      "recruzar": "✅ Time is up: the group is *closed* again.",
+      "cancelado": "✅ Done, I cancelled the countdown for this group.",
+      "sin_timer": "ℹ️ There is no countdown running in this group.",
+      "fuera_rango": "⚠️ The time must be between *{min}* and *{max}*.",
+      "formato_malo": "🤔 I didn't understand that time.\n\nTry *30m*, *45s*, *1h*, *24h* or *1h30m*."
     },
     "setnamebot": {
       "uso": "⚙️ *Usage:* _.setnamebot <name>_\n\n_Example: .setnamebot MyBot_\n\n📝 The name will replace the bot brand in all messages.",
@@ -3064,7 +3063,11 @@
       "enviando": "📄 *{nombre}*\n📦 {tamano}\n\n📤 *Sending file...*\n{barra}",
       "caption": "*✅ DOWNLOAD COMPLETE - MEDIAFIRE*\n\n📄 *Name:* {nombre}\n📦 *Size:* {tamano}\n🗓️ *Date:* {fecha}\n🧬 *Type:* {mime}",
       "enviado": "✅ *{nombre}* sent successfully.\n{barra}",
-      "error": "❌ *Could not process the MediaFire link.*\n\n🧾 *Detail:* {error}"
+      "error": "❌ *Could not process the MediaFire link.*\n\n🧾 *Detail:* {error}",
+      "muy_grande": "📦 *The file is {tamano} and the most I download at once is {maximo} MB.*\n\nTry a smaller file.",
+      "no_existe": "❌ *That file is no longer on MediaFire.*\n\nThe owner may have deleted it or the link is cut.",
+      "privado": "🔒 *MediaFire won't let me download that file.*\n\nIt may be private, password protected or expired.",
+      "sin_respuesta": "⏳ *MediaFire did not answer in time.*\n\nThe file may be too heavy or the link is down. Try again later."
     },
     "downloader_ringtone": {
       "texto1": "Enter a ringtone name"

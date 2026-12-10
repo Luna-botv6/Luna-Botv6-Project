@@ -1946,21 +1946,20 @@
       ]
     },
     "gc_config_time": {
-      "texto1": [
-        "*• Exemple :*",
-        "📌 *_Exemple d'utilisation :_*",
-        "*_🌿 Pour que le groupe soit fermé pendant une heure._*"
-      ],
-      "texto2": "*Le groupe a été fermé, seuls les administrateurs peuvent désormais envoyer des messages !*",
-      "texto3": "*Le groupe a été ouvert, maintenant tous les membres peuvent envoyer des messages !*",
       "no_admin": "❌ Seuls les administrateurs peuvent utiliser cette commande.",
       "no_bot_admin": "❌ Je dois être administrateur pour modifier la configuration du groupe.",
-      "uso": "📋 Utilisation :\n*{prefix}{command} open <heures>* — Ouvrir le groupe\n*{prefix2}{command2} close <heures>* — Fermer le groupe\n\nExemple : *{prefix}{command} close 1* ferme le groupe pendant 1 heure.",
-      "cerrado": "Groupe fermé",
-      "abierto": "Groupe ouvert",
+      "uso": "🧭 *MINUTEUR DU GROUPE*\n\nJe ferme ou j'ouvre le groupe un moment et, quand le temps est écoulé, je le remets tout seul et je préviens ici.\n\n*🔒 Fermer un moment :*\n• {prefix}{command} close 30m\n• {prefix}{command} close 2h\n\n*🔓 Ouvrir un moment :*\n• {prefix}{command} open 1h\n\n*⏹ Annuler le compte à rebours :*\n• {prefix}{command} cancel\n\n*⏱ Temps :* s secondes · m minutes · h heures · d jours\nAussi combinés, comme 1h30m.\nSi tu envoies juste un nombre, je le prends en minutes.",
+      "cerrado": "🔒 *Groupe fermé*",
+      "abierto": "🔓 *Groupe ouvert*",
       "durante": "pendant",
-      "reabrir": "✅ Le temps est écoulé. Le groupe a été rouvert !",
-      "recruzar": "✅ Le temps est écoulé. Le groupe a été refermé !"
+      "aviso_abrir": "⏳ Quand le temps sera écoulé, je vais le *rouvrir* tout seul et je préviens ici.",
+      "aviso_cerrar": "⏳ Quand le temps sera écoulé, je vais le *refermer* tout seul et je préviens ici.",
+      "reabrir": "✅ Le temps est écoulé : le groupe est de nouveau *ouvert*.",
+      "recruzar": "✅ Le temps est écoulé : le groupe est de nouveau *fermé*.",
+      "cancelado": "✅ C'est fait, j'ai annulé le compte à rebours de ce groupe.",
+      "sin_timer": "ℹ️ Il n'y a aucun compte à rebours en cours dans ce groupe.",
+      "fuera_rango": "⚠️ Le temps doit être entre *{min}* et *{max}*.",
+      "formato_malo": "🤔 Je n'ai pas compris ce temps.\n\nEssaie par exemple *30m*, *45s*, *1h*, *24h* ou *1h30m*."
     },
     "gc_config": {
       "texto1": [
@@ -6047,7 +6046,11 @@
       "enviando": "📄 *{nombre}*\n📦 {tamano}\n\n📤 *Envoi du fichier...*\n{barra}",
       "caption": "*✅ TÉLÉCHARGEMENT TERMINÉ - MEDIAFIRE*\n\n📄 *Nom :* {nombre}\n📦 *Taille :* {tamano}\n🗓️ *Date :* {fecha}\n🧬 *Type :* {mime}",
       "enviado": "✅ *{nombre}* envoyé correctement.\n{barra}",
-      "error": "❌ *Impossible de traiter le lien MediaFire.*\n\n🧾 *Détail :* {error}"
+      "error": "❌ *Impossible de traiter le lien MediaFire.*\n\n🧾 *Détail :* {error}",
+      "muy_grande": "📦 *Le fichier pèse {tamano} et le maximum que je télécharge d'un coup est {maximo} MB.*\n\nEssaie un fichier plus petit.",
+      "no_existe": "❌ *Ce fichier n'est plus sur MediaFire.*\n\nLe propriétaire a peut-être supprimé ou le lien est coupé.",
+      "privado": "🔒 *MediaFire ne me laisse pas télécharger ce fichier.*\n\nIl est peut-être privé, protégé par mot de passe ou expiré.",
+      "sin_respuesta": "⏳ *MediaFire n'a pas répondu à temps.*\n\nLe fichier est peut-être trop lourd ou le lien est tombé. Réessaie plus tard."
     },
     "owner_mi_server": {
       "tunel_no_listo": "⚠️ Le tunnel n'est pas encore prêt. Réessaie dans quelques secondes.",
