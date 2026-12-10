@@ -2078,19 +2078,18 @@
     "gc_config_time": {
       "no_admin": "❌ Apenas administradores podem usar este comando.",
       "no_bot_admin": "❌ Preciso ser administrador para alterar as configurações do grupo.",
-      "uso": "📋 Uso:\n*{prefix}{command} open <horas>* — Abrir grupo\n*{prefix2}{command2} close <horas>* — Fechar grupo\n\nExemplo: *{prefix}{command} close 1* fecha o grupo por 1 hora.",
-      "cerrado": "Grupo fechado",
-      "abierto": "Grupo aberto",
-      "durante": "durante",
-      "reabrir": "✅ Tempo esgotado. O grupo foi aberto novamente!",
-      "recruzar": "✅ Tempo esgotado. O grupo foi fechado novamente!",
-      "texto1": [
-        "*• Exemplo:*",
-        "📌 *_Exemplo de uso:_*",
-        "*_🌿 Para o grupo ficar fechado por uma hora._*"
-      ],
-      "texto2": "*O grupo foi fechado, agora só os administradores podem enviar mensagens!*",
-      "texto3": "*O grupo foi aberto, agora todos os membros podem enviar mensagens!*"
+      "uso": "🧭 *TEMPO DO GRUPO*\n\nFecho ou abro o grupo por um tempo e, quando acaba, devolvo sozinho e aviso aqui.\n\n*🔒 Fechar por um tempo:*\n• {prefix}{command} close 30m\n• {prefix}{command} close 2h\n\n*🔓 Abrir por um tempo:*\n• {prefix}{command} open 1h\n\n*⏹ Cancelar a contagem:*\n• {prefix}{command} cancelar\n\n*⏱ Tempos:* s segundos · m minutos · h horas · d dias\nTambém combinados, como 1h30m.\nSe mandar só um número, eu conto como minutos.",
+      "cerrado": "🔒 *Grupo fechado*",
+      "abierto": "🔓 *Grupo aberto*",
+      "durante": "por",
+      "aviso_abrir": "⏳ Quando o tempo acabar eu *abro* de novo sozinho e aviso aqui.",
+      "aviso_cerrar": "⏳ Quando o tempo acabar eu *fecho* de novo sozinho e aviso aqui.",
+      "reabrir": "✅ O tempo acabou: o grupo está *aberto* de novo.",
+      "recruzar": "✅ O tempo acabou: o grupo está *fechado* de novo.",
+      "cancelado": "✅ Pronto, cancelei a contagem deste grupo.",
+      "sin_timer": "ℹ️ Neste grupo não tem nenhuma contagem pendente.",
+      "fuera_rango": "⚠️ O tempo tem que ficar entre *{min}* e *{max}*.",
+      "formato_malo": "🤔 Não entendi esse tempo.\n\nUse por exemplo *30m*, *45s*, *1h*, *24h* ou *1h30m*."
     },
     "setnamebot": {
       "uso": "⚙️ *Uso:* _.setnamebot <nome>_\n\n_Exemplo: .setnamebot MeuBot_\n\n📝 O nome substituirá a marca do bot em todas as mensagens.",
@@ -3065,7 +3064,11 @@
       "enviando": "📄 *{nombre}*\n📦 {tamano}\n\n📤 *Enviando arquivo...*\n{barra}",
       "caption": "*✅ DOWNLOAD COMPLETO - MEDIAFIRE*\n\n📄 *Nome:* {nombre}\n📦 *Tamanho:* {tamano}\n🗓️ *Data:* {fecha}\n🧬 *Tipo:* {mime}",
       "enviado": "✅ *{nombre}* enviado com sucesso.\n{barra}",
-      "error": "❌ *Não foi possível processar o link do MediaFire.*\n\n🧾 *Detalhe:* {error}"
+      "error": "❌ *Não foi possível processar o link do MediaFire.*\n\n🧾 *Detalhe:* {error}",
+      "muy_grande": "📦 *O arquivo pesa {tamano} e o máximo que baixo de uma vez é {maximo} MB.*\n\nTente um arquivo menor.",
+      "no_existe": "❌ *Esse arquivo não está mais no MediaFire.*\n\nPode ter sido apagado pelo dono ou o link está cortado.",
+      "privado": "🔒 *O MediaFire não me deixa baixar esse arquivo.*\n\nPode ser privado, ter senha ou estar vencido.",
+      "sin_respuesta": "⏳ *O MediaFire não respondeu a tempo.*\n\nPode ser um arquivo muito pesado ou o link está fora do ar. Tente de novo mais tarde."
     },
     "downloader_ringtone": {
       "texto1": "Digite um nome de toque"
