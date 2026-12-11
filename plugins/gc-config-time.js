@@ -105,5 +105,3 @@ handler.botAdmin = true;
 handler.group = true;
 
 export default handler;
-
-//
