@@ -146,8 +146,8 @@ const handler = async (m, { conn, usedPrefix, command, args, isSubOwner }) => {
         {
           emoji: '🔍',
           title: 'Detección',
-          desc: 'Detecta y modera contenido en el grupo\n_Requiere ser admin_',
-          keys: ['detect', 'detect2', 'autosticker', 'afk', 'antitag', 'inactivos']
+          desc: 'Detecta cambios en el grupo y protege a los admins entre sí\n_Requiere ser admin_',
+          keys: ['detect', 'detect2', 'antidemote', 'autosticker', 'afk', 'antitag', 'inactivos']
         },
         {
           emoji: '🧠',

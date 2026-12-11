@@ -1,8 +1,9 @@
 import fs from 'fs';
 import { getGroupDataForPlugin, clearGroupCache, resolveRealJidDeLid } from '../lib/funcion/pluginHelper.js';
 import { buscarParticipante } from '../lib/funcion/participantes.js';
+import { getConfig } from '../lib/funcConfig.js';
 
-const handler = async (m, { conn, usedPrefix, isOwner, args, command }) => {
+const handler = async (m, { conn, usedPrefix, isOwner, isROwner, args, command }) => {
   const datas = global;
   const idioma = datas.db.data.users[m.sender].language || global.defaultLenguaje;
   const _translate = JSON.parse(fs.readFileSync(`./src/lunaidiomas/${idioma}.json`));
@@ -73,6 +74,16 @@ const handler = async (m, { conn, usedPrefix, isOwner, args, command }) => {
   if (!user) return m.reply(tradutor.texto4);
   if (conn.decodeJid(user) === botJid) return m.reply(tradutor.texto2);
   if (!objetivo.admin) return m.reply(tradutor.texto5);
+
+  if (objetivo.admin && getConfig(m.chat)?.antidemote) {
+    const yo = buscarParticipante(participants, m.sender, conn);
+    const soyDuenioDelGrupo = yo?.admin === 'superadmin';
+    if (!isROwner && !isOwner && !soyDuenioDelGrupo) {
+      const tProt = _translate.functions?.group_msgs?.antidemote_no_permitido
+        || '🛡️ No podés quitarle el admin a otro admin. Solo el dueño del grupo puede hacerlo.';
+      return m.reply(tProt);
+    }
+  }
 
   try {
     await conn.groupParticipantsUpdate(m.chat, [user], 'demote');
