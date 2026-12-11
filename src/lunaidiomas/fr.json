@@ -4127,6 +4127,7 @@
         "bye": "Envoie un message d'adieu quand quelqu'un *quitte* le groupe.",
         "detect": "Notifie les changements comme le nom, la description ou l'icône du groupe.",
         "detect2": "Détecte les changements dans la configuration interne du groupe.",
+        "antidemote": "Empêche un admin de retirer le rôle d'un autre admin : je redonne le rôle à la victime et je le retire à l'auteur, avec un avertissement dans le groupe. Le propriétaire du groupe et les owners ne sont jamais touchés.",
         "antidelete": "Relaie les messages que quelqu'un *supprime* dans le groupe.",
         "antilink": "Supprime les messages contenant des liens d'autres groupes.",
         "antilink2": "Version stricte de l'antilink, bloque presque tous les liens.",
