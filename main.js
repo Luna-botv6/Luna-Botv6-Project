@@ -63,6 +63,7 @@ import { manejarPhraseTriggers } from './lib/funcion/phrase-triggers.js';
 import { buttonActions } from './lib/funcion/button-actions.js';
 import { esBotIgnorado, MARCA_LUNA } from './lib/funcion/botsIgnorados.js';
 import { etiquetaUsuarioParaLog, etiquetaChatParaLog } from './lib/funcion/lid-resolver.js';
+import { guardarDesdeCache, leerEstado } from './lib/funcion/grupo-estado.js';
 import { manejarMarcaLuna, manejarRespuestaBoton, obtenerBotonId, BOTON_VERIFICAR, tieneDesafioPendiente, estaDesafiadoAqui } from './lib/funcion/verificacionBots.js';
 import { installUsersProxy } from './lib/funcion/databaseManager.js';
 import { updateConnectionState, reportBan } from './logBans.js';
@@ -486,6 +487,19 @@ const connectionOptions = {
   cachedGroupMetadata: async (jid) => {
     const cached = global.groupCache?.get(jid);
     if (cached?.data?.groupMetadata?.participants) return cached.data.groupMetadata;
+    const guardado = leerEstado(jid);
+    if (guardado?.participantes?.length) {
+      return {
+        id: jid,
+        subject: guardado.nombre || '',
+        desc: guardado.descripcion || '',
+        creation: guardado.creacion || 0,
+        owner: guardado.dueno || null,
+        announce: guardado.anuncios === true,
+        restrict: guardado.restringido === true,
+        participants: guardado.participantes.map(p => ({ id: p.id, lid: p.lid, admin: p.admin }))
+      };
+    }
     return null;
   },
 };
@@ -1346,6 +1360,7 @@ global.reloadHandler = async function(restatConn) {
           data: { ...existing.data, groupMetadata: updated },
           timestamp: Date.now()
         });
+        try { guardarDesdeCache(event.id); } catch {}
         return;
       }
       const metadata = await conn.groupMetadata(event.id);
@@ -1357,6 +1372,7 @@ global.reloadHandler = async function(restatConn) {
           data: { groupMetadata: metadata, participants },
           timestamp: Date.now()
         });
+        try { guardarDesdeCache(event.id); } catch {}
       }
     } catch {}
   });

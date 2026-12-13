@@ -28,6 +28,7 @@ import { getGroupDataForPlugin, resolveIsSuperAdmin, mezclarParticipantes, busca
 import { normalizarMensaje } from './lib/identidad.js';
 import { registerLidToJid } from './lib/funcion/userManager.js';
 import { gcIfNeeded } from './lib/gcHelper.js';
+import { guardarDesdeCache } from './lib/funcion/grupo-estado.js';
 import { isProtectedOwner, resolveTargetForOwnerCheck, rolProtegido } from './lib/funcion/ownerGuard.js';
 import { tienePoder } from './lib/funcion/subowner-perms.js';
 import { modoOwnerActivo, puedeUsarBot } from './lib/funcion/modo-owner.js';
@@ -316,7 +317,6 @@ export async function handler(chatUpdate) {
     }
     this.msgqueque = this.msgqueque || [];
     this.uptime = this.uptime || Date.now();
-
     if (!chatUpdate?.messages?.length) return;
 
     const connectionTime = Math.min(global.timestamp?.connect?.getTime() || Date.now(), Date.now());
@@ -970,6 +970,7 @@ export async function participantsUpdate({ id, participants, action, author, aut
         });
       }
     }
+    try { guardarDesdeCache(id); } catch {}
 
     const idioma = global?.db?.data?.chats[id]?.language || global.defaultLenguaje;
     const _translate = await loadTranslation(idioma);
