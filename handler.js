@@ -717,7 +717,7 @@ export async function handler(chatUpdate) {
             continue;
           }
 
-          if (chat?.isBanned && !isROwner && !['owner-unbanchat.js', 'info-creator.js'].includes(name)) {
+          if (chat?.isBanned && !isROwner && !['owner-unbanchat.js', 'info-creator.js', 'fix-esperando_mensaje.js'].includes(name)) {
             if (plugin.rowner || plugin.owner || plugin.subowner) (plugin.fail || global.dfail)(plugin.rowner ? 'rowner' : (plugin.owner ? 'owner' : 'subowner'), m, this);
             continue;
           }
