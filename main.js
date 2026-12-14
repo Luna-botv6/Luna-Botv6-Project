@@ -63,7 +63,7 @@ import { manejarPhraseTriggers } from './lib/funcion/phrase-triggers.js';
 import { buttonActions } from './lib/funcion/button-actions.js';
 import { esBotIgnorado, MARCA_LUNA } from './lib/funcion/botsIgnorados.js';
 import { etiquetaUsuarioParaLog, etiquetaChatParaLog } from './lib/funcion/lid-resolver.js';
-import { guardarDesdeCache, leerEstado } from './lib/funcion/grupo-estado.js';
+import { guardarDesdeCache, leerEstado, metadataParaWhatsApp } from './lib/funcion/grupo-estado.js';
 import { manejarMarcaLuna, manejarRespuestaBoton, obtenerBotonId, BOTON_VERIFICAR, tieneDesafioPendiente, estaDesafiadoAqui } from './lib/funcion/verificacionBots.js';
 import { installUsersProxy } from './lib/funcion/databaseManager.js';
 import { updateConnectionState, reportBan } from './logBans.js';
@@ -431,7 +431,7 @@ try {
     version = r.version;
     console.log(chalk.yellow('[ ⚠ ] Usando versión de Baileys: [' + version.join(', ') + ']'));
   } catch {
-    version = [2, 3000, 1037641644];
+    version = [2, 3000, 1058952491];
     console.log(chalk.yellow('[ ⚠ ] Usando versión hardcodeada de fallback: [' + version.join(', ') + ']'));
   }
 }
@@ -440,7 +440,7 @@ const connectionOptions = {
   logger: Pino({ level: 'silent' }),
   printQRInTerminal: false,
   mobile: false,
-  browser: ['Windows', 'Chrome', '149.0.7827.197'],
+  browser: ['Windows', 'Chrome', '158.0.8127.109'],
   auth: {
     creds: state.creds,
     keys: makeCacheableSignalKeyStore(
@@ -485,23 +485,15 @@ const connectionOptions = {
     useClones: false
   }),
   cachedGroupMetadata: async (jid) => {
-    const cached = global.groupCache?.get(jid);
-    if (cached?.data?.groupMetadata?.participants) return cached.data.groupMetadata;
     const guardado = leerEstado(jid);
-    if (guardado?.participantes?.length) {
-      return {
-        id: jid,
-        subject: guardado.nombre || '',
-        desc: guardado.descripcion || '',
-        creation: guardado.creacion || 0,
-        owner: guardado.dueno || null,
-        announce: guardado.anuncios === true,
-        restrict: guardado.restringido === true,
-        participants: guardado.participantes.map(p => ({ id: p.id, lid: p.lid, admin: p.admin }))
-      };
-    }
-    return null;
+    return metadataParaWhatsApp(jid, guardado);
   },
+};
+
+global.__baileysCaches = {
+  keys: connectionOptions.auth.keys,
+  userDevicesCache: connectionOptions.userDevicesCache,
+  msgRetryCounterCache: connectionOptions.msgRetryCounterCache,
 };
 
 global.conn = await makeWASocket(connectionOptions);
@@ -1365,9 +1357,17 @@ global.reloadHandler = async function(restatConn) {
       }
       const metadata = await conn.groupMetadata(event.id);
       if (metadata) {
-        const participants = (metadata.participants || []).map(p => ({
-          id: p.id || p.jid, lid: p.lid || null, admin: p.admin || null
-        }));
+        const participants = (metadata.participants || []).map(p => {
+          const rawId = p.id || p.jid || '';
+          const esLid = String(rawId).endsWith('@lid');
+          return {
+            id: p.phoneNumber || rawId,
+            lid: p.lid || (esLid ? rawId : null),
+            jid: rawId || null,
+            phoneNumber: p.phoneNumber || (!esLid && rawId ? rawId : null),
+            admin: p.admin || null
+          };
+        });
         global.groupCache.set(event.id, {
           data: { groupMetadata: metadata, participants },
           timestamp: Date.now()
