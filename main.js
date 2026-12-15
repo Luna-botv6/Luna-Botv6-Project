@@ -15,6 +15,7 @@ console.warn = (...args) => {
 };
 
 import { instalarGuardiaConfig } from './lib/funcion/git-repair.js';
+import { aplicarContextoSusurro } from './lib/funcion/susurro.js';
 
 instalarGuardiaConfig();
 
@@ -519,6 +520,7 @@ attachConnectionListener();
 function applyPrintWrapper(conn) {
   const originalSendMessage = conn.sendMessage.bind(conn);
   conn.sendMessage = async function (jid, content, options = {}) {
+    ({ contenido: content, opciones: options } = aplicarContextoSusurro(jid, content, options));
     const msgText = content?.text ?? content?.caption ?? content?.conversation ?? null;
     if (msgText !== null && typeof msgText === 'string' && msgText.trim() === '') {
       return null;

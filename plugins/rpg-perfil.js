@@ -133,5 +133,6 @@ ${agenteLine}
 handler.help = ['perfil', 'profile']
 handler.tags = ['xp', 'rpg']
 handler.command = /^(perfil|profile)$/i
+handler.susurro = true
 
 export default handler
