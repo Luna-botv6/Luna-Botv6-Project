@@ -156,6 +156,12 @@ const handler = async (m, { conn, usedPrefix, command, args, isSubOwner }) => {
           keys: ['ia', 'juegos', 'rpg', 'antimencion']
         },
         {
+          emoji: '🤫',
+          title: 'Susurro',
+          desc: 'Los comandos marcados responden en privado al autor dentro del grupo\n_Requiere ser admin_',
+          keys: ['susurro']
+        },
+        {
           emoji: '🌐',
           title: 'Modo Privado, Grupos y Owner',
           desc: 'Controla acceso privado, gestión de grupos y que solo owner/subowners usen el bot\n_Solo owner_',

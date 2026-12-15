@@ -479,6 +479,7 @@
         "detect": "Notifica mudanças como nome, descrição ou ícone do grupo.",
         "detect2": "Detecta alterações na configuração interna do grupo.",
         "antidemote": "Impede que um admin remova o admin de outro: devolvo o admin à vítima e removo do autor, com aviso no grupo. O dono do grupo e os owners nunca são tocados.",
+        "susurro": "Responde em privado ao autor os comandos marcados como sussurro dentro do grupo, sem que os outros vejam.",
         "antidelete": "Reenvia mensagens que alguém *apagou* no grupo.",
         "antilink": "Remove mensagens que contêm links de outros grupos.",
         "antilink2": "Versão estrita do antilink, bloqueia quase qualquer link.",
