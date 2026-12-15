@@ -89,5 +89,6 @@ ${t.texto1[5]}
 handler.help = ['bal'];
 handler.tags = ['xp'];
 handler.command = ['bal', 'diamantes', 'diamond', 'balance'];
+handler.susurro = true;
 
 export default handler;

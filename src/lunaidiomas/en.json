@@ -486,6 +486,7 @@
         "detect": "Notifies changes like name, description or group icon.",
         "detect2": "Detects changes in the group internal settings.",
         "antidemote": "Stops an admin from removing another admin: I give the admin back to the victim and remove it from the offender, with a warning in the group. The group owner and bot owners are never touched.",
+        "susurro": "Replies privately to the author for commands marked as whisper inside the group, without others seeing it.",
         "antidelete": "Resends messages that someone *deleted* in the group.",
         "antilink": "Removes messages containing links from other groups.",
         "antilink2": "Strict version of antilink, blocks almost any link.",

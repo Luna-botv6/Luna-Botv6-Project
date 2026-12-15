@@ -43,6 +43,7 @@ import { bloqueadoEnSubbot, textoBloqueoSubbot } from './lib/funcion/subbot-segu
 import { datosLlamada, participanteEsAutor, soloDigitos } from './lib/funcion/grupcall.js';
 import { esProtegido, jidParaExpulsar, jidDeMencion } from './lib/funcion/filtro-numeros.js';
 import { esInmune } from './lib/funcion/proteccion-grupo.js';
+import { ejecutarEnSusurro } from './lib/funcion/susurro.js';
 
 EventEmitter.defaultMaxListeners = 30;
 
@@ -705,6 +706,7 @@ export async function handler(chatUpdate) {
             }
           }
           const chat = getConfig(m.chat);
+          const _susurroActivo = !!m.isGroup && chat?.susurro === true;
           const user = global.db.data.users[m.sender] || {};
           const botSpam = global.db.data.settings[this.user.jid] || {};
 
@@ -780,7 +782,7 @@ export async function handler(chatUpdate) {
           if (plugin.mods && !isMods) { fail('mods', m, this); continue; }
           if (plugin.premium && !isPrems) { fail('premium', m, this); continue; }
           if (plugin.group && !m.isGroup) { fail('group', m, this); continue; }
-          if (plugin.private && m.isGroup) { fail('private', m, this); continue; }
+          if (plugin.private && m.isGroup && !(plugin.susurro && _susurroActivo)) { fail('private', m, this); continue; }
           if (plugin.register && !user?.registered) { fail('unreg', m, this); continue; }
 
           if ((plugin.botAdmin || plugin.admin) && m.isGroup && !_groupDataResolved) {
@@ -876,30 +878,37 @@ export async function handler(chatUpdate) {
           };
 
           global.__ecoOrigen = { plugin: name, at: Date.now() };
-          try {
-            await plugin.call(this, m, extra);
-            if (!isPrems) {
-              m.limit = m.limit || plugin.limit || false;
-            }
-          } catch (e) {
-            m.error = e;
-            logError(e, m?.plugin || 'handler');
-            if (e) {
-              let text = redactarSecrets(format(e));
-              if (text && text.trim()) await m.reply(text).catch(() => {});
-            }
-          } finally {
-            if (typeof plugin.after === 'function') {
-              try {
-                await plugin.after.call(this, m, extra);
-              } catch (e) {
-                logError(e, m?.plugin || 'handler');
+          const ejecutarPlugin = async () => {
+            try {
+              await plugin.call(this, m, extra);
+              if (!isPrems) {
+                m.limit = m.limit || plugin.limit || false;
               }
+            } catch (e) {
+              m.error = e;
+              logError(e, m?.plugin || 'handler');
+              if (e) {
+                let text = redactarSecrets(format(e));
+                if (text && text.trim()) await m.reply(text).catch(() => {});
+              }
+            } finally {
+              if (typeof plugin.after === 'function') {
+                try {
+                  await plugin.after.call(this, m, extra);
+                } catch (e) {
+                  logError(e, m?.plugin || 'handler');
+                }
+              }
+              if (m.limit) {
+                m.reply(`${tradutor.texto4?.[0]} ${m.limit} ${tradutor.texto4?.[1]}`);
+              }
+              gcIfNeeded(m?.plugin || 'plugin');
             }
-            if (m.limit) {
-              m.reply(`${tradutor.texto4?.[0]} ${m.limit} ${tradutor.texto4?.[1]}`);
-            }
-            gcIfNeeded(m?.plugin || 'plugin');
+          };
+          if (m.isGroup && plugin.susurro && _susurroActivo) {
+            await ejecutarEnSusurro({ chat: m.chat, destino: m.sender }, ejecutarPlugin);
+          } else {
+            await ejecutarPlugin();
           }
           break;
         }
