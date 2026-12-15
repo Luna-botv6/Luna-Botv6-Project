@@ -556,6 +556,9 @@ export async function handler(chatUpdate) {
 
       const allPlugins = { ...global.plugins };
       await loadCustomCommandsOnce(customCommandsDir);
+      const defaultPrefix = this.prefix || global.prefix;
+      const defaultPrefixUsed = matchPrefix(m.text, defaultPrefix);
+      const parseCache = new Map();
 
       for (const [file, plugin] of customCommandsCache.entries()) {
         allPlugins[`custom-${file}`] = plugin;
@@ -588,8 +591,8 @@ export async function handler(chatUpdate) {
 
         if (!opts['restrict'] && plugin.tags?.includes('admin')) continue;
 
-        const _prefix = plugin.customPrefix || this.prefix || global.prefix;
-        const prefixUsed = matchPrefix(m.text, _prefix);
+        const _prefix = plugin.customPrefix || defaultPrefix;
+        const prefixUsed = plugin.customPrefix ? matchPrefix(m.text, _prefix) : defaultPrefixUsed;
 
         if (typeof plugin.before === 'function') {
           try {
@@ -671,7 +674,12 @@ export async function handler(chatUpdate) {
         }
 
         if (prefixUsed) {
-          const { command, args, _args, text, noPrefix } = parseCommandWithPrefix(m.text, prefixUsed);
+          let parsed = parseCache.get(prefixUsed);
+          if (!parsed) {
+            parsed = parseCommandWithPrefix(m.text, prefixUsed);
+            parseCache.set(prefixUsed, parsed);
+          }
+          const { command, args, _args, text, noPrefix } = parsed;
 
           const fail = plugin.fail || global.dfail;
           const isAccept = checkCommandAcceptance(plugin, command);

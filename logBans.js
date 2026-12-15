@@ -167,7 +167,7 @@ function buildPossibleCause(classification, cmd) {
 
   if (classification.type === 'SESION_INVALIDA') {
     if (global._motivoExit === 'sesion_cerrada_401') {
-      return 'No es un baneo: WhatsApp cerró la sesión (401) pero el número sigue válido. Hay que volver a vincular (opción 1/2 en consola o desde la Torre); la sesión anterior quedó respaldada en MysticSession.bak-*.';
+      return 'No es un baneo: WhatsApp cerró la sesión (401) pero el número sigue válido. Hay que volver a vincular (opción 1/2 en consola o desde la Torre).';
     }
     if (global._motivoExit === 'baneo_401') {
       return 'WhatsApp informó que la cuenta está bloqueada (401). Esto sí es un baneo: no borres nada, guardá logs_bans/ y reclamá desde el teléfono del bot.';
@@ -185,10 +185,10 @@ function buildPossibleCause(classification, cmd) {
 
   if (classification.type === 'ERROR_PROCESO') {
     if (global._motivoExit === 'sesion_invalida_500') {
-      return 'No es un baneo: WhatsApp cortó la conexión con 500 (sesión inválida). El bot guardó una copia de la sesión antes de borrarla, así que al reiniciar hay que volver a vincular (opción 1/2 en consola o desde la Torre).';
+      return 'No es un baneo: WhatsApp cortó la conexión con 500 (sesión inválida). Al reiniciar hay que volver a vincular (opción 1/2 en consola o desde la Torre).';
     }
     if (global._motivoExit === 'sesion_cerrada_401') {
-      return 'No es un baneo: la sesión se cerró (401) y el bot se reinició para pedir vinculación de nuevo. La sesión anterior quedó respaldada en MysticSession.bak-*.';
+      return 'No es un baneo: la sesión se cerró (401) y el bot se reinició para pedir vinculación de nuevo.';
     }
     if (global._motivoExit === 'baneo_401' || global._motivoExit === 'forbidden_403') {
       return 'WhatsApp bloqueó la conexión de esta cuenta. El detalle real está en "evento.motivo_raw"; es el único caso que se reporta como baneo.';
