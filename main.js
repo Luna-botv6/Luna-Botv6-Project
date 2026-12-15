@@ -68,6 +68,7 @@ import { manejarMarcaLuna, manejarRespuestaBoton, obtenerBotonId, BOTON_VERIFICA
 import { installUsersProxy } from './lib/funcion/databaseManager.js';
 import { updateConnectionState, reportBan } from './logBans.js';
 import { planPlugins } from './lib/funcion/lazyPlugins.js';
+import { SqliteLowAdapter } from './lib/funcion/db-sqlite-adapter.js';
 
 const { chain } = lodash;
 const PORT = process.env.PORT || process.env.SERVER_PORT || 3000;
@@ -235,7 +236,7 @@ global.videoListXXX = [];
 const __dirname = global.__dirname(import.meta.url);
 global.opts = new Object(yargs(process.argv.slice(2)).exitProcess(false).parse());
 global.prefix = new RegExp('^[' + (opts['prefix'] || '*/i!#$%+£¢€¥^°=¶†×÷π√✓©®:;?&.\\-.@').replace(/[|\\{}()[\]^$+*?.\-\^]/g, '\\$&') + ']');
-global.db = new Low(new JSONFile('database.json'));
+global.db = new Low(new SqliteLowAdapter({ ruta: './database/estado-bot.db', respaldo: './database.json' }));
 
 global.loadDatabase = async function loadDatabase() {
   if (global.db.READ) {
@@ -857,24 +858,6 @@ function sinSesionEnDisco() {
   }
 }
 
-function respaldarSesionAntesDeBorrar() {
-  const origen = `./${global.authFile}`;
-  if (!fs.existsSync(`${origen}/creds.json`)) return null;
-  const d = new Date();
-  const dos = (n) => String(n).padStart(2, '0');
-  const destino = `${origen}.bak-${d.getFullYear()}${dos(d.getMonth() + 1)}${dos(d.getDate())}-${dos(d.getHours())}${dos(d.getMinutes())}`;
-  try {
-    fs.cpSync(origen, destino, { recursive: true });
-    const copias = fs.readdirSync('.').filter((n) => n.startsWith(`${global.authFile}.bak-`)).sort();
-    for (const viejo of copias.slice(0, Math.max(0, copias.length - 2))) {
-      fs.rmSync(`./${viejo}`, { recursive: true, force: true });
-    }
-    return destino;
-  } catch {
-    return null;
-  }
-}
-
 function cierrePanelSinSesion(reason) {
   if (!global.modoPanel || global.conn?.user) return false;
   if (sinSesionEnDisco()) return true;
@@ -1033,8 +1016,6 @@ async function connectionUpdate(update) {
       limpiarMarca500();
       global._motivoExit = 'sesion_invalida_500';
       console.log(chalk.red('[ ✖ ] No se pudo reconectar: la sesión quedó inválida'));
-      const copia = respaldarSesionAntesDeBorrar();
-      if (copia) console.log(chalk.yellow(`[ ⚠ ] Copia de la sesión guardada en: ${copia}`));
       try {
         const authPath = `./${global.authFile}`;
         if (fs.existsSync(authPath)) {
@@ -1156,7 +1137,6 @@ async function connectionUpdate(update) {
           console.log(chalk.yellow.bold('\n[ ⚠️ ] SESIÓN CERRADA POR WHATSAPP (no es baneo)'));
           console.log(chalk.yellow(`        Código ${reason} · mensaje real: "${msgReal}"`));
           console.log(chalk.yellow('        El número sigue válido: hay que volver a vincular (1/2 o desde la Torre).'));
-          console.log(chalk.yellow('        Se guarda copia de la sesión antes de limpiarla.'));
         }
 
         if (!global._logoutVoluntario) {
@@ -1173,9 +1153,6 @@ async function connectionUpdate(update) {
             }
           );
         }
-
-        const copiaSesion = respaldarSesionAntesDeBorrar();
-        if (copiaSesion) console.log(chalk.yellow(`[ ⚠ ] Copia de la sesión guardada en: ${copiaSesion}`));
 
         const _carpetas = [global.authFile, 'MysticSession'];
         await Promise.allSettled(
