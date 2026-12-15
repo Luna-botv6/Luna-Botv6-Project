@@ -6,6 +6,7 @@ import { decorarAnuncio } from '../lib/funcion/navidad.js';
 
 const cooldowns = new Map();
 const _langCache = new Map();
+const _adminRefresh = new Map();
 
 function getLang(idioma) {
   if (_langCache.has(idioma)) return _langCache.get(idioma);
@@ -49,7 +50,15 @@ const handler = async (m, { conn, text, isOwner }) => {
       return groupDataCache;
     };
 
-    const isAdmin = resolveIsAdmin(chatId, m.sender, await getGroupData());
+    let isAdmin = resolveIsAdmin(chatId, m.sender, await getGroupData());
+    if (!isAdmin && !isOwner && !isLidOwner && !isGlobalOwner) {
+      const ultimo = _adminRefresh.get(chatId) || 0;
+      if (Date.now() - ultimo > 60000) {
+        _adminRefresh.set(chatId, Date.now());
+        groupDataCache = await getGroupDataForPlugin(conn, chatId, m.sender, { forzarWhatsApp: true });
+        isAdmin = resolveIsAdmin(chatId, m.sender, groupDataCache);
+      }
+    }
 
     if (!isAdmin && !isOwner && !isLidOwner && !isGlobalOwner) return m.reply(t.solo_admins);
 

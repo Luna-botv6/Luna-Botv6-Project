@@ -11,7 +11,7 @@ const handler = async (m, { conn, usedPrefix, isOwner, args, command }) => {
 
   if (!m.isGroup) return m.reply(t_handler.texto5);
 
-  const { groupMetadata, participants, isAdmin, isBotAdmin } = await getGroupDataForPlugin(conn, m.chat, m.sender);
+  const { groupMetadata, participants, isAdmin, isBotAdmin } = await getGroupDataForPlugin(conn, m.chat, m.sender, { forzarWhatsApp: true });
 
   if (!isAdmin && !isOwner) {
     return m.reply(t_handler.texto7);
@@ -54,7 +54,7 @@ const handler = async (m, { conn, usedPrefix, isOwner, args, command }) => {
 
   if (!objetivo && candidatos.filter(Boolean).length) {
     clearGroupCache(m.chat, conn);
-    const fresco = await getGroupDataForPlugin(conn, m.chat, m.sender);
+    const fresco = await getGroupDataForPlugin(conn, m.chat, m.sender, { forzarWhatsApp: true });
     for (const candidato of candidatos.filter(Boolean)) {
       objetivo = resolverEnGrupo(candidato, fresco.participants || []);
       if (objetivo) break;
