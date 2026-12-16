@@ -6,6 +6,7 @@ import { cargarOGenerarAPIKey } from '../src/libraries/api/apiKeyManager.js'
 import { cabecerasDescarga } from '../src/libraries/api/clientIdentity.js'
 import { decorarMensaje } from '../lib/funcion/navidad.js'
 import { menuBusqueda } from '../lib/funcion/social-search.js'
+import { enviarSusurro } from '../lib/funcion/susurro.js'
 
 const configContent = fs.readFileSync('./config.js', 'utf-8')
 if (!configContent.includes('Luna-Botv6')) throw new Error('Handler bloqueado')
@@ -113,13 +114,19 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
   '🌙 ' + BOT()
 
 
+    const opcionesBoton = m.isGroup ? { specificRecipient: [m.sender], contextInfo: { mentionedJid: [m.sender] } } : {}
     try {
       await interactiveUtils.sendNCarousel(conn, m.chat, msg_carousel, BOT(),
         'https://i.imgur.com/5TWWBHJ.jpeg',
         [['🎬 Video', usedPrefix + 'ttvideo ' + text], ['🎵 Audio', usedPrefix + 'ttaudio ' + text]],
-        null, null, null, m, {})
+        null, null, null, m, opcionesBoton)
     } catch {
-      await conn.reply(m.chat, `🎬 *${usedPrefix}ttvideo url*\n🎵 *${usedPrefix}ttaudio url*`, m)
+      const aviso = `🎬 *${usedPrefix}ttvideo url*\n🎵 *${usedPrefix}ttaudio url*`
+      if (m.isGroup) {
+        try { await enviarSusurro(conn, m, aviso, { destino: m.sender }) } catch {}
+      } else {
+        await conn.reply(m.chat, aviso, m)
+      }
     }
     return
   }

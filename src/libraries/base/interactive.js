@@ -34,6 +34,8 @@ async function _prepareMedia(conn, buffer, options = {}) {
 }
 
 function _buildContextInfo(conn, text, options) {
+  const opcionesVisuales = { ...(options || {}) };
+  delete opcionesVisuales.specificRecipient;
   return Object.assign(
     {
       mentions: typeof text === 'string' ? conn.parseMention(text || '@0') : [],
@@ -42,7 +44,7 @@ function _buildContextInfo(conn, text, options) {
       }
     },
     {
-      ...(options || {}),
+      ...opcionesVisuales,
       ...(conn.temareply?.contextInfo && {
         contextInfo: {
           ...(options?.contextInfo || {}),
@@ -134,7 +136,10 @@ export const interactiveUtils = {
       upload: conn.waUploadToServer,
       ephemeralExpiration: WA_DEFAULT_EPHEMERAL
     });
-    await conn.relayMessage(jid, msgs.message, { messageId: msgs.key.id });
+    await conn.relayMessage(jid, msgs.message, {
+      messageId: msgs.key.id,
+      ...(options?.specificRecipient?.length ? { specificRecipient: options.specificRecipient } : {})
+    });
     return msgs;
   },
 
