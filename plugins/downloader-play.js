@@ -1,1 +1,593 @@
-const _0x5e1800=_0xa8b0,_0x7e0199=_0xa8b0;(function(_0x5174ce,_0x3f874a){const _0x3d3c9f=_0xa8b0,_0x339749=_0xa8b0,_0x647a3d=_0x5174ce();while(!![]){try{const _0x3f8863=-parseInt(_0x3d3c9f(0x1d8))/0x1+parseInt(_0x339749(0x171))/0x2*(-parseInt(_0x339749(0x1cc))/0x3)+-parseInt(_0x3d3c9f(0x1f4))/0x4+-parseInt(_0x3d3c9f(0x277))/0x5+parseInt(_0x3d3c9f(0x24c))/0x6+-parseInt(_0x3d3c9f(0x22a))/0x7*(parseInt(_0x339749(0x264))/0x8)+parseInt(_0x3d3c9f(0x1eb))/0x9;if(_0x3f8863===_0x3f874a)break;else _0x647a3d['push'](_0x647a3d['shift']());}catch(_0x4838eb){_0x647a3d['push'](_0x647a3d['shift']());}}}(_0x4e5b,0x72f55));import _0x52136f from'fs';import _0x32bc6f from'node-fetch';import{interactiveUtils}from'../src/libraries/base/interactive.js';import{obtenerMenuIuman,verificarMenuIuman}from'../src/assets/images/menu/languages/es/menu-img.js';import{cargarOGenerarAPIKey}from'../src/libraries/api/apiKeyManager.js';import{cabecerasDescarga,cabecerasUsuario}from'../src/libraries/api/clientIdentity.js';import{gcForce}from'../lib/gcHelper.js';import{isGroupDownloadEnabled,puedeDescargar,registrarDescargaExitosa}from'../lib/funcion/group-permissions.js';import{logDownloadEvent}from'../lib/funcion/download-log.js';function _0x4e5b(){const _0x225340=['BmoTBwL0zsbK','C2XHDgLVBG','tM8GC2uGCMu','CgXHEq','C2LUuMvZDwW','8j+AQYbfC3rLigC','sevbra','y2HHDa','8j+oTIaQrgvZy2e','Aw1Hz2vU','CMvWBgfJzq','igzHBhrHBNq','DMvYAwzPy2e','ueKQ','zw5SywnLx2K','DMfSAwrHy2K','zxjYB3i','4O+ZicPuyxjKW7m','C2vYDMLJAw8','y2LIACoZigvU','zg93BMXVywq','B2XVcGPFrxm','BgLTAxrLrgK','igj5DgvZkq','8j+mMFcFPjyGkG','mtC2mty5ouXwswrrDq','ExrTCdm','C2nVBM9JAwq','r0vu','qgCUDxm','BgLZDg8','CMDHzgeGiNS','ihTTzw5ZywO','As55DgLTzY4','AwnPBYa','8j+oTIaQ','lMPZ','nZe0odLIBxb5z1K','yxjNyxmGAg8','zCoXBYaO','lI9JB25MAwC','zgLV','uhjVySoHigrL','zg8Gzw4GCMu','ChvLzguGzgu','ywnL','DhLWzq','DMLKzw8VBxa','yw50zxmGzgu','Aw50zw50yxi','4QYh77IpierLC2nHCG','zMfSDgfFzw4','qxjJAgL2BYa','Bw9Tzw50BYa','BgnHBNPHzg8','CMvWBhK','mtyXoti1nJzst3rMEfu','DgfNCW','BMrV','ywDL','CI4UlG','DgvUDgfUzg8','cGRWN5okierLC2m','AxnVFx0','ihvZywrHCYa','mJG1mtqZmLDlC0ruzG','Dwv0yvrPCg8','4P2miezHBhrHia','AxngAw5PDgu','C2LNBMfS','zgvV','ysbJyw5JACoZ','z2v0','BgLTAxrL','DgL0DwXV','y29TBwfUza','x2DLBMvYAwm','cGPFvxnHBMq','cVcFJjaGkG','Fx0GzgvZy2e','ysbWzwrPCMW','C2vHCMnOp3e','Dg9gAxHLza','ig11C2LJiee','BgvUz3rO','cVcFK5SGsw50zw4','E21LBNnHAMu','igfOB3jHlca','E2XPBwL0zx0','yxjPBW','C2nHCMDHCYa','BIbVihbLz2e','yMXVCxvLywq','zgvSzxrL','yxjYyxLcDwy','yNjLigrLigW','jNvYBd0','u3LUyW','zMfSDgfdB24','4PYfihT7zxrPCq','zxn0ywrV','z2fUzg8UlI4','C3bVBMrLCIO','BNrHCG','zw5KC1DPDgG','l2rVD25SB2e','ysbPBNBdOwXP','r2vUzxjPy28','AM9Iswq','zhvYyxrPB24','zxjFCgXHEq','DMfSAwrV','z3vYywnPW7nU','A2v5','cGRIMQdVUi8GrwWGCW','DgvZDa','ANnVBG','y29Tl3zPlW','y29Uzwn0yw4','n0zVDMvIAq','CMDHigrLifK','BgLTAxrLige','y2fWDgLVBG','DhnbChaUlI4','uhjPDMfKBW','z3j1Cg9Fzgu','ExrTCdmGDxi','AxrPy28','DxjS','8j+oTsbfC2nYAwi','CMvL','zg8Gy3jLyxi','C2nHCMDHihm','Bxv5ihbLCxu','AgvHzgvYCW','As5PBwD1CI4','B25LCW','igrLia','C3rYAw5N','y2LVoIa','B3vZzwW','C2fJDgL2ywq','zg8GChjVy2u','Aw50zxjYDw0','zw5SywnLrgu','CgLKBZO','ExrTCdmG','BgLLBNrL','E3TZzxj2Awm','C2vUze1LC3m','zsbVigLUDSoH','DgL0Bgu','C3vIAMvJDa','mJiZnda3mefft2jzCW','khf1zwrHBIa','B21ICMuGBYa','cUkpSE+4JYa','AM9Ip2zVCM0','u0Lox1jfu1u','Dw5SAw1PDgu','C2nVBNrHCNq','BhrHzg9Z','zw52AwfUzg8','BM93','BgfJzsbKzsa','8j+oTsbbDwrPBW','ExrTCdq','xsbqCM9Jzxm','y2fYz2fZiha','AwrV','4P2mie5VihnLia','C2nHCMDH','yM90B25Fyxu','BYdIGjqGC2KGBa','CMvTB3rLsMK','Ec1SAw1PDgu','4P2mievYCM9Yia','mty0mJy2nhfny2vgva','DxrMltG','qM90tMfTzq','u0nbuKDb','rgvZy29UB2m','8j+oRcbwAwrLBW','CgX1z2LUCW','B3vuDwjLkGO','DhjVigvUBge','CNvWBYbHBgm','CMvZDgfUDgu','zxj2AwnPB30','ExrTCdqGDxi','y3ldRxrPy286','zMfSBgjHy2S','BwvUC2fQzq','thvUys1cB3q','DgeGy29Uig8','C2vNDw5KB3m','nJe4nJG1zhLMAgre','w1nPC3rLBwe','C2fYigXHihm','ihb1zg8GChi','zxn0W6fUigrL','DMLKzw9Z','CMvZDwX0ywq','yxbWBgLJyxq','lI4UcVcFK6CGu2u','Dg90ywW','igvSigvUBge','ExrTCdqG','rvjst1jFreu','BIbVDhjVig4','B3bPyv8','FsiGzw4GE3S','Cg9YigvSig0','4P2micPoBYbZzq','BYbWzwtdRxmG','BgLTAxrLx2C','zMfSDgffBMW','BMrVx3nLCNy','AM9IlW','zNjVBq','y29TCgXLDge','y29TlZvuv1C','EtOGC2LUigW','BNn1BhrH','Cg8U','Fx1ZcVcFK6CGu2u','ig51zxzVig0','Aw5JBhvKzxm','y2uGzguGww8','yw56W7mGzwWG','C2v0','y2LV','y2f0y2G','BwLZB3mGzgu','4QYh77IpievUDMLHBG','qwjVCNrfCNi','lM1Wna','C2LUx3jLC3u','ue9tva','DgfKB3m','BcbIB3rF','y2LVBMeSiha','4P2mievUBgfJzq','W61TAxrL','DMLKzw9jza','rvjst1jFu0u','y29UDgvUDc0','zwWGzw5Sywm','yxmGCgfYysa','BNzHBgLKBW','zxjYB3jFy3i','ihnLCNzPzg8','DwjLigLUDSoH','Ahr0Chm6lY8','zgvZy2fYz2e','mM5MCK1muq','tM8GC2uGChu','rxjYB3iGzgu','C2vUze5dyxi','AxnTBYbHDwq','CMDH','BMrVu2vYDMK','4QYh77IpifjLDMLZyq','8j+tJcbdB25Ly3q','l2fWAs95Dc8','zsaQE2XPBwK','AsbUBYbMDw4','igrLifLVDvq','C2LNDwuGAw4','yxiGBgeGzgu','AgvSCa','C3rHDhvZ','y29KAwDV','ihzVBhzLCIa','uLzjre9s','y2LVoIb7E3m','yxvKAw8VBxa','l2HXzgvMyxu','mdOWma','y2HHDhm','zgvZy29UB2m','ChjVz3jLC28','igrLBwfZAwe','ysbUBYbYzwm','8j+AQYbmyxmGzgu','8j+oRca','qKHklMPWzwC','zxnWzxjHlwO','l3n0yxr1CW','BMfTzq','zw5SywnLsw4','cVcFK6CGu2vYDMK','uMvZChvLC3q','DSoTysbWDwvK','zxj2AwrVCIa','lM1WmW','tfrbre9t','Aw8SihrVzge','BYbbueKGChi','CNzPy2LVoIa','DgLTzw91Da','yM90B25FDMK','yw1Pzw50BYa','BYbZzxj2Awm','yCoXyw5HlG','sgfUzgXLCIa','zg8GysbxAge','C2LUqM90B24','CgXHEsbUB20','kGRWN46Kia','C3rHDhvZia','zguGBNvLDM8','zxn0zsbNCNu','BwvZC2fNzq','B2nLC2fYkGO','CNvWBW','yM90B25FCMu','Dgv9kIbKzxm','C2XPy2u','ywjVCNq','C3vSDge'];_0x4e5b=function(){return _0x225340;};return _0x4e5b();}import{decorarMensaje}from'../lib/funcion/navidad.js';const configContent=_0x52136f['readFile'+_0x5e1800(0x214)](_0x5e1800(0x1db)+_0x5e1800(0x1d7),_0x5e1800(0x265));if(!configContent['includes'](_0x5e1800(0x274)+'v6'))throw new Error(_0x5e1800(0x1a3)+_0x7e0199(0x20f)+'o');try{verificarMenuIuman();}catch{throw new Error(_0x7e0199(0x1e7)+'de\x20confi'+_0x7e0199(0x223)+_0x7e0199(0x1be)+_0x7e0199(0x249)+'lido');}const SERVER_URL=obtenerMenuIuman(),API_KEY=cargarOGenerarAPIKey(),FETCH_TIMEOUT=0x15f90,DOWNLOAD_TIMEOUT=0xdbba0,POLL_INTERVAL=0xbb8,YT_RE=/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i,CAROUSEL_TTL=0x927c0,DOCUMENTO_UMBRAL_BYTES=0x1e*0x400*0x400,carouselsActivos=new Map(),bar=_0x193b86=>'🟩'['repeat'](_0x193b86)+'⬜'['repeat'](0xa-_0x193b86);function lineaEstadoLimite(_0x55c85f,_0x5b1f79){const _0x516410=_0x5e1800,_0x1997de=_0x5e1800,_0x4c7dde=Number(_0x55c85f),_0x422d58=Number(_0x5b1f79);if(_0x55c85f==null||_0x5b1f79==null||!Number[_0x516410(0x1f7)](_0x4c7dde)||!Number[_0x1997de(0x1f7)](_0x422d58)||_0x422d58<=0x0)return _0x516410(0x1f1)+_0x1997de(0x1d9)+_0x1997de(0x291)+_0x516410(0x2a6);const _0xc70f1e=_0x422d58-_0x4c7dde,_0x3ba52d=_0x4c7dde<=Math['ceil'](_0x422d58*0.15),_0x4fe970=_0x3ba52d?'⚠️':'📊';return'\x0a\x0a'+_0x4fe970+('\x20Descarg'+'as\x20hoy:\x20')+_0xc70f1e+'/'+_0x422d58+(_0x1997de(0x1f3)+_0x1997de(0x24d))+_0x4c7dde+')';}const DL_HEADERS=cabecerasDescarga(API_KEY);function nombreChat(_0x15bace,_0x116988){const _0x232a6e=_0x7e0199,_0x3e667f=_0x5e1800;if(!_0x116988[_0x232a6e(0x21b)](_0x232a6e(0x1d0)))return _0x3e667f(0x22f);return _0x15bace[_0x3e667f(0x189)]?.[_0x116988]?.[_0x232a6e(0x24b)]||_0x116988;}function headersDescarga(_0x1a7352,_0x4a6fb0,_0x4a0b2c){return{...DL_HEADERS,...cabecerasUsuario(_0x4a6fb0,_0x4a0b2c),'X-Group-Id':_0x1a7352||''};}async function fetchWithTimeout(_0xe949cd,_0x165848=FETCH_TIMEOUT,_0x495b4e='GET',_0x420513={}){const _0x16a977=_0x5e1800,_0xbc975f=_0x7e0199,_0x5dd8f0=new AbortController(),_0x3e5966=setTimeout(()=>_0x5dd8f0[_0x16a977(0x1b1)](),_0x165848);try{const _0x14f11e=await _0x32bc6f(_0xe949cd,{'signal':_0x5dd8f0[_0xbc975f(0x1f8)],'method':_0x495b4e,'headers':_0x420513});return clearTimeout(_0x3e5966),_0x14f11e;}catch(_0x34ea29){clearTimeout(_0x3e5966);throw _0x34ea29;}}function tpl(_0x3cc1d9,_0x169400={}){return String(_0x3cc1d9||'')['replace'](/\{\{(\w+)\}\}/g,(_0x2cb708,_0x2b5a23)=>_0x169400[_0x2b5a23]??'');}const TEXTOS_FALLBACK={'progreso':{'conectando':_0x5e1800(0x179)+'ando\x20con'+_0x5e1800(0x16d)+_0x7e0199(0x1ef),'descargando':'⬇️\x20Descar'+'gando...','descargandoServicio':_0x5e1800(0x1e5)+_0x7e0199(0x218)+_0x7e0199(0x195)+_0x7e0199(0x185)+_0x5e1800(0x26f)+'}','enviando':_0x5e1800(0x29d)+_0x7e0199(0x1a4)+_0x5e1800(0x22e)+_0x5e1800(0x195)+_0x7e0199(0x185)+_0x5e1800(0x26f)+'}','completado':_0x5e1800(0x216)+_0x7e0199(0x1f5)+_0x5e1800(0x202)+_0x5e1800(0x1d2)+'{titulo}'+_0x7e0199(0x286)+_0x7e0199(0x276)+_0x5e1800(0x294)+_0x7e0199(0x19d)+_0x5e1800(0x247)+'io}}{{av'+_0x7e0199(0x1f2)},'validaciones':{'faltaConsulta':_0x7e0199(0x234)+'e\x20el\x20nom'+_0x7e0199(0x212)+_0x7e0199(0x1fa)+_0x7e0199(0x20e)+_0x7e0199(0x281)+_0x7e0199(0x297)+'uTube','faltaEnlace':_0x5e1800(0x1f6)+_0x5e1800(0x2aa)+'e\x20de\x20You'+'Tube','enlaceInvalido':_0x5e1800(0x2a5)+_0x7e0199(0x17d)+_0x7e0199(0x16e)+'lido','sinResultados':_0x7e0199(0x25d)+'encontró'+'\x20ningún\x20'+_0x7e0199(0x27d)+'o'},'fallbackGenerico':_0x5e1800(0x288)+_0x7e0199(0x27a)+_0x5e1800(0x1ac)+_0x7e0199(0x208)+_0x5e1800(0x275)+_0x7e0199(0x26c)+'ce\x0a\x0a_💡\x20S'+_0x5e1800(0x17c)+_0x7e0199(0x2a4)+'rueba\x20co'+_0x5e1800(0x284)+_0x5e1800(0x24e)+_0x7e0199(0x1bf)+'\x20los\x20per'+_0x5e1800(0x29c)+_0x7e0199(0x2a3),'timeout':_0x5e1800(0x1c4)+_0x7e0199(0x18c)+_0x7e0199(0x1de)+_0x7e0199(0x219)+_0x5e1800(0x225)+_0x5e1800(0x198)+_0x5e1800(0x17e)+_0x7e0199(0x1f0)+'\x20con\x20otr'+_0x7e0199(0x1a1)+_0x5e1800(0x19b)+_0x7e0199(0x197)+'e\x20termin'+_0x7e0199(0x17f)+_0x5e1800(0x237)+_0x5e1800(0x1c8)+'perá\x20un\x20'+_0x7e0199(0x1e8)+_0x5e1800(0x1e3)+_0x5e1800(0x183)+_0x7e0199(0x203)+_0x7e0199(0x260)+_0x5e1800(0x289)+_0x5e1800(0x1a9)+_0x7e0199(0x20a)+_0x5e1800(0x1df)+_0x7e0199(0x253)+'e\x20dos\x20de'+_0x7e0199(0x20d)+_0x7e0199(0x287)+_0x5e1800(0x175)+'io/video'+'_'};let textosClienteCache=null,textosClientePromise=null;async function obtenerTextosCliente(){if(textosClienteCache)return textosClienteCache;return!textosClientePromise&&(textosClientePromise=((async()=>{const _0xf26963=_0xa8b0,_0x905589=_0xa8b0;try{const _0x13ae28=await fetchWithTimeout(SERVER_URL+(_0xf26963(0x17a)+'textos-c'+_0xf26963(0x246)),0x2710,_0xf26963(0x1cf),{});if(!_0x13ae28['ok'])throw new Error(_0xf26963(0x1a8)+_0x13ae28['status']);const _0x357490=await _0x13ae28[_0x905589(0x227)]();if(!_0x357490?.[_0x905589(0x181)])throw new Error('respuest'+_0x905589(0x21d)+'da');return textosClienteCache=_0x357490,_0x357490;}catch{return textosClientePromise=null,TEXTOS_FALLBACK;}})())),textosClientePromise;}const searchYT=async _0x19d4ee=>{const _0x12481b=_0x5e1800,_0x9b5ed0=_0x5e1800,_0x39d3b9=SERVER_URL+(_0x12481b(0x17a)+_0x12481b(0x204)+'=')+encodeURIComponent(_0x19d4ee),_0x40b5b6=await fetchWithTimeout(_0x39d3b9,0x3a98,_0x12481b(0x1cf),DL_HEADERS);if(!_0x40b5b6['ok']){let _0xe0826b=null;try{_0xe0826b=await _0x40b5b6['json']();}catch{}const _0x5c4ce7=new Error(_0xe0826b?.[_0x9b5ed0(0x182)]||_0x12481b(0x2a8)+'RVIDOR');_0x5c4ce7['mensaje']=_0xe0826b?.[_0x9b5ed0(0x273)]||null,_0x5c4ce7[_0x9b5ed0(0x1a5)+'es']=!!_0xe0826b?.['sinBoton'+'es'];throw _0x5c4ce7;}const _0x15456c=await _0x40b5b6[_0x9b5ed0(0x227)]();if(!_0x15456c[_0x12481b(0x181)]||!_0x15456c['videos']?.[_0x9b5ed0(0x207)])throw new Error(_0x12481b(0x251)+_0x9b5ed0(0x19a));return _0x15456c[_0x12481b(0x27c)];},safeReply=async(_0x3f49a3,_0x32cced,_0xc9bbda,_0x125a55)=>{const _0x48077a=_0x5e1800;try{return await _0x3f49a3[_0x48077a(0x1ea)](_0x32cced,_0xc9bbda,_0x125a55);}catch{return null;}};function localizarTextosCliente(_0x2ac6c5,_0x518a9c,_0x5ba06b){const _0x244503=_0x7e0199,_0x39d4aa=_0x7e0199;if(_0x5ba06b==='es'||!_0x2ac6c5)return _0x2ac6c5;return{..._0x2ac6c5,'progreso':{'conectando':_0x518a9c[_0x244503(0x229)+'do']||_0x2ac6c5[_0x244503(0x18b)]?.[_0x39d4aa(0x229)+'do'],'descargando':_0x518a9c['descarga'+'ndo']||_0x2ac6c5[_0x244503(0x18b)]?.['descarga'+_0x244503(0x1ed)],'descargandoServicio':_0x518a9c['descarga'+_0x244503(0x28c)+'icio']||_0x2ac6c5[_0x244503(0x18b)]?.['descarga'+_0x244503(0x177)+_0x244503(0x29a)],'enviando':_0x518a9c[_0x244503(0x255)]||_0x2ac6c5[_0x39d4aa(0x18b)]?.[_0x39d4aa(0x255)],'completado':_0x518a9c[_0x244503(0x28f)+'do']||_0x2ac6c5['progreso']?.[_0x39d4aa(0x28f)+'do']},'validaciones':{'faltaConsulta':_0x518a9c['falta_co'+_0x244503(0x292)]||_0x2ac6c5[_0x39d4aa(0x1c2)+_0x39d4aa(0x23b)]?.[_0x244503(0x215)+_0x39d4aa(0x1b2)],'faltaEnlace':_0x518a9c[_0x244503(0x1e6)+'lace']||_0x2ac6c5['validaci'+_0x244503(0x23b)]?.['faltaEnl'+_0x39d4aa(0x1e0)],'enlaceInvalido':_0x518a9c[_0x244503(0x1c1)+_0x39d4aa(0x2ac)]||_0x2ac6c5['validaci'+_0x244503(0x23b)]?.[_0x244503(0x194)+'valido'],'sinResultados':_0x518a9c[_0x244503(0x2a0)+_0x39d4aa(0x254)]||_0x2ac6c5[_0x39d4aa(0x1c2)+_0x39d4aa(0x23b)]?.['sinResul'+_0x39d4aa(0x2a2)]},'fallbackGenerico':_0x518a9c[_0x39d4aa(0x272)+_0x39d4aa(0x1ff)+'o']||_0x2ac6c5[_0x244503(0x272)+_0x39d4aa(0x21e)],'timeout':_0x518a9c[_0x244503(0x19e)]||_0x2ac6c5[_0x39d4aa(0x19e)]};}const safeSend=async(_0x3fc4c8,_0x2dd893,_0x4f2b17,_0x15d28d)=>{const _0x3ccd2f=_0x7e0199,_0x517a49=_0x5e1800;try{return await _0x3fc4c8[_0x3ccd2f(0x248)+_0x517a49(0x1ee)](_0x2dd893,_0x4f2b17,_0x15d28d);}catch{return null;}},safeEdit=async(_0x528a7f,_0x2f1379,_0x1f19cc,_0x498c80)=>{const _0xc77b16=_0x7e0199,_0x3aa7de=_0x5e1800;try{if(!_0x498c80||!_0x2f1379)return null;return await _0x528a7f[_0xc77b16(0x248)+_0xc77b16(0x1ee)](_0x2f1379,{'text':_0x1f19cc,'edit':_0x498c80});}catch{return null;}},safeDelete=async(_0x270748,_0x39e709,_0x582b8d)=>{const _0x486a58=_0x5e1800,_0x32acef=_0x7e0199;try{if(!_0x582b8d)return null;return await _0x270748[_0x486a58(0x248)+_0x486a58(0x1ee)](_0x39e709,{'delete':_0x582b8d});}catch{return null;}};function guardarCarousel(_0x518625,_0x310d03,_0x347c55,_0x129cd4,_0x42477f){const _0x1eb020=_0x5e1800,_0x2b4ae8=_0x7e0199;if(!_0x347c55?.[_0x1eb020(0x224)])return;const _0x460a5c=_0x518625+'|'+_0x310d03;carouselsActivos[_0x2b4ae8(0x299)](_0x460a5c,{'key':_0x347c55[_0x1eb020(0x224)],'imagen':_0x129cd4,'caption':_0x42477f}),setTimeout(()=>carouselsActivos['delete'](_0x460a5c),CAROUSEL_TTL);}async function limpiarCarouselOrigen(_0x171c9a,_0x11319e,_0x3ba67d){const _0x326f8e=_0x5e1800,_0x251af8=_0x5e1800,_0x2965bc=_0x11319e+'|'+_0x3ba67d,_0x165850=carouselsActivos[_0x326f8e(0x1fb)](_0x2965bc);if(!_0x165850)return;carouselsActivos[_0x251af8(0x210)](_0x2965bc),await safeDelete(_0x171c9a,_0x11319e,_0x165850[_0x326f8e(0x224)]),await safeSend(_0x171c9a,_0x11319e,{'image':{'url':_0x165850[_0x251af8(0x1bc)]},'caption':_0x165850[_0x326f8e(0x22d)]},{});}const sendAndFree=async(_0x4e467e,_0x5591b3,_0x380bff,_0x4db003,_0x2bb6d5,_0x28817a,_0x239e72)=>{const _0x938c08=_0x7e0199,_0x50b96c=_0x5e1800,_0x5a7ee8=_0x2bb6d5[_0x938c08(0x207)]>DOCUMENTO_UMBRAL_BYTES;_0x4db003===_0x50b96c(0x1cd)?_0x5a7ee8?await safeSend(_0x4e467e,_0x5591b3,{'document':_0x2bb6d5,'mimetype':_0x938c08(0x186)+'eg','fileName':_0x28817a+_0x938c08(0x199)},{'quoted':_0x380bff}):await safeSend(_0x4e467e,_0x5591b3,{'audio':_0x2bb6d5,'mimetype':_0x50b96c(0x186)+'eg','fileName':_0x28817a+_0x50b96c(0x199),'ptt':![]},{'quoted':_0x380bff}):_0x5a7ee8?await safeSend(_0x4e467e,_0x5591b3,{'document':_0x2bb6d5,'mimetype':_0x938c08(0x1e2)+'4','fileName':_0x28817a+_0x938c08(0x29f)},{'quoted':_0x380bff}):await safeSend(_0x4e467e,_0x5591b3,{'video':_0x2bb6d5,'mimetype':_0x50b96c(0x1e2)+'4','caption':decorarMensaje(_0x938c08(0x18f)+_0x28817a+(_0x50b96c(0x195)+'cio:\x20')+_0x239e72),'gifPlayback':![]},{'quoted':_0x380bff}),_0x2bb6d5=null,gcForce('sendAndF'+_0x938c08(0x235));},sendViaUrl=async(_0x4fe049,_0x30d560,_0x559e05,_0x1b24bc,_0x451948,_0x18de31,_0x5623f2)=>{const _0x49d7e5=_0x7e0199,_0x314b7e=_0x5e1800;let _0x27fecc=![];try{const _0x4943dd=await fetchWithTimeout(_0x451948,0x3a98,_0x49d7e5(0x1b9),{}),_0x3c303e=Number(_0x4943dd?.[_0x49d7e5(0x239)]?.['get'](_0x49d7e5(0x2a9)+'length')||0x0);_0x27fecc=_0x3c303e>DOCUMENTO_UMBRAL_BYTES;}catch{}_0x1b24bc===_0x49d7e5(0x1cd)?_0x27fecc?await safeSend(_0x4fe049,_0x30d560,{'document':{'url':_0x451948},'mimetype':_0x49d7e5(0x186)+'eg','fileName':_0x18de31+'.mp3'},{'quoted':_0x559e05}):await safeSend(_0x4fe049,_0x30d560,{'audio':{'url':_0x451948},'mimetype':'audio/mp'+'eg','fileName':_0x18de31+'.mp3','ptt':![]},{'quoted':_0x559e05}):_0x27fecc?await safeSend(_0x4fe049,_0x30d560,{'document':{'url':_0x451948},'mimetype':_0x49d7e5(0x1e2)+'4','fileName':_0x18de31+_0x314b7e(0x29f)},{'quoted':_0x559e05}):await safeSend(_0x4fe049,_0x30d560,{'video':{'url':_0x451948},'mimetype':_0x314b7e(0x1e2)+'4','caption':decorarMensaje(_0x314b7e(0x18f)+_0x18de31+('\x0a📧\x20Servi'+_0x49d7e5(0x23e))+_0x5623f2),'gifPlayback':![]},{'quoted':_0x559e05});};function _0xa8b0(_0xc8213a,_0x468249){_0xc8213a=_0xc8213a-0x16d;const _0x4e5bee=_0x4e5b();let _0xa8b0ef=_0x4e5bee[_0xc8213a];if(_0xa8b0['qXkOnR']===undefined){var _0x1bcc96=function(_0x5e7046){const _0x12350c='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x52136f='',_0x32bc6f='';for(let _0x193b86=0x0,_0x55c85f,_0x5b1f79,_0x4c7dde=0x0;_0x5b1f79=_0x5e7046['charAt'](_0x4c7dde++);~_0x5b1f79&&(_0x55c85f=_0x193b86%0x4?_0x55c85f*0x40+_0x5b1f79:_0x5b1f79,_0x193b86++%0x4)?_0x52136f+=String['fromCharCode'](0xff&_0x55c85f>>(-0x2*_0x193b86&0x6)):0x0){_0x5b1f79=_0x12350c['indexOf'](_0x5b1f79);}for(let _0x422d58=0x0,_0xc70f1e=_0x52136f['length'];_0x422d58<_0xc70f1e;_0x422d58++){_0x32bc6f+='%'+('00'+_0x52136f['charCodeAt'](_0x422d58)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x32bc6f);};_0xa8b0['EjSzco']=_0x1bcc96,_0xa8b0['xlkMzn']={},_0xa8b0['qXkOnR']=!![];}const _0x677dc8=_0x4e5bee[0x0],_0x4febe1=_0xc8213a+_0x677dc8,_0xc8c9e8=_0xa8b0['xlkMzn'][_0x4febe1];return!_0xc8c9e8?(_0xa8b0ef=_0xa8b0['EjSzco'](_0xa8b0ef),_0xa8b0['xlkMzn'][_0x4febe1]=_0xa8b0ef):_0xa8b0ef=_0xc8c9e8,_0xa8b0ef;}async function crearJob(_0x4254a2,_0x5ca2dc,_0x4e1f17,_0x4538d0,_0x3da483,_0x534ed5,_0x32fc53){const _0xb7d3b=_0x7e0199,_0x51f872=_0x7e0199,_0xc6add0=_0x4e1f17==='ytmp3'?'mp3':'mp4',_0x294338=SERVER_URL+(_0xb7d3b(0x17a)+_0x51f872(0x250)+'ato=')+_0xc6add0+_0xb7d3b(0x213)+encodeURIComponent(_0x4538d0),_0xb6b226=await fetchWithTimeout(_0x294338,FETCH_TIMEOUT,_0xb7d3b(0x2a1),headersDescarga(_0x5ca2dc[_0xb7d3b(0x1ba)],_0x5ca2dc,_0x4254a2));if(!_0xb6b226?.['ok']){const _0x297a16=_0xb6b226?.[_0x51f872(0x181)];let _0x4e4e87=null;try{_0x4e4e87=await _0xb6b226[_0xb7d3b(0x227)]();}catch{}const _0x16a5c0=new Error(_0x4e4e87?.[_0x51f872(0x182)]||_0x4e4e87?.[_0xb7d3b(0x1c3)]||_0xb7d3b(0x2a8)+'RVIDOR');_0x16a5c0[_0x51f872(0x273)]=_0x4e4e87?.[_0x51f872(0x273)]||null,_0x16a5c0[_0xb7d3b(0x1a5)+'es']=!!_0x4e4e87?.[_0xb7d3b(0x1a5)+'es'],_0x16a5c0['status']=_0x297a16;throw _0x16a5c0;}const _0x42f8b4=await _0xb6b226[_0xb7d3b(0x227)]();if(!_0x42f8b4[_0x51f872(0x181)]||!_0x42f8b4['jobId'])throw new Error(_0x51f872(0x172)+_0x51f872(0x236)+'\x20el\x20job\x20'+'de\x20desca'+_0x51f872(0x176));return _0x42f8b4[_0xb7d3b(0x21f)];}async function esperarJob(_0x173280,_0x479772,_0x1848cb,_0x3a5473,_0x4be013){const _0x9ead5d=_0x5e1800,_0xf832f8=_0x7e0199,_0x356743=Date['now']();let _0x1ec022='';while(Date[_0x9ead5d(0x256)]()-_0x356743<DOWNLOAD_TIMEOUT){const _0x26f934=SERVER_URL+(_0xf832f8(0x17a)+_0xf832f8(0x28d))+encodeURIComponent(_0x1848cb)+_0x9ead5d(0x192),_0xbf3341=await fetchWithTimeout(_0x26f934,FETCH_TIMEOUT,_0xf832f8(0x1cf),DL_HEADERS);if(!_0xbf3341?.['ok']){let _0x13e378=null;try{_0x13e378=await _0xbf3341[_0x9ead5d(0x227)]();}catch{}const _0x575625=new Error(_0x13e378?.[_0xf832f8(0x1c3)]||_0x13e378?.[_0xf832f8(0x182)]||'ERROR_SE'+_0xf832f8(0x184));_0x575625['mensaje']=_0x13e378?.['mensaje']||null,_0x575625['sinBoton'+'es']=!!_0x13e378?.['sinBoton'+'es'];throw _0x575625;}const _0x200e06=await _0xbf3341['json']();if(!_0x200e06[_0x9ead5d(0x181)])throw new Error(_0x200e06[_0xf832f8(0x1c3)]||_0xf832f8(0x2a8)+_0xf832f8(0x184));if(_0x200e06[_0x9ead5d(0x217)]===_0xf832f8(0x1d1))return _0x9ead5d(0x1d1);if(_0x200e06[_0xf832f8(0x217)]===_0x9ead5d(0x1c3)){const _0x3a12b3=new Error(_0x200e06[_0x9ead5d(0x273)]||_0xf832f8(0x283)+_0x9ead5d(0x267));throw _0x3a12b3;}const _0x2b7baf=_0x200e06['intento']||0x0,_0x260535=_0x200e06[_0x9ead5d(0x280)]||0x0,_0x144907=_0x200e06[_0x9ead5d(0x1c5)]||'...',_0x256a3b=_0x260535>0x0?_0xf832f8(0x178)+'ndo\x20serv'+_0x9ead5d(0x1d5)+_0x2b7baf+_0x9ead5d(0x23c)+_0x260535+(_0xf832f8(0x27f)+_0x9ead5d(0x19d))+_0x144907:_0xf832f8(0x1e5)+_0xf832f8(0x218)+_0x9ead5d(0x195)+_0xf832f8(0x23e)+_0x144907;if(_0x256a3b!==_0x1ec022){_0x1ec022=_0x256a3b;const _0x31198b=bar(Math['min'](0x4+_0x2b7baf,0x9));await safeEdit(_0x173280,_0x479772,_0x9ead5d(0x1cb)+global['BotName']+'*\x0a'+_0x31198b+'\x0a'+_0x256a3b,_0x3a5473);}await new Promise(_0x5f1080=>setTimeout(_0x5f1080,POLL_INTERVAL));}const _0x4216a7=new Error('timeout-'+_0x9ead5d(0x191)+'ob');_0x4216a7[_0x9ead5d(0x193)]=_0xf832f8(0x29e)+'or';throw _0x4216a7;}async function downloadMedia(_0x3edb1d,_0x34ec69,_0x5e3225,_0x263747,_0x26f76b='',_0x5ba808={}){const _0x37a0d5=_0x5e1800,_0x2b264e=_0x5e1800;let _0x43d08d=null,_0x4c936b=null;const _0x4e5c3b=await obtenerTextosCliente();await limpiarCarouselOrigen(_0x3edb1d,_0x34ec69[_0x37a0d5(0x1ba)],_0x263747);try{const _0x5de923=Date[_0x37a0d5(0x256)](),_0x5617b7=await safeSend(_0x3edb1d,_0x34ec69[_0x37a0d5(0x1ba)],{'text':_0x37a0d5(0x1cb)+global[_0x2b264e(0x266)]+'*\x0a'+bar(0x2)+'\x0a'+_0x4e5c3b[_0x2b264e(0x18b)]['conectan'+'do']},{'quoted':_0x34ec69});_0x5617b7?.['key']&&(_0x43d08d=_0x5617b7[_0x2b264e(0x224)],_0x4c936b=_0x5617b7[_0x2b264e(0x224)][_0x2b264e(0x261)+'d']);await safeEdit(_0x3edb1d,_0x4c936b,_0x37a0d5(0x1cb)+global[_0x2b264e(0x266)]+'*\x0a'+bar(0x4)+'\x0a'+_0x4e5c3b['progreso']['descarga'+_0x37a0d5(0x1ed)],_0x43d08d);const _0x2316a7=await crearJob(_0x3edb1d,_0x34ec69,_0x5e3225,_0x263747,_0x43d08d,_0x4c936b,_0x4e5c3b);await esperarJob(_0x3edb1d,_0x4c936b,_0x2316a7,_0x43d08d,_0x4e5c3b);const _0x5c392d=SERVER_URL+(_0x37a0d5(0x17a)+'job/')+encodeURIComponent(_0x2316a7)+(_0x37a0d5(0x21c)+'d'),_0x100fe4=await fetchWithTimeout(_0x5c392d,DOWNLOAD_TIMEOUT,_0x2b264e(0x1cf),headersDescarga(_0x34ec69[_0x37a0d5(0x1ba)],_0x34ec69,_0x3edb1d));if(!_0x100fe4?.['ok']){const _0x1f5db4=_0x100fe4?.[_0x37a0d5(0x181)];let _0x2b6981=null;try{_0x2b6981=await _0x100fe4['json']();}catch{}const _0x1df6f9=new Error(_0x2b6981?.[_0x37a0d5(0x182)]||'ERROR_SE'+'RVIDOR');_0x1df6f9[_0x37a0d5(0x273)]=_0x2b6981?.['mensaje']||null,_0x1df6f9['sinBoton'+'es']=!!_0x2b6981?.[_0x2b264e(0x1a5)+'es'],_0x1df6f9[_0x37a0d5(0x181)]=_0x1f5db4;throw _0x1df6f9;}const _0x3ccfea=_0x100fe4[_0x37a0d5(0x239)]['get'](_0x2b264e(0x2a9)+_0x37a0d5(0x1e1))||'',_0x5e1c41=_0x100fe4['headers'][_0x37a0d5(0x1fb)]('x-servic'+'e-used')||(_0x5ba808[_0x37a0d5(0x18a)+_0x37a0d5(0x25c)]||_0x2b264e(0x268)+_0x37a0d5(0x25c)),_0x14c59c=_0x5e3225===_0x37a0d5(0x1cd)?_0x37a0d5(0x258):'🎬\x20Video';await safeEdit(_0x3edb1d,_0x4c936b,_0x2b264e(0x1cb)+global[_0x37a0d5(0x266)]+'*\x0a'+bar(0x6)+'\x0a'+tpl(_0x4e5c3b[_0x2b264e(0x18b)][_0x2b264e(0x170)+_0x37a0d5(0x177)+'cio'],{'servicio':_0x5e1c41}),_0x43d08d);if(_0x3ccfea[_0x37a0d5(0x296)]('audio/mp'+'eg')||_0x3ccfea['includes'](_0x2b264e(0x1e2)+'4')){let _0x1ac445=Buffer['from'](await _0x100fe4['arrayBuf'+'fer']());if(_0x1ac445[_0x2b264e(0x207)]<0x400)throw new Error('Archivo\x20'+_0x37a0d5(0x238)+_0x2b264e(0x1da)+_0x1ac445[_0x2b264e(0x207)]+_0x2b264e(0x1ca));const _0x162218=decodeURIComponent(_0x100fe4['headers'][_0x37a0d5(0x1fb)]('x-title')||'Media');await sendAndFree(_0x3edb1d,_0x34ec69[_0x37a0d5(0x1ba)],_0x34ec69,_0x5e3225,_0x1ac445,_0x162218,_0x5e1c41);const _0x47db77=lineaEstadoLimite(_0x100fe4[_0x2b264e(0x239)]['get'](_0x2b264e(0x262)+'-diario-'+'restante'+'s'),_0x100fe4['headers']['get'](_0x2b264e(0x262)+'-diario-'+'total')),_0x1831d5=((Date[_0x37a0d5(0x256)]()-_0x5de923)/0x3e8)[_0x2b264e(0x205)](0x2),_0x4304b0=tpl(_0x4e5c3b[_0x37a0d5(0x18b)][_0x2b264e(0x28f)+'do'],{'etiquetaTipo':_0x14c59c,'titulo':_0x162218,'segundos':_0x1831d5,'servicio':_0x5e1c41,'aviso':_0x47db77});await safeEdit(_0x3edb1d,_0x4c936b,_0x2b264e(0x1cb)+global[_0x2b264e(0x266)]+'*\x0a'+bar(0xa)+'\x0a'+_0x4304b0+'\x0a🌐\x20*'+global[_0x37a0d5(0x266)]+(_0x37a0d5(0x206)+_0x2b264e(0x1c0)),_0x43d08d),logDownloadEvent({'tipo':_0x5e3225,'titulo':_0x162218,'chat':_0x34ec69[_0x37a0d5(0x1ba)],'chatName':nombreChat(_0x3edb1d,_0x34ec69[_0x37a0d5(0x1ba)]),'servicio':_0x5e1c41,'estado':'completa'+'do','segundos':Number(_0x1831d5)});if(_0x34ec69[_0x2b264e(0x1ba)][_0x2b264e(0x21b)](_0x37a0d5(0x1d0)))registrarDescargaExitosa(_0x34ec69[_0x37a0d5(0x1ba)]);return!![];}if(_0x3ccfea[_0x2b264e(0x296)](_0x2b264e(0x27e)+'ion/json')){const _0x3c827f=await _0x100fe4[_0x2b264e(0x227)]();if(!_0x3c827f[_0x37a0d5(0x181)]||!_0x3c827f[_0x37a0d5(0x27d)+'o'])throw new Error(_0x37a0d5(0x172)+_0x2b264e(0x241)+_0x37a0d5(0x279)+'olicitud');const _0x4767c9=(_0x3c827f[_0x37a0d5(0x27d)+'o'][_0x37a0d5(0x1fd)]||'Media')[_0x37a0d5(0x1bd)](/[\\/:*?"<>|]/g,'')[_0x2b264e(0x1b0)](0x0,0x50),_0x5d0eed=_0x3c827f[_0x37a0d5(0x27d)+'o'][_0x2b264e(0x1c5)]||(_0x5ba808[_0x2b264e(0x18a)+_0x2b264e(0x25c)]||_0x2b264e(0x268)+_0x2b264e(0x25c)),_0xa40bb2=_0x3c827f[_0x37a0d5(0x27d)+'o'][_0x2b264e(0x243)+_0x37a0d5(0x25e)];if(!_0xa40bb2)throw new Error(_0x37a0d5(0x1b5)+_0x37a0d5(0x1c6)+_0x37a0d5(0x257)+_0x37a0d5(0x170));await safeEdit(_0x3edb1d,_0x4c936b,_0x2b264e(0x1cb)+global['BotName']+'*\x0a'+bar(0x7)+'\x0a'+tpl(_0x4e5c3b[_0x2b264e(0x18b)][_0x37a0d5(0x255)],{'servicio':_0x5d0eed}),_0x43d08d);let _0x1c117a=![];try{const _0x4a6e35=await fetchWithTimeout(_0xa40bb2,DOWNLOAD_TIMEOUT,'GET',{});if(_0x4a6e35?.['ok']){let _0x297b9a=Buffer[_0x2b264e(0x28e)](await _0x4a6e35[_0x37a0d5(0x211)+'fer']());_0x297b9a['length']>=0x400&&(await sendAndFree(_0x3edb1d,_0x34ec69['chat'],_0x34ec69,_0x5e3225,_0x297b9a,_0x4767c9,_0x5d0eed),_0x1c117a=!![]);}}catch{}!_0x1c117a&&await sendViaUrl(_0x3edb1d,_0x34ec69[_0x37a0d5(0x1ba)],_0x34ec69,_0x5e3225,_0xa40bb2,_0x4767c9,_0x5d0eed);const _0x35790d=_0x3c827f[_0x2b264e(0x1c9)+_0x37a0d5(0x20c)]&&!_0x3c827f[_0x37a0d5(0x1c9)+'ario'][_0x37a0d5(0x252)+'d']?lineaEstadoLimite(_0x3c827f[_0x2b264e(0x1c9)+_0x37a0d5(0x20c)][_0x37a0d5(0x26e)+'s'],_0x3c827f[_0x2b264e(0x1c9)+_0x2b264e(0x20c)][_0x37a0d5(0x1fc)]):lineaEstadoLimite(null,null),_0x39f4b3=((Date['now']()-_0x5de923)/0x3e8)[_0x2b264e(0x205)](0x2),_0x4861ed=tpl(_0x4e5c3b[_0x2b264e(0x18b)][_0x37a0d5(0x28f)+'do'],{'etiquetaTipo':_0x14c59c,'titulo':_0x4767c9,'segundos':_0x39f4b3,'servicio':_0x5d0eed,'aviso':_0x35790d});await safeEdit(_0x3edb1d,_0x4c936b,_0x37a0d5(0x1cb)+global[_0x37a0d5(0x266)]+'*\x0a'+bar(0xa)+'\x0a'+_0x4861ed+_0x2b264e(0x201)+global[_0x37a0d5(0x266)]+(_0x2b264e(0x206)+'PI*'),_0x43d08d),logDownloadEvent({'tipo':_0x5e3225,'titulo':_0x4767c9,'chat':_0x34ec69['chat'],'chatName':nombreChat(_0x3edb1d,_0x34ec69['chat']),'servicio':_0x5d0eed,'estado':'completa'+'do','segundos':Number(_0x39f4b3)});if(_0x34ec69[_0x2b264e(0x1ba)][_0x2b264e(0x21b)]('@g.us'))registrarDescargaExitosa(_0x34ec69['chat']);return!![];}throw new Error(_0x2b264e(0x196)+_0x2b264e(0x18d)+'onocida:'+'\x20'+_0x3ccfea);}catch(_0x1a61ec){if(_0x1a61ec&&_0x1a61ec['status']===0x1ad){try{await _0x3edb1d[_0x2b264e(0x248)+_0x37a0d5(0x1ee)](_0x34ec69['chat'],{'react':{'text':'⏳','key':_0x34ec69[_0x2b264e(0x224)]}});}catch{}if(_0x43d08d)try{await _0x3edb1d[_0x2b264e(0x248)+_0x2b264e(0x1ee)](_0x4c936b,{'delete':_0x43d08d});}catch{}return logDownloadEvent({'tipo':_0x5e3225,'titulo':null,'chat':_0x34ec69[_0x37a0d5(0x1ba)],'chatName':nombreChat(_0x3edb1d,_0x34ec69['chat']),'servicio':null,'estado':_0x2b264e(0x1fc),'mensaje':_0x2b264e(0x22c)+_0x37a0d5(0x1e9)}),![];}const _0x3e147e=_0x1a61ec&&typeof _0x1a61ec==='object'&&typeof _0x1a61ec[_0x2b264e(0x1ab)]===_0x37a0d5(0x23d)&&_0x1a61ec[_0x37a0d5(0x1ab)]||(typeof _0x1a61ec==='string'?_0x1a61ec:_0x2b264e(0x173)+_0x37a0d5(0x1ce)+'o');console['error'](_0x2b264e(0x278)+_0x37a0d5(0x25a)+_0x37a0d5(0x1a0)+_0x2b264e(0x242)+_0x2b264e(0x244),_0x3e147e);const _0x1950a3=_0x5e3225===_0x2b264e(0x1cd)?_0x2b264e(0x1cd):'ytmp4',_0x554c71=_0x1a61ec?.[_0x37a0d5(0x193)]===_0x2b264e(0x29e)+'or'||/abort/i[_0x2b264e(0x226)](_0x3e147e);let _0x42980c=_0x1a61ec?.['mensaje']||null,_0x59973d=!!_0x1a61ec?.[_0x2b264e(0x1a5)+'es'];if(_0x554c71)_0x42980c=_0x4e5c3b[_0x37a0d5(0x19e)],_0x59973d=!![];else!_0x42980c&&(_0x42980c=_0x4e5c3b['fallback'+_0x37a0d5(0x21e)]);const _0x240c88=_0x59973d?[]:[[_0x5ba808[_0x2b264e(0x1ae)+_0x37a0d5(0x1e4)]||'🔄\x20Reinte'+_0x2b264e(0x21a),_0x26f76b+_0x1950a3+'\x20'+_0x263747]];if(_0x43d08d)await safeEdit(_0x3edb1d,_0x4c936b,_0x42980c,_0x43d08d);logDownloadEvent({'tipo':_0x5e3225,'titulo':null,'chat':_0x34ec69[_0x2b264e(0x1ba)],'chatName':nombreChat(_0x3edb1d,_0x34ec69[_0x37a0d5(0x1ba)]),'servicio':null,'estado':'error','mensaje':_0x3e147e});if(!_0x59973d)try{await interactiveUtils[_0x2b264e(0x174)+_0x2b264e(0x23f)](_0x3edb1d,_0x34ec69[_0x37a0d5(0x1ba)],_0x42980c,global[_0x2b264e(0x266)],'https://'+_0x2b264e(0x23a)+_0x2b264e(0x290)+_0x37a0d5(0x190),_0x240c88,null,null,null,_0x34ec69,{});}catch{await safeReply(_0x3edb1d,_0x34ec69[_0x37a0d5(0x1ba)],_0x42980c,_0x34ec69);}return![];}}export async function playDirecto(_0x131f73,_0x4c79a2,_0x4e1019,_0x437afb,_0x57963f='.'){const _0x341a19=_0x5e1800,_0x343c76=_0x7e0199,_0x3c2644=await global['loadTran'+_0x341a19(0x1b4)](global['getIdiom'+'a']?.(_0x4c79a2)||'es'),_0x2257f0=_0x3c2644?.[_0x341a19(0x26a)]?.['download'+_0x341a19(0x221)]||{};if(_0x4c79a2['chat'][_0x343c76(0x21b)](_0x343c76(0x1d0))&&!isGroupDownloadEnabled(_0x4c79a2[_0x343c76(0x1ba)]))return await safeReply(_0x131f73,_0x4c79a2[_0x343c76(0x1ba)],_0x2257f0[_0x343c76(0x230)+'sactivad'+'o']||_0x343c76(0x18e)+'scargas\x20'+_0x343c76(0x27b)+'sactivad'+_0x343c76(0x2ab)+_0x343c76(0x1aa)+_0x343c76(0x293),_0x4c79a2),![];const _0x12890e=localizarTextosCliente(await obtenerTextosCliente(),_0x2257f0,global['getIdiom'+'a']?.(_0x4c79a2)||'es');if(!_0x4e1019)return await safeReply(_0x131f73,_0x4c79a2[_0x341a19(0x1ba)],_0x12890e[_0x343c76(0x1c2)+'ones'][_0x341a19(0x215)+'sulta'],_0x4c79a2),![];try{let _0x1717e0=_0x4e1019;if(!YT_RE['test'](_0x4e1019)){const _0x28318f=await searchYT(_0x4e1019),_0x240b57=_0x28318f[0x0];if(!_0x240b57?.[_0x341a19(0x2a7)])return await safeReply(_0x131f73,_0x4c79a2['chat'],_0x12890e[_0x341a19(0x1c2)+_0x343c76(0x23b)]['sinResul'+_0x343c76(0x2a2)],_0x4c79a2),![];_0x1717e0=_0x240b57['url'];}if(_0x4c79a2[_0x341a19(0x1ba)][_0x343c76(0x21b)](_0x341a19(0x1d0))){const _0x294002=puedeDescargar(_0x4c79a2[_0x341a19(0x1ba)]);if(!_0x294002['ok'])return await safeReply(_0x131f73,_0x4c79a2[_0x343c76(0x1ba)],(_0x2257f0[_0x343c76(0x28a)+_0x343c76(0x1ad)]||'🚫\x20Este\x20g'+_0x341a19(0x26d)+_0x341a19(0x298)+_0x343c76(0x1b3)+'e\x20*{limi'+_0x341a19(0x1af)+_0x343c76(0x25b)+'or\x20día.\x20'+_0x341a19(0x1dd)+_0x343c76(0x295)+_0x343c76(0x1a2))['replace'](_0x343c76(0x20b),_0x294002[_0x341a19(0x1fc)]),_0x4c79a2),![];}return await downloadMedia(_0x131f73,_0x4c79a2,_0x437afb,_0x1717e0,_0x57963f,_0x2257f0);}catch(_0x30c6d2){const _0x1cc926=_0x30c6d2?.['mensaje']||(_0x30c6d2?.[_0x343c76(0x1ab)]===_0x341a19(0x251)+_0x341a19(0x19a)?_0x12890e['validaci'+'ones'][_0x341a19(0x1b7)+_0x341a19(0x2a2)]:_0x12890e[_0x341a19(0x272)+_0x341a19(0x21e)]);return await safeReply(_0x131f73,_0x4c79a2['chat'],_0x1cc926,_0x4c79a2),![];}}const handler=async(_0x4f0386,{conn:_0xd764eb,text:_0x5c095a,command:_0x50eaa0,usedPrefix:_0x4b8570})=>{const _0x101ac2=_0x5e1800,_0x59f9d8=_0x7e0199,_0x3f0d9c=await global['loadTran'+_0x101ac2(0x1b4)](global['getIdiom'+'a']?.(_0x4f0386)||'es'),_0x1343fe=_0x3f0d9c?.[_0x101ac2(0x26a)]?.[_0x59f9d8(0x1c7)+'er_play']||{};if(_0x4f0386[_0x59f9d8(0x1ba)][_0x101ac2(0x21b)]('@g.us')&&!isGroupDownloadEnabled(_0x4f0386['chat'])){await safeReply(_0xd764eb,_0x4f0386[_0x59f9d8(0x1ba)],_0x1343fe[_0x101ac2(0x230)+_0x101ac2(0x240)+'o']||'🚫\x20Las\x20de'+_0x101ac2(0x20d)+_0x59f9d8(0x27b)+_0x101ac2(0x240)+'as\x20para\x20'+'este\x20gru'+_0x59f9d8(0x293),_0x4f0386);return;}const _0x10745f=localizarTextosCliente(await obtenerTextosCliente(),_0x1343fe,global['getIdiom'+'a']?.(_0x4f0386)||'es');if(_0x50eaa0===_0x59f9d8(0x1b6)){if(!_0x5c095a){await safeReply(_0xd764eb,_0x4f0386['chat'],_0x10745f[_0x101ac2(0x1c2)+'ones']['faltaCon'+'sulta'],_0x4f0386);return;}try{const _0x66eb58=YT_RE[_0x101ac2(0x226)](_0x5c095a),_0x44bc27=[[_0x1343fe[_0x59f9d8(0x25f)+_0x59f9d8(0x1dc)]||'🎵\x20Audio',_0x4b8570+_0x101ac2(0x245)+(_0x66eb58?_0x5c095a:'')],[_0x1343fe[_0x101ac2(0x19f)+_0x59f9d8(0x1f9)]||_0x59f9d8(0x269),_0x4b8570+_0x101ac2(0x282)+(_0x66eb58?_0x5c095a:'')]];if(_0x66eb58){const _0x5be991=decorarMensaje(_0x59f9d8(0x1bb)+_0x101ac2(0x22b)+_0x101ac2(0x26b)+'\x0a📺\x20'+_0x5c095a+(_0x59f9d8(0x200)+_0x59f9d8(0x19c)+_0x101ac2(0x285))),_0x2c66e3=_0x101ac2(0x16f)+_0x101ac2(0x23a)+_0x59f9d8(0x290)+_0x59f9d8(0x190),_0x4b797c=await interactiveUtils[_0x101ac2(0x174)+_0x101ac2(0x23f)](_0xd764eb,_0x4f0386[_0x101ac2(0x1ba)],_0x5be991,global[_0x59f9d8(0x266)],_0x2c66e3,_0x44bc27,null,null,null,_0x4f0386,{});guardarCarousel(_0x4f0386['chat'],_0x5c095a,_0x4b797c,_0x2c66e3,_0x5be991);return;}const _0x4ba0ad=await searchYT(_0x5c095a),_0x56b3e4=_0x4ba0ad[0x0];if(!_0x56b3e4?.[_0x101ac2(0x2a7)]){await safeReply(_0xd764eb,_0x4f0386[_0x101ac2(0x1ba)],_0x10745f[_0x101ac2(0x1c2)+_0x101ac2(0x23b)][_0x101ac2(0x1b7)+_0x101ac2(0x2a2)],_0x4f0386);return;}_0x44bc27[0x0][0x1]=_0x4b8570+'ytmp3\x20'+_0x56b3e4['url'],_0x44bc27[0x1][0x1]=_0x4b8570+_0x59f9d8(0x282)+_0x56b3e4[_0x59f9d8(0x233)];const _0x47d183=_0x59f9d8(0x16f)+_0x101ac2(0x1d4)+_0x101ac2(0x228)+_0x56b3e4[_0x59f9d8(0x2a7)]+(_0x101ac2(0x187)+'lt.jpg'),_0x4d9cfc=decorarMensaje(_0x101ac2(0x1d6)+_0x56b3e4[_0x101ac2(0x24a)]+_0x59f9d8(0x1a7)+(_0x56b3e4['author']||(_0x1343fe[_0x101ac2(0x18a)+_0x59f9d8(0x25c)]||_0x59f9d8(0x268)+_0x59f9d8(0x25c)))+_0x59f9d8(0x24f)+(_0x56b3e4[_0x101ac2(0x220)]||_0x101ac2(0x188))+(_0x59f9d8(0x200)+_0x59f9d8(0x19c)+_0x101ac2(0x285))),_0x460026=await interactiveUtils[_0x101ac2(0x174)+_0x101ac2(0x23f)](_0xd764eb,_0x4f0386['chat'],_0x4d9cfc,global['BotName'],_0x47d183,_0x44bc27,null,null,null,_0x4f0386,{});guardarCarousel(_0x4f0386['chat'],_0x56b3e4[_0x101ac2(0x233)],_0x460026,_0x47d183,_0x4d9cfc);}catch(_0x54911e){const _0x2a7f59=_0x54911e?.['mensaje']||(_0x54911e?.[_0x101ac2(0x1ab)]===_0x59f9d8(0x251)+_0x59f9d8(0x19a)?_0x10745f['validaci'+_0x59f9d8(0x23b)][_0x101ac2(0x1b7)+_0x101ac2(0x2a2)]:_0x10745f[_0x59f9d8(0x272)+_0x59f9d8(0x21e)]);await safeReply(_0xd764eb,_0x4f0386[_0x59f9d8(0x1ba)],_0x2a7f59,_0x4f0386);}return;}if(_0x50eaa0==='ytmp3'||_0x50eaa0===_0x101ac2(0x259)){if(!_0x5c095a){await safeReply(_0xd764eb,_0x4f0386['chat'],_0x10745f[_0x101ac2(0x1c2)+'ones'][_0x101ac2(0x28b)+_0x101ac2(0x1e0)],_0x4f0386);return;}if(!YT_RE[_0x101ac2(0x226)](_0x5c095a)){await safeReply(_0xd764eb,_0x4f0386[_0x101ac2(0x1ba)],_0x10745f['validaci'+_0x59f9d8(0x23b)][_0x59f9d8(0x194)+_0x101ac2(0x222)],_0x4f0386);return;}if(_0x4f0386[_0x59f9d8(0x1ba)][_0x101ac2(0x21b)](_0x101ac2(0x1d0))){const _0x106932=puedeDescargar(_0x4f0386[_0x101ac2(0x1ba)]);if(!_0x106932['ok']){await safeReply(_0xd764eb,_0x4f0386[_0x101ac2(0x1ba)],(_0x1343fe['limite_g'+_0x101ac2(0x1ad)]||_0x59f9d8(0x1b8)+_0x101ac2(0x26d)+_0x101ac2(0x298)+_0x101ac2(0x1b3)+_0x101ac2(0x17b)+'te}*\x20des'+_0x101ac2(0x25b)+'or\x20día.\x20'+_0x101ac2(0x1dd)+_0x59f9d8(0x295)+'añana.')[_0x101ac2(0x1bd)](_0x59f9d8(0x20b),_0x106932[_0x59f9d8(0x1fc)]),_0x4f0386);return;}}downloadMedia(_0xd764eb,_0x4f0386,_0x50eaa0,_0x5c095a,_0x4b8570,_0x1343fe)[_0x59f9d8(0x29b)](_0x400c8c=>safeReply(_0xd764eb,_0x4f0386[_0x59f9d8(0x1ba)],(_0x1343fe[_0x59f9d8(0x2ad)+_0x101ac2(0x232)]||_0x59f9d8(0x263)+_0x101ac2(0x271)+_0x101ac2(0x1d3)+'e}')[_0x59f9d8(0x1bd)](_0x101ac2(0x209)+'}',_0x400c8c?.['message']||(_0x1343fe['error_de'+_0x101ac2(0x1ce)+'o']||'Error\x20de'+_0x101ac2(0x1ce)+'o')),_0x4f0386));}};handler[_0x5e1800(0x1fe)]=[_0x5e1800(0x1b6),'ytmp3',_0x7e0199(0x259)],handler[_0x5e1800(0x1ec)]=[_0x7e0199(0x1c7)+'er'],handler[_0x5e1800(0x180)]=[_0x5e1800(0x1a6)+'bre/url',_0x5e1800(0x231)+'l',_0x7e0199(0x270)+'l'];export default handler;
+import fs from 'fs'
+import fetch from 'node-fetch'
+import { interactiveUtils } from '../src/libraries/base/interactive.js'
+import { obtenerMenuIuman, verificarMenuIuman } from '../src/assets/images/menu/languages/es/menu-img.js'
+import { cargarOGenerarAPIKey } from '../src/libraries/api/apiKeyManager.js'
+import { cabecerasDescarga, cabecerasUsuario } from '../src/libraries/api/clientIdentity.js'
+import { gcForce } from '../lib/gcHelper.js'
+import { isGroupDownloadEnabled, puedeDescargar, registrarDescargaExitosa } from '../lib/funcion/group-permissions.js'
+import { logDownloadEvent } from '../lib/funcion/download-log.js'
+import { decorarMensaje } from '../lib/funcion/navidad.js'
+
+const configContent = fs.readFileSync('./config.js', 'utf-8')
+if (!configContent.includes('Luna-Botv6')) throw new Error('Handler bloqueado')
+
+try {
+  verificarMenuIuman()
+} catch {
+  throw new Error('Archivo de configuración faltante o inválido')
+}
+
+const SERVER_URL = obtenerMenuIuman()
+const API_KEY = cargarOGenerarAPIKey()
+const FETCH_TIMEOUT = 90000
+const DOWNLOAD_TIMEOUT = 900000
+const POLL_INTERVAL = 3000
+const YT_RE = /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i
+const CAROUSEL_TTL = 600000
+const DOCUMENTO_UMBRAL_BYTES = 30 * 1024 * 1024
+
+const carouselsActivos = new Map()
+
+const bar = (n) => '🟩'.repeat(n) + '⬜'.repeat(10 - n)
+
+function lineaEstadoLimite(restantes, total) {
+  const restantesNum = Number(restantes)
+  const totalNum = Number(total)
+
+  if (restantes == null || total == null || !Number.isFinite(restantesNum) || !Number.isFinite(totalNum) || totalNum <= 0) {
+    return '\n\n📊 Descargas hoy: sin límite'
+  }
+
+  const usadas = totalNum - restantesNum
+  const bajo = restantesNum <= Math.ceil(totalNum * 0.15)
+  const icono = bajo ? '⚠️' : '📊'
+  return '\n\n' + icono + ' Descargas hoy: ' + usadas + '/' + totalNum + ' usadas (quedan ' + restantesNum + ')'
+}
+
+const DL_HEADERS = cabecerasDescarga(API_KEY)
+
+function nombreChat(conn, chat) {
+  if (!chat.endsWith('@g.us')) return 'Privado'
+  return conn.chats?.[chat]?.subject || chat
+}
+
+function headersDescarga(groupId, m, conn) {
+  return {
+    ...DL_HEADERS,
+    ...cabecerasUsuario(m, conn),
+    'X-Group-Id': groupId || ''
+  }
+}
+
+async function fetchWithTimeout(url, timeout = FETCH_TIMEOUT, method = 'GET', headers = {}) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeout)
+  try {
+    const response = await fetch(url, { signal: controller.signal, method, headers })
+    clearTimeout(timer)
+    return response
+  } catch (e) {
+    clearTimeout(timer)
+    throw e
+  }
+}
+
+function tpl(str, datos = {}) {
+  return String(str || '').replace(/\{\{(\w+)\}\}/g, (_, k) => (datos[k] ?? ''))
+}
+
+const TEXTOS_FALLBACK = {
+  progreso: {
+    conectando: '📌 Conectando con servidor...',
+    descargando: '⬇️ Descargando...',
+    descargandoServicio: '⬇️ Descargando...\n📧 Servicio: {{servicio}}',
+    enviando: '⬇️ Enviando a WhatsApp...\n📧 Servicio: {{servicio}}',
+    completado: '✅ {{etiquetaTipo}} descargada "{{titulo}}" en {{segundos}}s\n📧 Servicio: {{servicio}}{{aviso}}'
+  },
+  validaciones: {
+    faltaConsulta: '🎵 Escribe el nombre de la canción o pega el enlace de YouTube',
+    faltaEnlace: '❌ Falta el enlace de YouTube',
+    enlaceInvalido: '❌ Enlace de YouTube inválido',
+    sinResultados: '❌ No se encontró ningún resultado'
+  },
+  fallbackGenerico: '❌ *No se pudo procesar*\n\n📛 Intenta con otro enlace\n\n_💡 Si no funciona, prueba con otro nombre o verifica los permisos del bot_',
+  timeout: '⏳ *Tardó demasiado en responder*\n\n⚠️ El servidor sigue intentando con otro servicio, todavía puede terminar la descarga solo\n\n_Esperá un momento antes de volver a pedirlo — si lo pedís de nuevo ahora, puede descontarte dos descargas por el mismo audio/video_'
+}
+
+let textosClienteCache = null
+let textosClientePromise = null
+
+async function obtenerTextosCliente() {
+  if (textosClienteCache) return textosClienteCache
+  if (!textosClientePromise) {
+    textosClientePromise = (async () => {
+      try {
+        const res = await fetchWithTimeout(SERVER_URL + '/api/yt/textos-cliente', 10000, 'GET', {})
+        if (!res.ok) throw new Error('status ' + res.status)
+        const data = await res.json()
+        if (!data?.status) throw new Error('respuesta inválida')
+        textosClienteCache = data
+        return data
+      } catch {
+        textosClientePromise = null
+        return TEXTOS_FALLBACK
+      }
+    })()
+  }
+  return textosClientePromise
+}
+
+const searchYT = async (query) => {
+  const url = SERVER_URL + '/api/yt/search?q=' + encodeURIComponent(query)
+  const response = await fetchWithTimeout(url, 15000, 'GET', DL_HEADERS)
+
+  if (!response.ok) {
+    let cuerpo = null
+    try { cuerpo = await response.json() } catch {}
+
+    const err = new Error(cuerpo?.codigo || 'ERROR_SERVIDOR')
+    err.mensaje = cuerpo?.mensaje || null
+    err.sinBotones = !!cuerpo?.sinBotones
+    throw err
+  }
+
+  const data = await response.json()
+  if (!data.status || !data.videos?.length) throw new Error('SIN_RESULTADOS')
+  return data.videos
+}
+
+const safeReply = async (conn, chat, text, quoted) => {
+  try {
+    return await conn.reply(chat, text, quoted)
+  } catch {
+    return null
+  }
+}
+
+function localizarTextosCliente(textos, t, idioma) {
+  if (idioma === 'es' || !textos) return textos
+  return {
+    ...textos,
+    progreso: {
+      conectando: t.conectando || textos.progreso?.conectando,
+      descargando: t.descargando || textos.progreso?.descargando,
+      descargandoServicio: t.descargando_servicio || textos.progreso?.descargandoServicio,
+      enviando: t.enviando || textos.progreso?.enviando,
+      completado: t.completado || textos.progreso?.completado
+    },
+    validaciones: {
+      faltaConsulta: t.falta_consulta || textos.validaciones?.faltaConsulta,
+      faltaEnlace: t.falta_enlace || textos.validaciones?.faltaEnlace,
+      enlaceInvalido: t.enlace_invalido || textos.validaciones?.enlaceInvalido,
+      sinResultados: t.sin_resultados || textos.validaciones?.sinResultados
+    },
+    fallbackGenerico: t.fallback_generico || textos.fallbackGenerico,
+    timeout: t.timeout || textos.timeout
+  }
+}
+
+const safeSend = async (conn, chat, content, options) => {
+  try {
+    return await conn.sendMessage(chat, content, options)
+  } catch {
+    return null
+  }
+}
+
+const safeEdit = async (conn, remoteJid, text, keyMensaje) => {
+  try {
+    if (!keyMensaje || !remoteJid) return null
+    return await conn.sendMessage(remoteJid, { text, edit: keyMensaje })
+  } catch {
+    return null
+  }
+}
+
+const safeDelete = async (conn, chat, key) => {
+  try {
+    if (!key) return null
+    return await conn.sendMessage(chat, { delete: key })
+  } catch {
+    return null
+  }
+}
+
+function guardarCarousel(chat, url, msgCarousel, imagen, caption) {
+  if (!msgCarousel?.key) return
+  const clave = chat + '|' + url
+  carouselsActivos.set(clave, { key: msgCarousel.key, imagen, caption })
+  setTimeout(() => carouselsActivos.delete(clave), CAROUSEL_TTL)
+}
+
+async function limpiarCarouselOrigen(conn, chat, url) {
+  const clave = chat + '|' + url
+  const info = carouselsActivos.get(clave)
+  if (!info) return
+  carouselsActivos.delete(clave)
+  await safeDelete(conn, chat, info.key)
+  await safeSend(conn, chat, { image: { url: info.imagen }, caption: info.caption }, {})
+}
+
+const sendAndFree = async (conn, chat, quoted, tipo, buffer, titulo, servicio) => {
+  const esDocumento = buffer.length > DOCUMENTO_UMBRAL_BYTES
+
+  if (tipo === 'ytmp3') {
+    if (esDocumento) {
+      await safeSend(conn, chat, { document: buffer, mimetype: 'audio/mpeg', fileName: titulo + '.mp3' }, { quoted })
+    } else {
+      await safeSend(conn, chat, { audio: buffer, mimetype: 'audio/mpeg', fileName: titulo + '.mp3', ptt: false }, { quoted })
+    }
+  } else {
+    if (esDocumento) {
+      await safeSend(conn, chat, { document: buffer, mimetype: 'video/mp4', fileName: titulo + '.mp4' }, { quoted })
+    } else {
+      await safeSend(conn, chat, { video: buffer, mimetype: 'video/mp4', caption: decorarMensaje('🎬 ' + titulo + '\n📧 Servicio: ' + servicio), gifPlayback: false }, { quoted })
+    }
+  }
+
+  buffer = null
+  gcForce('sendAndFree')
+}
+
+const sendViaUrl = async (conn, chat, quoted, tipo, urlDescarga, titulo, servicio) => {
+  let esDocumento = false
+  try {
+    const head = await fetchWithTimeout(urlDescarga, 15000, 'HEAD', {})
+    const longitud = Number(head?.headers?.get('content-length') || 0)
+    esDocumento = longitud > DOCUMENTO_UMBRAL_BYTES
+  } catch {}
+
+  if (tipo === 'ytmp3') {
+    if (esDocumento) {
+      await safeSend(conn, chat, { document: { url: urlDescarga }, mimetype: 'audio/mpeg', fileName: titulo + '.mp3' }, { quoted })
+    } else {
+      await safeSend(conn, chat, { audio: { url: urlDescarga }, mimetype: 'audio/mpeg', fileName: titulo + '.mp3', ptt: false }, { quoted })
+    }
+  } else {
+    if (esDocumento) {
+      await safeSend(conn, chat, { document: { url: urlDescarga }, mimetype: 'video/mp4', fileName: titulo + '.mp4' }, { quoted })
+    } else {
+      await safeSend(conn, chat, { video: { url: urlDescarga }, mimetype: 'video/mp4', caption: decorarMensaje('🎬 ' + titulo + '\n📧 Servicio: ' + servicio), gifPlayback: false }, { quoted })
+    }
+  }
+}
+
+async function crearJob(conn, m, tipo, url, keyMensaje, remoteJid, textos) {
+  const formato = tipo === 'ytmp3' ? 'mp3' : 'mp4'
+  const urlJob = SERVER_URL + '/api/yt/job?formato=' + formato + '&url=' + encodeURIComponent(url)
+  const response = await fetchWithTimeout(urlJob, FETCH_TIMEOUT, 'POST', headersDescarga(m.chat, m, conn))
+
+  if (!response?.ok) {
+    const status = response?.status
+    let cuerpo = null
+    try { cuerpo = await response.json() } catch {}
+
+    const err = new Error(cuerpo?.codigo || cuerpo?.error || 'ERROR_SERVIDOR')
+    err.mensaje = cuerpo?.mensaje || null
+    err.sinBotones = !!cuerpo?.sinBotones
+    err.status = status
+    throw err
+  }
+
+  const data = await response.json()
+  if (!data.status || !data.jobId) throw new Error('No se pudo crear el job de descarga')
+  return data.jobId
+}
+
+async function esperarJob(conn, remoteJid, jobId, keyMensaje, textos) {
+  const inicio = Date.now()
+  let ultimoMensaje = ''
+
+  while (Date.now() - inicio < DOWNLOAD_TIMEOUT) {
+    const urlStatus = SERVER_URL + '/api/yt/job/' + encodeURIComponent(jobId) + '/status'
+    const response = await fetchWithTimeout(urlStatus, FETCH_TIMEOUT, 'GET', DL_HEADERS)
+
+    if (!response?.ok) {
+      let cuerpo = null
+      try { cuerpo = await response.json() } catch {}
+      const err = new Error(cuerpo?.error || cuerpo?.codigo || 'ERROR_SERVIDOR')
+      err.mensaje = cuerpo?.mensaje || null
+      err.sinBotones = !!cuerpo?.sinBotones
+      throw err
+    }
+
+    const estado = await response.json()
+    if (!estado.status) throw new Error(estado.error || 'ERROR_SERVIDOR')
+
+    if (estado.estado === 'listo') return 'listo'
+    if (estado.estado === 'error') {
+      const err = new Error(estado.mensaje || 'ERROR_DESCARGA')
+      throw err
+    }
+
+    const intento = estado.intento || 0
+    const total = estado.total || 0
+    const servicio = estado.servicio || '...'
+    const textoProgreso = total > 0
+      ? '⬇️ Revisando servicio ' + intento + ' de ' + total + '...\n📧 Servicio: ' + servicio
+      : '⬇️ Descargando...\n📧 Servicio: ' + servicio
+
+    if (textoProgreso !== ultimoMensaje) {
+      ultimoMensaje = textoProgreso
+      const barra = bar(Math.min(4 + intento, 9))
+      await safeEdit(conn, remoteJid, '🌙🤖 *' + global.BotName + '*\n' + barra + '\n' + textoProgreso, keyMensaje)
+    }
+
+    await new Promise(r => setTimeout(r, POLL_INTERVAL))
+  }
+
+  const err = new Error('timeout-espera-job')
+  err.name = 'AbortError'
+  throw err
+}
+
+async function downloadMedia(conn, m, tipo, url, usedPrefix = '', t = {}) {
+  let keyMensaje = null
+  let remoteJid = null
+  const textos = await obtenerTextosCliente()
+  await limpiarCarouselOrigen(conn, m.chat, url)
+
+  try {
+    const inicio = Date.now()
+    const mensajeEstado = await safeSend(conn, m.chat, { text: '🌙🤖 *' + global.BotName + '*\n' + bar(2) + '\n' + textos.progreso.conectando }, { quoted: m })
+
+    if (mensajeEstado?.key) {
+      keyMensaje = mensajeEstado.key
+      remoteJid = mensajeEstado.key.remoteJid
+    }
+
+    await safeEdit(conn, remoteJid, '🌙🤖 *' + global.BotName + '*\n' + bar(4) + '\n' + textos.progreso.descargando, keyMensaje)
+
+    const jobId = await crearJob(conn, m, tipo, url, keyMensaje, remoteJid, textos)
+    await esperarJob(conn, remoteJid, jobId, keyMensaje, textos)
+
+    const urlDescarga = SERVER_URL + '/api/yt/job/' + encodeURIComponent(jobId) + '/download'
+    const response = await fetchWithTimeout(urlDescarga, DOWNLOAD_TIMEOUT, 'GET', headersDescarga(m.chat, m, conn))
+
+    if (!response?.ok) {
+      const status = response?.status
+      let cuerpo = null
+      try { cuerpo = await response.json() } catch {}
+
+      const err = new Error(cuerpo?.codigo || 'ERROR_SERVIDOR')
+      err.mensaje = cuerpo?.mensaje || null
+      err.sinBotones = !!cuerpo?.sinBotones
+      err.status = status
+      throw err
+    }
+
+    const contentType = response.headers.get('content-type') || ''
+    const servicio = response.headers.get('x-service-used') || (t.desconocido || 'Desconocido')
+    const etiquetaTipo = tipo === 'ytmp3' ? '🎵 Audio' : '🎬 Video'
+
+    await safeEdit(conn, remoteJid, '🌙🤖 *' + global.BotName + '*\n' + bar(6) + '\n' + tpl(textos.progreso.descargandoServicio, { servicio }), keyMensaje)
+
+    if (contentType.includes('audio/mpeg') || contentType.includes('video/mp4')) {
+      let buffer = Buffer.from(await response.arrayBuffer())
+      if (buffer.length < 1024) throw new Error('Archivo muy pequeño (' + buffer.length + ' bytes)')
+
+      const titulo = decodeURIComponent(response.headers.get('x-title') || 'Media')
+      await sendAndFree(conn, m.chat, m, tipo, buffer, titulo, servicio)
+
+      const aviso = lineaEstadoLimite(response.headers.get('x-limite-diario-restantes'), response.headers.get('x-limite-diario-total'))
+      const segundos = ((Date.now() - inicio) / 1000).toFixed(2)
+      const cuerpoCompletado = tpl(textos.progreso.completado, { etiquetaTipo, titulo, segundos, servicio, aviso })
+      await safeEdit(conn, remoteJid, '🌙🤖 *' + global.BotName + '*\n' + bar(10) + '\n' + cuerpoCompletado + '\n🌐 *' + global.BotName + ' music API*', keyMensaje)
+      logDownloadEvent({ tipo, titulo, chat: m.chat, chatName: nombreChat(conn, m.chat), servicio, estado: 'completado', segundos: Number(segundos) })
+      if (m.chat.endsWith('@g.us')) registrarDescargaExitosa(m.chat)
+      return true
+    }
+
+    if (contentType.includes('application/json')) {
+      const data = await response.json()
+      if (!data.status || !data.resultado) throw new Error('No se pudo procesar la solicitud')
+
+      const titulo = (data.resultado.titulo || 'Media').replace(/[\\/:*?"<>|]/g, '').slice(0, 80)
+      const servicioJson = data.resultado.servicio || (t.desconocido || 'Desconocido')
+      const enlaceDescarga = data.resultado.enlaceDescarga
+      if (!enlaceDescarga) throw new Error('No se recibió enlace de descarga')
+
+      await safeEdit(conn, remoteJid, '🌙🤖 *' + global.BotName + '*\n' + bar(7) + '\n' + tpl(textos.progreso.enviando, { servicio: servicioJson }), keyMensaje)
+
+      let enviadoDirecto = false
+      try {
+        const directo = await fetchWithTimeout(enlaceDescarga, DOWNLOAD_TIMEOUT, 'GET', {})
+        if (directo?.ok) {
+          let buffer = Buffer.from(await directo.arrayBuffer())
+          if (buffer.length >= 1024) {
+            await sendAndFree(conn, m.chat, m, tipo, buffer, titulo, servicioJson)
+            enviadoDirecto = true
+          }
+        }
+      } catch {}
+
+      if (!enviadoDirecto) {
+        await sendViaUrl(conn, m.chat, m, tipo, enlaceDescarga, titulo, servicioJson)
+      }
+
+      const aviso = data.limiteDiario && !data.limiteDiario.unlimited
+        ? lineaEstadoLimite(data.limiteDiario.restantes, data.limiteDiario.limite)
+        : lineaEstadoLimite(null, null)
+      const segundos = ((Date.now() - inicio) / 1000).toFixed(2)
+      const cuerpoCompletado = tpl(textos.progreso.completado, { etiquetaTipo, titulo, segundos, servicio: servicioJson, aviso })
+      await safeEdit(conn, remoteJid, '🌙🤖 *' + global.BotName + '*\n' + bar(10) + '\n' + cuerpoCompletado + '\n🌐 *' + global.BotName + ' music API*', keyMensaje)
+      logDownloadEvent({ tipo, titulo, chat: m.chat, chatName: nombreChat(conn, m.chat), servicio: servicioJson, estado: 'completado', segundos: Number(segundos) })
+      if (m.chat.endsWith('@g.us')) registrarDescargaExitosa(m.chat)
+      return true
+    }
+
+    throw new Error('Respuesta no reconocida: ' + contentType)
+
+  } catch (e) {
+    if (e && e.status === 429) {
+      try { await conn.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }) } catch {}
+      if (keyMensaje) { try { await conn.sendMessage(remoteJid, { delete: keyMensaje }) } catch {} }
+      logDownloadEvent({ tipo, titulo: null, chat: m.chat, chatName: nombreChat(conn, m.chat), servicio: null, estado: 'limite', mensaje: 'limite alcanzado' })
+      return false
+    }
+    const mensaje = (e && typeof e === 'object' && typeof e.message === 'string' && e.message) || (typeof e === 'string' ? e : 'Error desconocido')
+    console.error('[Sistema] Procesamiento interrumpido:', mensaje)
+
+    const comando = tipo === 'ytmp3' ? 'ytmp3' : 'ytmp4'
+    const esTimeout = e?.name === 'AbortError' || /abort/i.test(mensaje)
+
+    let textoError = e?.mensaje || null
+    let sinBotones = !!e?.sinBotones
+
+    if (esTimeout) {
+      textoError = textos.timeout
+      sinBotones = true
+    } else if (!textoError) {
+      textoError = textos.fallbackGenerico
+    }
+
+    const botones = sinBotones ? [] : [[t.boton_reintentar || '🔄 Reintentar', usedPrefix + comando + ' ' + url]]
+
+    if (keyMensaje) await safeEdit(conn, remoteJid, textoError, keyMensaje)
+
+    logDownloadEvent({ tipo, titulo: null, chat: m.chat, chatName: nombreChat(conn, m.chat), servicio: null, estado: 'error', mensaje })
+
+    if (!sinBotones) {
+      try {
+        await interactiveUtils.sendNCarousel(conn, m.chat, textoError, global.BotName, 'https://i.imgur.com/5TWWBHJ.jpeg', botones, null, null, null, m, {})
+      } catch {
+        await safeReply(conn, m.chat, textoError, m)
+      }
+    }
+
+    return false
+  }
+}
+
+export async function playDirecto(conn, m, consulta, tipo, usedPrefix = '.') {
+  const _tr = await global.loadTranslation(global.getIdioma?.(m) || 'es')
+  const t = _tr?.plugins?.downloader_play || {}
+
+  if (m.chat.endsWith('@g.us') && !isGroupDownloadEnabled(m.chat)) {
+    await safeReply(conn, m.chat, t.grupo_desactivado || '🚫 Las descargas están desactivadas para este grupo.', m)
+    return false
+  }
+
+  const textos = localizarTextosCliente(await obtenerTextosCliente(), t, global.getIdioma?.(m) || 'es')
+
+  if (!consulta) {
+    await safeReply(conn, m.chat, textos.validaciones.faltaConsulta, m)
+    return false
+  }
+
+  try {
+    let url = consulta
+    if (!YT_RE.test(consulta)) {
+      const resultados = await searchYT(consulta)
+      const video = resultados[0]
+      if (!video?.videoId) {
+        await safeReply(conn, m.chat, textos.validaciones.sinResultados, m)
+        return false
+      }
+      url = video.url
+    }
+
+    if (m.chat.endsWith('@g.us')) {
+      const estadoLimite = puedeDescargar(m.chat)
+      if (!estadoLimite.ok) {
+        await safeReply(conn, m.chat, (t.limite_grupo || '🚫 Este grupo alcanzó el límite de *{limite}* descargas por día. Probá de nuevo mañana.').replace('{limite}', estadoLimite.limite), m)
+        return false
+      }
+    }
+
+    return await downloadMedia(conn, m, tipo, url, usedPrefix, t)
+  } catch (e) {
+    const mensaje = e?.mensaje || (e?.message === 'SIN_RESULTADOS' ? textos.validaciones.sinResultados : textos.fallbackGenerico)
+    await safeReply(conn, m.chat, mensaje, m)
+    return false
+  }
+}
+
+const handler = async (m, { conn, text, command, usedPrefix }) => {
+  const _tr = await global.loadTranslation(global.getIdioma?.(m) || 'es')
+  const t = _tr?.plugins?.downloader_play || {}
+
+  if (m.chat.endsWith('@g.us') && !isGroupDownloadEnabled(m.chat)) {
+    await safeReply(conn, m.chat, t.grupo_desactivado || '🚫 Las descargas están desactivadas para este grupo.', m)
+    return
+  }
+
+  const textos = localizarTextosCliente(await obtenerTextosCliente(), t, global.getIdioma?.(m) || 'es')
+
+  if (command === 'play') {
+    if (!text) {
+      await safeReply(conn, m.chat, textos.validaciones.faltaConsulta, m)
+      return
+    }
+
+    try {
+      const esLink = YT_RE.test(text)
+      const botones = [
+        [t.boton_audio || '🎵 Audio', usedPrefix + 'ytmp3 ' + (esLink ? text : '')],
+        [t.boton_video || '🎬 Video', usedPrefix + 'ytmp4 ' + (esLink ? text : '')]
+      ]
+
+      if (esLink) {
+        const captionLink = decorarMensaje('🎶 *Descarga de YouTube*\n\n📺 ' + text + '\n\n_Usando API propia_')
+        const imagenLink = 'https://i.imgur.com/5TWWBHJ.jpeg'
+        const opcionesBoton = m.isGroup ? { specificRecipient: [m.sender], contextInfo: { mentionedJid: [m.sender] } } : {}
+        const msgCarousel = await interactiveUtils.sendNCarousel(conn, m.chat, captionLink, global.BotName, imagenLink, botones, null, null, null, m, opcionesBoton)
+        guardarCarousel(m.chat, text, msgCarousel, imagenLink, captionLink)
+        return
+      }
+
+      const resultados = await searchYT(text)
+      const video = resultados[0]
+
+      if (!video?.videoId) {
+        await safeReply(conn, m.chat, textos.validaciones.sinResultados, m)
+        return
+      }
+
+      botones[0][1] = usedPrefix + 'ytmp3 ' + video.url
+      botones[1][1] = usedPrefix + 'ytmp4 ' + video.url
+
+      const thumbJpg = 'https://i.ytimg.com/vi/' + video.videoId + '/hqdefault.jpg'
+      const captionVideo = decorarMensaje('🎶 *' + video.title + '*\n🎤 ' + (video.author || (t.desconocido || 'Desconocido')) + '\n⏱️ ' + (video.duration || '0:00') + '\n\n_Usando API propia_')
+      const opcionesBoton = m.isGroup ? { specificRecipient: [m.sender], contextInfo: { mentionedJid: [m.sender] } } : {}
+      const msgCarousel = await interactiveUtils.sendNCarousel(
+        conn, m.chat, captionVideo, global.BotName, thumbJpg, botones, null, null, null, m, opcionesBoton
+      )
+      guardarCarousel(m.chat, video.url, msgCarousel, thumbJpg, captionVideo)
+    } catch (e) {
+      const mensaje = e?.mensaje || (e?.message === 'SIN_RESULTADOS' ? textos.validaciones.sinResultados : textos.fallbackGenerico)
+      await safeReply(conn, m.chat, mensaje, m)
+    }
+    return
+  }
+
+  if (command === 'ytmp3' || command === 'ytmp4') {
+    if (!text) {
+      await safeReply(conn, m.chat, textos.validaciones.faltaEnlace, m)
+      return
+    }
+    if (!YT_RE.test(text)) {
+      await safeReply(conn, m.chat, textos.validaciones.enlaceInvalido, m)
+      return
+    }
+
+    if (m.chat.endsWith('@g.us')) {
+      const estadoLimite = puedeDescargar(m.chat)
+      if (!estadoLimite.ok) {
+        await safeReply(conn, m.chat, (t.limite_grupo || '🚫 Este grupo alcanzó el límite de *{limite}* descargas por día. Probá de nuevo mañana.').replace('{limite}', estadoLimite.limite), m)
+        return
+      }
+    }
+
+    downloadMedia(conn, m, command, text, usedPrefix, t).catch(e =>
+      safeReply(conn, m.chat, (t.error_critico || '❌ Error crítico: {mensaje}').replace('{mensaje}', e?.message || (t.error_desconocido || 'Error desconocido')), m)
+    )
+  }
+}
+
+handler.command = ['play', 'ytmp3', 'ytmp4']
+handler.tags = ['downloader']
+handler.help = ['play nombre/url', 'ytmp3 url', 'ytmp4 url']
+
+export default handler
