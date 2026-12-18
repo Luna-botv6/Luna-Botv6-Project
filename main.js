@@ -61,6 +61,7 @@ import { manejarEventosGrupo } from './lib/funcion/eventos-grupo.js';
 import { manejarStatusSniffer } from './lib/funcion/status-sniffer.js';
 import { manejarCanalRelay } from './lib/funcion/canal-relay.js';
 import { manejarPhraseTriggers } from './lib/funcion/phrase-triggers.js';
+import { manejarRespuestasRecetas } from './lib/funcion/recetas-runtime.js';
 import { buttonActions } from './lib/funcion/button-actions.js';
 import { esBotIgnorado, MARCA_LUNA } from './lib/funcion/botsIgnorados.js';
 import { etiquetaUsuarioParaLog, etiquetaChatParaLog } from './lib/funcion/lid-resolver.js';
@@ -1314,6 +1315,7 @@ global.reloadHandler = async function(restatConn) {
   manejarStatusSniffer(conn);
   manejarCanalRelay(conn);
   manejarPhraseTriggers(conn);
+  manejarRespuestasRecetas(conn);
   conn.ev.on('group-participants.update', conn.participantsUpdate);
   conn.ev.on('messages.delete', conn.onDelete);
   if (conn.onMsgUpdate) conn.ev.on('messages.update', conn.onMsgUpdate);

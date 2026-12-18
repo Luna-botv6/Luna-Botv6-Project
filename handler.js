@@ -52,6 +52,7 @@ const recentMessages = new Map();
 const recentParticipantEvents = new Map();
 const translationsCache = new Map();
 const customCommandsCache = new Map();
+global.customCommandsCache = customCommandsCache;
 const processedVoiceMessages = new Set();
 
 const CACHE_TTL = 5 * 60 * 1000;
