@@ -162,6 +162,12 @@ const handler = async (m, { conn, usedPrefix, command, args, isSubOwner }) => {
           keys: ['susurro']
         },
         {
+          emoji: '🏆',
+          title: 'Avisos de activos',
+          desc: 'Aviso en el grupo cuando alguien llega a 100, 500, 1000, 2000 mensajes y muestro su actividad\n_Requiere ser admin_',
+          keys: ['activos']
+        },
+        {
           emoji: '🌐',
           title: 'Modo Privado, Grupos y Owner',
           desc: 'Controla acceso privado, gestión de grupos y que solo owner/subowners usen el bot\n_Solo owner_',

@@ -1,7 +1,18 @@
 import { getGroupDataForPlugin, buscarNombreEnParticipantes } from '../lib/funcion/pluginHelper.js';
 import { cargarIdioma } from '../lib/funcion/cargarIdioma.js';
+import { getConfig } from '../lib/funcConfig.js';
 import { digitos, telefono } from '../lib/identidad.js';
-import { contadorVacio, formatearDetalle, formatearTop, tipoDeMensaje } from '../lib/funcion/activos.js';
+import {
+  clasificarTexto,
+  contadorVacio,
+  formatearDetalle,
+  formatearLogro,
+  formatearTop,
+  hitoSiguiente,
+  metasProximas,
+  textoDeMensaje,
+  tipoDeMensaje
+} from '../lib/funcion/activos.js';
 import { abrirGrupo, registrarMensaje, reiniciarGrupo } from '../lib/funcion/activos-store.js';
 
 const ESPERA_MS = 4000;
@@ -75,6 +86,85 @@ function nombreDelGrupo(conn, chat) {
   return '';
 }
 
+function puestoEnGrupo(conn, chat, clave, t) {
+  const grupo = abrirGrupo(chat);
+  if (!grupo) return '';
+  const totales = new Map();
+  for (const [otraClave, otro] of grupo.usuarios) {
+    const otroTel = telefono(otraClave, conn) || digitos(otraClave) || otraClave;
+    totales.set(otroTel, (totales.get(otroTel) || 0) + (otro.total || 0));
+  }
+  const tel = telefono(clave, conn) || digitos(clave) || clave;
+  const total = totales.get(tel);
+  if (total === undefined) return '';
+  let puesto = 1;
+  for (const [otroTel, otroTotal] of totales) {
+    if (otroTel !== tel && otroTotal > total) puesto++;
+  }
+  return `#${puesto} ${t?.de || 'de'} ${totales.size}`;
+}
+
+function conLimite(promesa, ms) {
+  let timer;
+  return Promise.race([
+    promesa,
+    new Promise((_, rechazar) => {
+      timer = setTimeout(() => rechazar(new Error('tiempo agotado')), ms);
+    })
+  ]).finally(() => clearTimeout(timer));
+}
+
+async function fotoDePerfil(conn, jids) {
+  const vistos = new Set();
+  for (const jid of jids) {
+    if (!jid || vistos.has(jid)) continue;
+    vistos.add(jid);
+    try {
+      const url = await conLimite(conn.profilePictureUrl(jid, 'image'), 8000);
+      if (!url) continue;
+      const archivo = await conLimite(conn.getFile(url), 8000);
+      if (archivo?.data) return archivo.data;
+    } catch {}
+  }
+  return null;
+}
+
+async function avisarLogro(conn, m, clave, datos, hito) {
+  try {
+    const idioma = (typeof global.getIdioma === 'function' ? global.getIdioma(m) : null)
+      || global.db?.data?.chats?.[m.chat]?.language || global.defaultLenguaje || 'es';
+    const traduccion = await cargarIdioma(idioma, 'gc_activos').catch(() => null);
+    const t = traduccion?.plugins?.gc_activos || {};
+    const grupo = nombreDelGrupo(conn, m.chat) || t.desconocido || 'desconocido';
+    const nombre = String(m.pushName || m.pushname || '').trim().slice(0, 40) || t.desconocido || 'desconocido';
+    const proxima = hitoSiguiente(datos.total);
+    const faltan = Math.max(0, proxima - datos.total);
+    const porcentaje = Math.min(100, Math.round((datos.total / proxima) * 100));
+    const texto = formatearLogro({
+      textos: t,
+      grupo,
+      nombre,
+      meta: hito,
+      contador: datos,
+      puesto: puestoEnGrupo(conn, m.chat, clave, t),
+      proxima,
+      faltan,
+      porcentaje,
+      metas: metasProximas(datos.total, 4)
+    });
+    const mencion = clave.endsWith('@s.whatsapp.net') ? clave : m.sender;
+    const menciones = mencion ? [mencion] : [];
+    const foto = await fotoDePerfil(conn, [mencion, m.sender]);
+    if (foto) {
+      const enviado = await conn.sendMessage(m.chat, { image: foto, caption: texto, mentions: menciones })
+        .then(() => true)
+        .catch(() => false);
+      if (enviado) return;
+    }
+    await conn.sendMessage(m.chat, { text: texto, mentions: menciones });
+  } catch {}
+}
+
 const handler = async (m, { conn, args, command, isOwner, isROwner }) => {
   if (!m.isGroup) return;
 
@@ -129,6 +219,10 @@ const handler = async (m, { conn, args, command, isOwner, isROwner }) => {
     const puesto = posicion >= 0
       ? `#${posicion + 1} ${t.de || 'de'} ${items.length}`
       : `— ${t.de || 'de'} ${items.length}`;
+    const totalDetalle = item?.contador?.total || 0;
+    const proximaDetalle = hitoSiguiente(totalDetalle);
+    const faltanDetalle = Math.max(0, proximaDetalle - totalDetalle);
+    const porcentajeDetalle = totalDetalle ? Math.min(100, Math.round((totalDetalle / proximaDetalle) * 100)) : 0;
 
     const texto = formatearDetalle({
       textos: t,
@@ -136,6 +230,9 @@ const handler = async (m, { conn, args, command, isOwner, isROwner }) => {
       etiqueta: etiqueta.texto,
       puesto,
       contador: item?.contador || contadorVacio(0),
+      proxima: proximaDetalle,
+      faltan: faltanDetalle,
+      porcentaje: porcentajeDetalle,
       nota: t.nota
     });
     return conn.sendMessage(m.chat, {
@@ -184,7 +281,13 @@ handler.all = async function (m) {
     const clave = claveDe(m.sender, this);
     if (!clave) return;
 
-    registrarMensaje(m.chat, clave, tipo);
+    const marcas = tipo === 'texto' ? clasificarTexto(textoDeMensaje(m)) : null;
+    const resultado = registrarMensaje(m.chat, clave, tipo, marcas);
+    if (resultado?.hito) {
+      let activo = false;
+      try { activo = getConfig(m.chat)?.activos === true; } catch {}
+      if (activo) avisarLogro(this, m, clave, resultado.datos, resultado.hito).catch(() => {});
+    }
   } catch {}
 };
 

@@ -2017,7 +2017,20 @@
       "unidad_d": "j",
       "unidad_h": "h",
       "unidad_m": "min",
-      "nota": "Je compte les messages qui passent dans le groupe depuis mon démarrage."
+      "nota": "Je compte les messages qui passent dans le groupe depuis mon démarrage.",
+      "logro_titulo": "🏆 *NOUVEAU SUCCÈS DÉBLOQUÉ !*",
+      "logro_texto": "👤 *{nombre}* a atteint *{meta}* messages dans le groupe.",
+      "logro_gracias": "🎉 Merci d'être aussi actif !",
+      "activo_desde": "Actif depuis",
+      "su_actividad": "Son empreinte dans le groupe",
+      "amabilidad": "Générosité",
+      "toxicidad": "Toxicité",
+      "comandos": "Commandes utilisées",
+      "descargas": "Téléchargements",
+      "proxima_meta": "Prochain objectif",
+      "meta_sufijo": "messages",
+      "faltan": "Plus que {n} !",
+      "proximas_metas": "Prochains objectifs"
     },
     "gc_fantasmas": {
       "texto1": "*[❗] LE GROUPE EST ACTIF, IL N'Y A PAS DE FANTÔMES :D*",
@@ -4183,7 +4196,8 @@
         "inactivos": "Utilisation : .enable inactivos (24 h) ou .enable inactivos 48 (48 h). Valeurs valides : 24, 48, 72, 96, 120, 144, 168. Expulse ceux qui n'écrivent pas passé le seuil. Prévient par mention 1 h avant ; s'ils écrivent, ils sont sauvés. Max 5 par heure. Owners, subowners et admins jamais.",
         "antinumero": "Utilisation : *.enable antinumero 549* ou *.enable antinumero 521 54* (plusieurs préfixes séparés par un espace). Le signe + fonctionne aussi (ex. *+54*). Supprime le message et expulse immédiatement quiconque écrit depuis un numéro commençant par ces préfixes. Ne touche jamais aux owners, subowners ni admins.",
         "antiarabes": "Bloque, supprime le message et expulse les numéros des pays arabes (Maroc, Algérie, Tunisie, Libye, Égypte, Soudan, Liban, Jordanie, Syrie, Irak, Koweït, Arabie saoudite, Yémen, Oman, Palestine, EAU, Bahreïn, Qatar). Ne touche jamais aux owners, subowners ni admins.",
-        "grupcall": "Rejette et expulse quiconque démarre un appel vocal ou vidéo *dans le groupe*. N'agit pas sur les appels privés. Ne touche jamais aux owners, subowners ni admins."
+        "grupcall": "Rejette et expulse quiconque démarre un appel vocal ou vidéo *dans le groupe*. N'agit pas sur les appels privés. Ne touche jamais aux owners, subowners ni admins.",
+        "activos": "J'annonce dans le groupe quand quelqu'un atteint 100, 500, 1000, 2000 messages et plus, avec son activité, sa générosité, sa toxicité, ses commandes et ses téléchargements."
       },
       "antinumero_uso": "⚠️ Indiquez au moins un préfixe. Ex : *.enable antinumero 549* ou *.enable antinumero 521 54*.",
       "antinumero_invalido": "⚠️ Préfixe invalide : *{p}*. Utilisez uniquement des chiffres (avec ou sans +), ex : *549*, *521*, *+54*.",

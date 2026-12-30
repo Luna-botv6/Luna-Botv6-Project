@@ -81,7 +81,8 @@ ${listAdmin}
 > ◆ *Detección* » ${config.detect        ? on : off}
 > ◆ *Detección 2* » ${config.detect2     ? on : off}
 > ◆ *Anti-Demote* » ${config.antidemote  ? on : off}
-> ◆ *Susurro* » ${config.susurro ? on : off}`.trim();
+> ◆ *Susurro* » ${config.susurro ? on : off}
+> ◆ *Activos* » ${config.activos ? on : off}`.trim();
 
   const mentions = [...groupAdmins.map(v => v.id), owner];
 

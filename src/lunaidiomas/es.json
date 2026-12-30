@@ -509,7 +509,20 @@
       "unidad_d": "d",
       "unidad_h": "h",
       "unidad_m": "m",
-      "nota": "Cuento los mensajes que pasan por el grupo desde que arranco."
+      "nota": "Cuento los mensajes que pasan por el grupo desde que arranco.",
+      "logro_titulo": "🏆 *¡NUEVO LOGRO DESBLOQUEADO!*",
+      "logro_texto": "👤 *{nombre}* llegó a los *{meta}* mensajes en el grupo.",
+      "logro_gracias": "🎉 ¡Gracias por ser tan activo!",
+      "activo_desde": "Activo desde",
+      "su_actividad": "Su huella en el grupo",
+      "amabilidad": "Amabilidad",
+      "toxicidad": "Toxicidad",
+      "comandos": "Comandos usados",
+      "descargas": "Descargas",
+      "proxima_meta": "Próxima meta",
+      "meta_sufijo": "mensajes",
+      "faltan": "¡Le faltan solo {n}!",
+      "proximas_metas": "Próximas metas"
     },
     "gc_fantasmas": {
       "texto1": "⏰ Espera",
@@ -648,7 +661,8 @@
         "inactivos": "Uso: .enable inactivos (24 h) o .enable inactivos 48 (48 h). Valores válidos: 24, 48, 72, 96, 120, 144, 168. Expulsa a quienes no escriben pasado el umbral. Avisa por mención 1 h antes; si escriben, se salvan. Máx 5 por hora. Owners, subowners y admins nunca.",
         "antinumero": "Uso: *.enable antinumero 549* o *.enable antinumero 521 54* (varios prefijos separados por espacio). Acepta el signo + (ej. *+54*). Borra el mensaje y expulsa al instante a quien escriba desde un número que empiece con esos prefijos. Nunca toca owners, subowners ni admins. Para exceptuar un número usá *.permitir @usuario* o *.permitir 5491123456789*.",
         "antiarabes": "Bloquea, borra el mensaje y expulsa a números de países árabes (Marruecos, Argelia, Túnez, Libia, Egipto, Sudán, Líbano, Jordania, Siria, Irak, Kuwait, Arabia, Yemen, Omán, Palestina, EAU, Baréin, Catar). Nunca toca owners, subowners ni admins. Para exceptuar un número usá *.permitir @usuario* o *.permitir 5491123456789*.",
-        "grupcall": "Rechaza y expulsa a quien inicie una llamada de voz o video *en el grupo*. No actúa en llamadas privadas. Nunca toca owners, subowners ni admins."
+        "grupcall": "Rechaza y expulsa a quien inicie una llamada de voz o video *en el grupo*. No actúa en llamadas privadas. Nunca toca owners, subowners ni admins.",
+        "activos": "Aviso en el grupo cuando alguien llega a 100, 500, 1000, 2000 mensajes y más, con su actividad, amabilidad, toxicidad, comandos y descargas."
       },
       "antinumero_uso": "⚠️ Indicá al menos un prefijo. Ej: *.enable antinumero 549* o *.enable antinumero 521 54*.",
       "antinumero_invalido": "⚠️ Prefijo inválido: *{p}*. Usá solo dígitos (con o sin +), ej: *549*, *521*, *+54*.",
