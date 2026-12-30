@@ -367,7 +367,20 @@
       "unidad_d": "d",
       "unidad_h": "h",
       "unidad_m": "m",
-      "nota": "Conto as mensagens que passam pelo grupo desde que eu começo."
+      "nota": "Conto as mensagens que passam pelo grupo desde que eu começo.",
+      "logro_titulo": "🏆 *NOVO LOGRO DESBLOQUEADO!*",
+      "logro_texto": "👤 *{nombre}* chegou a *{meta}* mensagens no grupo.",
+      "logro_gracias": "🎉 Obrigado por ser tão ativo!",
+      "activo_desde": "Ativo desde",
+      "su_actividad": "Sua pegada no grupo",
+      "amabilidad": "Amabilidade",
+      "toxicidad": "Toxicidade",
+      "comandos": "Comandos usados",
+      "descargas": "Downloads",
+      "proxima_meta": "Próxima meta",
+      "meta_sufijo": "mensagens",
+      "faltan": "Faltam apenas {n}!",
+      "proximas_metas": "Próximas metas"
     },
     "gc_fantasmas": {
       "texto1": "⏰ Aguarde",
@@ -506,7 +519,8 @@
         "inactivos": "Uso: .enable inactivos (24h) ou .enable inactivos 48 (48h). Valores válidos: 24, 48, 72, 96, 120, 144, 168. Remove quem não escreve passado o limite. Avisa por menção 1h antes; se escreverem, se salvam. Máx 5 por hora. Donos, subdonos e admins nunca.",
         "antinumero": "Uso: *.enable antinumero 549* ou *.enable antinumero 521 54* (vários prefixos separados por espaço). O sinal + também funciona (ex. *+54*). Apaga a mensagem e expulsa na hora quem escrever de um número que comece com esses prefixos. Nunca toca donos, subdonos ou admins.",
         "antiarabes": "Bloqueia, apaga a mensagem e expulsa números de países árabes (Marrocos, Argélia, Tunísia, Líbia, Egito, Sudão, Líbano, Jordânia, Síria, Iraque, Kuwait, Arábia Saudita, Iêmen, Omã, Palestina, EAU, Bahrein, Catar). Nunca toca donos, subdonos ou admins.",
-        "grupcall": "Rejeita e expulsa quem iniciar uma chamada de voz ou vídeo *no grupo*. Não atua em chamadas privadas. Nunca toca donos, subdonos ou admins."
+        "grupcall": "Rejeita e expulsa quem iniciar uma chamada de voz ou vídeo *no grupo*. Não atua em chamadas privadas. Nunca toca donos, subdonos ou admins.",
+        "activos": "Aviso no grupo quando alguém chega a 100, 500, 1000, 2000 mensagens e mais, com sua atividade, amabilidade, toxicidade, comandos e downloads."
       },
       "antinumero_uso": "⚠️ Informe ao menos um prefixo. Ex: *.enable antinumero 549* ou *.enable antinumero 521 54*.",
       "antinumero_invalido": "⚠️ Prefixo inválido: *{p}*. Use apenas dígitos (com ou sem +), ex: *549*, *521*, *+54*.",
