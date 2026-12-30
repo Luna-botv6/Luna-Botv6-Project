@@ -12,6 +12,7 @@ import { EventEmitter } from 'events';
 import { isVoiceMessage, handleVoiceMessage, esNotaDeVoz, transcribirNotaDeVoz } from './plugins/voice-handler.js';
 import { textoNotaDeVoz, notaDeVozActivada } from './lib/funcion/nota-voz.js';
 import { getConfig, getConfigChatIds } from './lib/funcConfig.js';
+import { registrarUsoComando } from './lib/funcion/activos-store.js';
 import { readFile } from 'fs/promises';
 import { addExp, getUserStats, setUserStats, registrarChatUsuario } from './lib/stats.js';
 import { getSinPrefijo } from './lib/sinPrefijo.js';
@@ -665,6 +666,7 @@ export async function handler(chatUpdate) {
               __filename
             };
             global.__ecoOrigen = { plugin: name, at: Date.now() };
+            registrarUsoComando(m.chat, m.sender, name, this);
             try {
               await plugin.call(this, m, extra);
             } catch (e) {
@@ -881,6 +883,7 @@ export async function handler(chatUpdate) {
           global.__ecoOrigen = { plugin: name, at: Date.now() };
           const ejecutarPlugin = async () => {
             try {
+              registrarUsoComando(m.chat, m.sender, name, this);
               await plugin.call(this, m, extra);
               if (!isPrems) {
                 m.limit = m.limit || plugin.limit || false;

@@ -367,7 +367,20 @@
       "unidad_d": "d",
       "unidad_h": "h",
       "unidad_m": "m",
-      "nota": "I count the messages that go through the group since I start."
+      "nota": "I count the messages that go through the group since I start.",
+      "logro_titulo": "🏆 *NEW ACHIEVEMENT UNLOCKED!*",
+      "logro_texto": "👤 *{nombre}* reached *{meta}* messages in the group.",
+      "logro_gracias": "🎉 Thanks for being so active!",
+      "activo_desde": "Active since",
+      "su_actividad": "Their footprint in the group",
+      "amabilidad": "Kindness",
+      "toxicidad": "Toxicity",
+      "comandos": "Commands used",
+      "descargas": "Downloads",
+      "proxima_meta": "Next goal",
+      "meta_sufijo": "messages",
+      "faltan": "Only {n} to go!",
+      "proximas_metas": "Next goals"
     },
     "gc_fantasmas": {
       "texto1": "⏰ Wait",
@@ -513,7 +526,8 @@
         "inactivos": "Usage: .enable inactivos (24h) or .enable inactivos 48 (48h). Valid values: 24, 48, 72, 96, 120, 144, 168. Removes members who don't write past the threshold. Warns by mention 1h before; if they write, they're saved. Max 5 per hour. Owners, subowners and admins never.",
         "antinumero": "Usage: *.enable antinumero 549* or *.enable antinumero 521 54* (several prefixes separated by space). The + sign works too (e.g. *+54*). Deletes the message and instantly kicks anyone writing from a number starting with those prefixes. Never touches owners, subowners or admins. To allow a specific number use *.permitir @user* or *.permitir 5491123456789*.",
         "antiarabes": "Blocks, deletes the message and kicks numbers from Arab countries (Morocco, Algeria, Tunisia, Libya, Egypt, Sudan, Lebanon, Jordan, Syria, Iraq, Kuwait, Saudi Arabia, Yemen, Oman, Palestine, UAE, Bahrain, Qatar). Never touches owners, subowners or admins.",
-        "grupcall": "Rejects and kicks whoever starts a voice or video call *in the group*. Does not act on private calls. Never touches owners, subowners or admins."
+        "grupcall": "Rejects and kicks whoever starts a voice or video call *in the group*. Does not act on private calls. Never touches owners, subowners or admins.",
+        "activos": "I announce in the group when someone reaches 100, 500, 1000, 2000 messages and beyond, with their activity, kindness, toxicity, commands and downloads."
       },
       "antinumero_uso": "⚠️ Provide at least one prefix. E.g. *.enable antinumero 549* or *.enable antinumero 521 54*.",
       "antinumero_invalido": "⚠️ Invalid prefix: *{p}*. Use digits only (with or without +), e.g. *549*, *521*, *+54*.",
